@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <!-- Cute red ladybug -->
+  <ellipse cx="200" cy="340" rx="85" ry="14" fill="#E2E8F0"/>
+  <path d="M135 190 L95 175 M130 230 L90 235 M140 270 L105 290 M265 190 L305 175 M270 230 L310 235 M260 270 L295 290" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="200" cy="128" r="40" fill="#1E293B"/>
+  <path d="M180 96 Q165 72 150 75 M220 96 Q235 72 250 75" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="200" cy="225" rx="78" ry="88" fill="#EF4444"/>
+  <line x1="200" y1="140" x2="200" y2="312" stroke="#1E293B" stroke-width="8"/>
+  <circle cx="164" cy="195" r="14" fill="#1E293B"/>
+  <circle cx="236" cy="195" r="14" fill="#1E293B"/>
+  <circle cx="158" cy="252" r="16" fill="#1E293B"/>
+  <circle cx="242" cy="252" r="16" fill="#1E293B"/>
+</svg>

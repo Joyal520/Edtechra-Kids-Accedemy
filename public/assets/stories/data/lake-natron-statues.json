@@ -1,0 +1,105 @@
+{
+  "id": "lake-natron-statues",
+  "title": "Can This Lake Turn Animals into Statues?",
+  "level": "A1-A2",
+  "description": "The Mystery of Lake Natron",
+  "thumbnail": "./assets/Natron_coverpage.png",
+  "parts": [
+    {
+      "type": "true_false",
+      "label": "Part 1/4",
+      "title": "True or False",
+      "text": "There is a strange story about a lake. This lake seems to turn animals into stone statues. It is in Tanzania. It is called Lake Natron.",
+      "image": "./assets/Natron1.png",
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "tf",
+          "text": "Lake Natron is in Tanzania.",
+          "correct": "True"
+        },
+        {
+          "id": "q2",
+          "kind": "tf",
+          "text": "Lake Natron is in Japan.",
+          "correct": "False"
+        }
+      ]
+    },
+    {
+      "type": "mcq",
+      "label": "Part 2/4",
+      "title": "Multiple Choice",
+      "text": "It is not magic, but it is very unusual. The water is very salty. It also has strong chemicals.",
+      "image": "./assets/natron2.png",
+      "questions": [
+        {
+          "id": "q3",
+          "kind": "mcq",
+          "text": "What is unusual about the water?",
+          "choices": [
+            "A. It is very sweet",
+            "B. It is very salty",
+            "C. It is very cold",
+            "D. It is very noisy"
+          ],
+          "correct": "B. It is very salty"
+        },
+        {
+          "id": "q4",
+          "kind": "mcq",
+          "text": "What does the water have?",
+          "choices": [
+            "A. Strong chemicals",
+            "B. Gold coins",
+            "C. Ice cream",
+            "D. Flowers"
+          ],
+          "correct": "A. Strong chemicals"
+        }
+      ]
+    },
+    {
+      "type": "wh_questions",
+      "label": "Part 3/4",
+      "title": "WH Questions",
+      "text": "If animals die in or near the water, their bodies can become hard. They may look like stone statues.",
+      "image": "./assets/natron3.png",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "open",
+          "text": "What can happen to animals near the water?",
+          "expectedIdea": "Their bodies can become hard."
+        },
+        {
+          "id": "q6",
+          "kind": "open",
+          "text": "What may the animals look like?",
+          "expectedIdea": "They may look like stone statues."
+        }
+      ]
+    },
+    {
+      "type": "critical_thinking",
+      "label": "Part 4/4",
+      "title": "Critical Thinking",
+      "text": "Photos of these animals surprised many people. The lake is dangerous for many animals, but some animals can live near it. So the lake does not use magic. Nature and chemistry create this strange effect.",
+      "image": "./assets/natron4.png",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Why do you think many people were surprised by the photos?",
+          "expectedIdea": "The student gives an opinion about the animals looking like statues."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "Would you like to visit Lake Natron? Why?",
+          "expectedIdea": "The student gives a personal opinion and a simple reason."
+        }
+      ]
+    }
+  ]
+}

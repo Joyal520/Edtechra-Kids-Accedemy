@@ -1,0 +1,101 @@
+{
+  "id": "beetle-sumo-japan",
+  "title": "Can Beetles Really Wrestle Like Sumo Fighters in Japan?",
+  "level": "A1-A2",
+  "thumbnail": "./assets/beetle-sumo-cover.png",
+  "description": "Japanese Beetle Wrestling",
+  "parts": [
+    {
+      "type": "reading",
+      "label": "Part 1/4",
+      "title": "Part 1",
+      "text": "Beetle wrestling is a popular summer hobby in Japan. Many children enjoy it very much.",
+      "image": "./assets/beetle-sumo-part-1.png",
+      "prompt": "Original cosy hand-painted Japanese storybook illustration of children in Japan watching rhinoceros beetles in summer, warm sunlight, happy classroom-friendly mood, soft colours, educational style, no text.",
+      "questions": [
+        { "id": "q1", "kind": "tf", "text": "Beetle wrestling is popular in Japan.", "correct": "True" },
+        { "id": "q2", "kind": "tf", "text": "Many children dislike beetle wrestling.", "correct": "False" }
+      ]
+    },
+    {
+      "type": "reading",
+      "label": "Part 2/4",
+      "title": "Part 2",
+      "text": "They use two strong beetles for the match. The most common beetles are the rhinoceros beetle and the stag beetle.",
+      "image": "./assets/beetle-sumo-part-2.png",
+      "prompt": "Original cosy hand-painted Japanese storybook illustration of a rhinoceros beetle and a stag beetle facing each other on a wooden log, cute but realistic, summer nature background, soft warm colours, no text.",
+      "questions": [
+        { "id": "q3", "kind": "tf", "text": "People use two strong beetles for the match.", "correct": "True" },
+        { "id": "q4", "kind": "tf", "text": "The common beetles are butterfly and bee.", "correct": "False" }
+      ]
+    },
+    {
+      "type": "reading",
+      "label": "Part 3/4",
+      "title": "Part 3",
+      "text": "People place the beetles on a wooden log. Then the beetles push, lift, or flip each other.",
+      "image": "./assets/beetle-sumo-part-3.png",
+      "prompt": "Original cosy hand-painted Japanese storybook illustration of two strong beetles wrestling on a wooden log, one beetle pushing and lifting the other, exciting but child-friendly, summer garden background, no text.",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "mcq",
+          "text": "Where do people place the beetles?",
+          "choices": ["A. On a book", "B. On a wooden log", "C. In a cup", "D. On a chair"],
+          "correct": "B. On a wooden log"
+        },
+        {
+          "id": "q6",
+          "kind": "mcq",
+          "text": "What do the beetles do?",
+          "choices": ["A. Sing and dance", "B. Push, lift, or flip", "C. Swim away", "D. Fly to school"],
+          "correct": "B. Push, lift, or flip"
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "label": "Part 4/4",
+      "title": "Part 4",
+      "text": "The match looks like sumo wrestling. The winner is the beetle that moves the other beetle away or knocks it off the log.",
+      "image": "./assets/beetle-sumo-part-4.png",
+      "prompt": "Original cosy hand-painted Japanese storybook illustration of a beetle winning a sumo-like match on a wooden log, another beetle gently falling away, children watching excitedly, soft summer colours, educational, no text.",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Why does the match look like sumo wrestling?",
+          "expectedIdea": "Because the beetles push, lift, or flip each other."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "How can a beetle win the match?",
+          "expectedIdea": "It moves the other beetle away or knocks it off the log."
+        }
+      ]
+    },
+    {
+      "type": "thinking",
+      "label": "Final Thinking",
+      "title": "Think and Write",
+      "text": "Use your own ideas. Simple English is okay.",
+      "image": "./assets/beetle-sumo-part-1.png",
+      "prompt": "Final critical thinking questions with the same cosy Japanese beetle wrestling storybook visual style, no text.",
+      "questions": [
+        {
+          "id": "q9",
+          "kind": "open",
+          "text": "Do you think beetle wrestling is fun to watch? Why?",
+          "expectedIdea": "The student gives an opinion and a simple reason."
+        },
+        {
+          "id": "q10",
+          "kind": "open",
+          "text": "What nickname would you give to the winning beetle?",
+          "expectedIdea": "The student gives a suitable nickname."
+        }
+      ]
+    }
+  ]
+}

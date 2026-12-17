@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <!-- Green apple with red NOT circle-slash -->
+  <path d="M200 135 Q205 110 222 105" stroke="#78350F" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="218" cy="116" rx="18" ry="9" transform="rotate(-25 218 116)" fill="#22C55E"/>
+  <path d="M152 162 C125 162 122 215 138 252 C152 282 185 285 200 275 C215 285 248 282 262 252 C278 215 275 162 248 162 C230 162 215 170 200 170 C185 170 170 162 152 162 Z" fill="#4ADE80"/>
+  <circle cx="200" cy="200" r="128" stroke="#EF4444" stroke-width="22"/>
+  <line x1="112" y1="112" x2="288" y2="288" stroke="#EF4444" stroke-width="22" stroke-linecap="round"/>
+</svg>

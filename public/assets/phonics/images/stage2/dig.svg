@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <!-- Soil mound -->
+  <path d="M85 330 Q200 245 315 330 Z" fill="#92400E"/>
+  <path d="M120 330 Q200 268 280 330 Z" fill="#B45309"/>
+  <!-- Toy shovel digging in soil -->
+  <g transform="rotate(-24 215 215)">
+    <rect x="206" y="75" width="18" height="145" rx="9" fill="#38BDF8"/>
+    <path d="M188 70 H242 V92 H188 Z" rx="8" fill="#0284C7"/>
+    <path d="M180 218 H250 L238 286 Q215 305 192 286 Z" fill="#F59E0B"/>
+  </g>
+</svg>

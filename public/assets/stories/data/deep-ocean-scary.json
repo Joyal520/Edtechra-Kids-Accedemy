@@ -1,0 +1,104 @@
+{
+  "id": "deep-ocean-scary",
+  "title": "Is the Deep Ocean Scary?",
+  "level": "A1-A2",
+  "thumbnail": "./assets/Deep_ocean_cover.png",
+  "parts": [
+    {
+      "type": "true_false",
+      "label": "Part 1/4",
+      "title": "True or False",
+      "text": "The deep ocean can feel scary because it is dark, cold, and very deep. Sunlight cannot reach many parts of it. Strange animals live there.",
+      "image": "./assets/Deep_ocean1.png",
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "tf",
+          "text": "The deep ocean is dark and cold.",
+          "correct": "True"
+        },
+        {
+          "id": "q2",
+          "kind": "tf",
+          "text": "Sunlight reaches every part of the deep ocean.",
+          "correct": "False"
+        }
+      ]
+    },
+    {
+      "type": "mcq",
+      "label": "Part 2/4",
+      "title": "Multiple Choice",
+      "text": "Some deep-sea animals look unusual. Some have big eyes, sharp teeth, or lights on their bodies. These features help them live in darkness.",
+      "image": "./assets/Deep_ocean2.png",
+      "questions": [
+        {
+          "id": "q3",
+          "kind": "mcq",
+          "text": "What helps some deep-sea animals live in darkness?",
+          "choices": [
+            "A. Bright sunlight",
+            "B. Big wings",
+            "C. Lights on their bodies",
+            "D. Long hair"
+          ],
+          "correct": "C. Lights on their bodies"
+        },
+        {
+          "id": "q4",
+          "kind": "mcq",
+          "text": "Which feature do some deep-sea animals have?",
+          "choices": [
+            "A. Sharp teeth",
+            "B. Colourful umbrellas",
+            "C. Wooden shells",
+            "D. Large hats"
+          ],
+          "correct": "A. Sharp teeth"
+        }
+      ]
+    },
+    {
+      "type": "wh_questions",
+      "label": "Part 3/4",
+      "title": "WH Questions",
+      "text": "The water pressure is very strong deep below. Humans cannot go there safely without special machines. This makes the deep ocean feel mysterious.",
+      "image": "./assets/Deep_ocean3.png",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "open",
+          "text": "Why can humans not go deep into the ocean safely?",
+          "expectedIdea": "Because the water pressure is very strong."
+        },
+        {
+          "id": "q6",
+          "kind": "open",
+          "text": "What do humans need to explore the deep ocean?",
+          "expectedIdea": "Special machines."
+        }
+      ]
+    },
+    {
+      "type": "critical_thinking",
+      "label": "Part 4/4",
+      "title": "Critical Thinking",
+      "text": "But the deep ocean is not only scary. It is also beautiful and full of amazing life. Scientists still study this mysterious place today.",
+      "image": "./assets/Deep_ocean4.png",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Do you think the deep ocean is more scary or beautiful? Why?",
+          "expectedIdea": "The student gives a personal opinion and reason."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "Would you like to explore the deep ocean one day?",
+          "expectedIdea": "The student gives a simple personal opinion."
+        }
+      ]
+    }
+  ]
+}

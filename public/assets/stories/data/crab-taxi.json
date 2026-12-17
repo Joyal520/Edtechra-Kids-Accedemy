@@ -1,0 +1,101 @@
+{
+  "id": "crab-taxi",
+  "title": "Can a Crab Really Be a Taxi?",
+  "level": "A1-A2",
+  "thumbnail": "./assets/crab-taxi-part-1.png",
+  "description": "Smooth Box Crab Reading",
+  "parts": [
+    {
+      "type": "reading",
+      "label": "Part 1/4",
+      "title": "Part 1",
+      "text": "Look at this smooth box crab! It lives in the sea. When danger comes, the male crab carries his wife safely under his body.",
+      "image": "./assets/crab-taxi-part-1.png",
+      "prompt": "Original cosy hand-painted Japanese storybook sea illustration of a smooth box crab on the sea floor carrying a smaller female crab safely under his body, soft blue water, warm light, cute educational style, no text.",
+      "questions": [
+        { "id": "q1", "kind": "tf", "text": "The smooth box crab lives in the desert.", "correct": "False" },
+        { "id": "q2", "kind": "tf", "text": "The male crab carries his wife under his body.", "correct": "True" }
+      ]
+    },
+    {
+      "type": "reading",
+      "label": "Part 2/4",
+      "title": "Part 2",
+      "text": "This looks very funny. The crab looks like a tiny sea taxi. People may laugh and say, “Look, he is carrying his wife!”",
+      "image": "./assets/crab-taxi-part-2.png",
+      "prompt": "Original cosy hand-painted Japanese storybook sea illustration of a funny smooth box crab like a tiny sea taxi carrying his wife under the sea, smiling sea plants, soft colours, warm child-friendly mood, no text.",
+      "questions": [
+        { "id": "q3", "kind": "tf", "text": "People think the crab looks funny.", "correct": "True" },
+        { "id": "q4", "kind": "tf", "text": "People call the crab a sea doctor.", "correct": "False" }
+      ]
+    },
+    {
+      "type": "reading",
+      "label": "Part 3/4",
+      "title": "Part 3",
+      "text": "Sometimes the male crab may carry another female crab too. So people make a bigger joke and say, “Maybe he has many wives!”",
+      "image": "./assets/crab-taxi-part-3.png",
+      "prompt": "Original cosy hand-painted Japanese storybook sea illustration of a surprised smooth box crab carrying one female crab while another female crab is nearby, funny underwater scene, gentle humour, soft blue and coral colours, no text.",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "mcq",
+          "text": "What may the crab carry sometimes?",
+          "choices": ["A. A fish", "B. Another female crab", "C. A bird", "D. A shell"],
+          "correct": "B. Another female crab"
+        },
+        {
+          "id": "q6",
+          "kind": "mcq",
+          "text": "What joke do people make?",
+          "choices": ["A. The crab is a teacher", "B. The crab is sleeping", "C. The crab has many wives", "D. The crab can fly"],
+          "correct": "C. The crab has many wives"
+        }
+      ]
+    },
+    {
+      "type": "reading",
+      "label": "Part 4/4",
+      "title": "Part 4",
+      "text": "But this is only a joke. The crab carries the female to protect her and keep her safe from danger in the sea.",
+      "image": "./assets/crab-taxi-part-4.png",
+      "prompt": "Original cosy hand-painted Japanese storybook sea illustration of a brave smooth box crab protecting a female crab from danger in the sea, gentle heroic mood, soft light, safe child-friendly classroom style, no text.",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Why does the crab carry the female?",
+          "expectedIdea": "To protect her and keep her safe from danger."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "Where does the crab keep the female safe?",
+          "expectedIdea": "In the sea."
+        }
+      ]
+    },
+    {
+      "type": "thinking",
+      "label": "Final Thinking",
+      "title": "Think and Write",
+      "text": "Use your own ideas. Simple English is okay.",
+      "image": "./assets/crab-taxi-part-1.png",
+      "prompt": "Final critical thinking questions use the same gentle crab storybook visual style.",
+      "questions": [
+        {
+          "id": "q9",
+          "kind": "open",
+          "text": "Do you think the crab is funny or caring? Why?",
+          "expectedIdea": "The student gives an opinion and a simple reason about funny or caring."
+        },
+        {
+          "id": "q10",
+          "kind": "open",
+          "text": "If you saw this crab, what nickname would you give him?",
+          "expectedIdea": "The student gives a suitable nickname for the crab."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <ellipse cx="200" cy="340" rx="85" ry="14" fill="#E2E8F0"/>
+  <!-- Wooden handle -->
+  <rect x="192" y="55" width="16" height="205" rx="8" fill="#D97706"/>
+  <rect x="180" y="248" width="40" height="20" rx="8" fill="#38BDF8"/>
+  <!-- Fluffy mop head -->
+  <path d="M135 268 Q125 328 150 332 Q168 332 170 285 Q176 334 200 334 Q224 334 230 285 Q232 332 250 332 Q275 328 265 268 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="5"/>
+  <path d="M155 270 L148 324 M182 270 L180 328 M200 270 L200 330 M218 270 L220 328 M245 270 L252 324" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+</svg>

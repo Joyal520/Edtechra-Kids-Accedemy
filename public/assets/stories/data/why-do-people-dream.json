@@ -1,0 +1,104 @@
+{
+  "id": "why-do-people-dream",
+  "title": "Why Do People Dream?",
+  "level": "A1-A2",
+  "thumbnail": "./assets/dream_cover.png",
+  "parts": [
+    {
+      "type": "true_false",
+      "label": "Part 1/4",
+      "title": "True or False",
+      "text": "People dream while they are sleeping. Dreams happen in the brain, and they can be happy, strange, scary, or confusing.",
+      "image": "./assets/dream1.png",
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "tf",
+          "text": "Dreams happen while people are sleeping.",
+          "correct": "True"
+        },
+        {
+          "id": "q2",
+          "kind": "tf",
+          "text": "All dreams are not the same.",
+          "correct": "True"
+        }
+      ]
+    },
+    {
+      "type": "mcq",
+      "label": "Part 2/4",
+      "title": "Multiple Choice",
+      "text": "Scientists do not know everything about dreams, but they have some ideas. Dreams may help the brain organize thoughts, feelings, and memories.",
+      "image": "./assets/dream2.png",
+      "questions": [
+        {
+          "id": "q3",
+          "kind": "mcq",
+          "text": "What may dreams help organize?",
+          "choices": [
+            "A. Thoughts, feelings, and memories",
+            "B. Cars and roads",
+            "C. Trees and rivers",
+            "D. Shoes and bags"
+          ],
+          "correct": "A. Thoughts, feelings, and memories"
+        },
+        {
+          "id": "q4",
+          "kind": "mcq",
+          "text": "Do scientists know everything about dreams?",
+          "choices": [
+            "A. Yes, completely",
+            "B. No, not everything",
+            "C. Only children know",
+            "D. Nobody studies dreams"
+          ],
+          "correct": "B. No, not everything"
+        }
+      ]
+    },
+    {
+      "type": "wh_questions",
+      "label": "Part 3/4",
+      "title": "WH Questions",
+      "text": "They may also help people deal with stress or emotions. Sometimes dreams come from things we saw, heard, or felt during the day.",
+      "image": "./assets/dream3.png",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "open",
+          "text": "What may dreams help people deal with?",
+          "expectedIdea": "Stress or emotions."
+        },
+        {
+          "id": "q6",
+          "kind": "open",
+          "text": "Where can dreams come from?",
+          "expectedIdea": "Things we saw, heard, or felt during the day."
+        }
+      ]
+    },
+    {
+      "type": "critical_thinking",
+      "label": "Part 4/4",
+      "title": "Critical Thinking",
+      "text": "Some dreams are easy to remember, but many are forgotten quickly after we wake up. Dreams are normal, and almost everyone has them during sleep.",
+      "image": "./assets/dream4.png",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Why do you think some dreams are forgotten quickly?",
+          "expectedIdea": "The student gives a simple personal idea."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "What kind of dreams do you like to have?",
+          "expectedIdea": "The student gives a personal opinion."
+        }
+      ]
+    }
+  ]
+}

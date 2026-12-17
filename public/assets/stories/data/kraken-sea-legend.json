@@ -1,0 +1,108 @@
+{
+  "id": "kraken-sea-legend",
+  "title": "What Is the Kraken?",
+  "level": "A1-A2",
+  "description": "Legendary Sea Monster",
+  "thumbnail": "./assets/Kraken_cover.png",
+  "parts": [
+    {
+      "type": "true_false",
+      "label": "Part 1/4",
+      "title": "True or False",
+      "text": "The Kraken is a sea monster from old stories. People believed it lived deep in the ocean.",
+      "image": "./assets/Kraken1.png",
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "tf",
+          "text": "The Kraken is from old stories.",
+          "correct": "True"
+        },
+        {
+          "id": "q2",
+          "kind": "tf",
+          "text": "People believed the Kraken lived in the sky.",
+          "correct": "False"
+        }
+      ]
+    },
+
+    {
+      "type": "mcq",
+      "label": "Part 2/4",
+      "title": "Multiple Choice",
+      "text": "Some stories describe the Kraken as a giant octopus or squid. Sailors feared it.",
+      "image": "./assets/kraken2.png",
+      "questions": [
+        {
+          "id": "q3",
+          "kind": "mcq",
+          "text": "What animal did stories compare the Kraken to?",
+          "choices": [
+            "A. Lion",
+            "B. Octopus or squid",
+            "C. Bird",
+            "D. Snake"
+          ],
+          "correct": "B. Octopus or squid"
+        },
+        {
+          "id": "q4",
+          "kind": "mcq",
+          "text": "Why did sailors fear the Kraken?",
+          "choices": [
+            "A. It could attack ships",
+            "B. It could sing",
+            "C. It could fly",
+            "D. It could dance"
+          ],
+          "correct": "A. It could attack ships"
+        }
+      ]
+    },
+
+    {
+      "type": "wh_questions",
+      "label": "Part 3/4",
+      "title": "WH Questions",
+      "text": "Today, most people know the Kraken is a legend. Giant squids are real animals.",
+      "image": "./assets/Kraken3.png",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "open",
+          "text": "What is the Kraken?",
+          "expectedIdea": "It is a sea legend or monster from old stories."
+        },
+        {
+          "id": "q6",
+          "kind": "open",
+          "text": "Why did the Kraken story begin?",
+          "expectedIdea": "People saw giant squids in the sea."
+        }
+      ]
+    },
+
+    {
+      "type": "critical_thinking",
+      "label": "Part 4/4",
+      "title": "Critical Thinking",
+      "text": "Use your own ideas. Simple English is okay.",
+      "image": "./assets/Kraken4.png",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Why do people enjoy monster stories?",
+          "expectedIdea": "The student gives an opinion and reason."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "Would you like to explore the deep ocean? Why?",
+          "expectedIdea": "The student gives a personal opinion."
+        }
+      ]
+    }
+  ]
+}

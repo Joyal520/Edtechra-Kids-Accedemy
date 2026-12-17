@@ -1,0 +1,82 @@
+[
+  {
+    "id": "crab-taxi",
+    "title": "Can a Crab Really Be a Taxi?",
+    "description": "Smooth Box Crab Reading",
+    "category": "Animal Adventures",
+    "cefr": "A1 Starter",
+    "readTime": "4 min read",
+    "thumbnail": "./assets/crab-taxi-part-1.png",
+    "file": "./data/crab-taxi.json"
+  },
+  {
+    "id": "afraid-of-spiders",
+    "title": "Why Are Some People Afraid of Spiders?",
+    "description": "Curious Nature Story",
+    "category": "Animal Adventures",
+    "cefr": "A1–A2",
+    "readTime": "5 min read",
+    "thumbnail": "./assets/spider_coverpage.png",
+    "file": "./data/afraid-of-spiders.json"
+  },
+  {
+    "id": "beetle-sumo-japan",
+    "title": "Can Beetles Really Wrestle Like Sumo Fighters in Japan?",
+    "description": "Japanese Beetle Wrestling",
+    "category": "Animal Adventures",
+    "cefr": "A1–A2",
+    "readTime": "5 min read",
+    "thumbnail": "./assets/beetle-sumo-cover.png",
+    "file": "./data/beetle-sumo-japan.json"
+  },
+  {
+    "id": "babies-sent-by-post",
+    "title": "Were Babies Sent by Post?",
+    "description": "Unusual History Tale",
+    "category": "Classic Fairy Tales",
+    "cefr": "A1–A2",
+    "readTime": "5 min read",
+    "thumbnail": "./assets/post_cover.png",
+    "file": "./data/babies-sent-by-post.json"
+  },
+  {
+    "id": "lake-natron-statues",
+    "title": "Can This Lake Turn Animals into Statues?",
+    "description": "The Mystery of Lake Natron",
+    "category": "Classic Fairy Tales",
+    "cefr": "A2",
+    "readTime": "6 min read",
+    "thumbnail": "./assets/Natron_coverpage.png",
+    "file": "./data/lake-natron-statues.json"
+  },
+  {
+    "id": "deep-ocean-scary",
+    "title": "Is the Deep Ocean Scary?",
+    "description": "Deep Sea Wonders",
+    "category": "Magical Worlds",
+    "cefr": "A1–A2",
+    "readTime": "5 min read",
+    "thumbnail": "./assets/Deep_ocean_cover.png",
+    "file": "./data/deep-ocean-scary.json"
+  },
+  {
+    "id": "kraken-sea-legend",
+    "title": "What Is the Kraken?",
+    "description": "Legendary Sea Monster",
+    "category": "Magical Worlds",
+    "cefr": "A2",
+    "readTime": "5 min read",
+    "thumbnail": "./assets/Kraken_cover.png",
+    "file": "./data/kraken-sea-legend.json"
+  },
+  {
+    "id": "why-do-people-dream",
+    "title": "Why Do People Dream?",
+    "description": "Sleep & Nighttime Wonders",
+    "category": "Bedtime Stories",
+    "cefr": "A1–A2",
+    "readTime": "4 min read",
+    "thumbnail": "./assets/dream_cover.png",
+    "file": "./data/why-do-people-dream.json"
+  }
+]

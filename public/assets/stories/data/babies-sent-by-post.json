@@ -1,0 +1,105 @@
+{
+  "id": "babies-sent-by-post",
+  "title": "Were Babies Sent by Post?",
+  "level": "A1-A2",
+  "description": "Unusual History Fact",
+  "thumbnail": "./assets/post_cover.png",
+  "parts": [
+    {
+      "type": "true_false",
+      "label": "Part 1/4",
+      "title": "True or False",
+      "text": "This sounds like a joke, but a long time ago in the United States, a few babies were sent by post for short trips.",
+      "image": "./assets/post1.png",
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "tf",
+          "text": "A few babies were sent by post in the United States long ago.",
+          "correct": "True"
+        },
+        {
+          "id": "q2",
+          "kind": "tf",
+          "text": "This happened yesterday.",
+          "correct": "False"
+        }
+      ]
+    },
+    {
+      "type": "mcq",
+      "label": "Part 2/4",
+      "title": "Multiple Choice",
+      "text": "This happened after the postal service started sending packages. Some parents put stamps on their child’s clothes and sent the child with a postman.",
+      "image": "./assets/post2.png",
+      "questions": [
+        {
+          "id": "q3",
+          "kind": "mcq",
+          "text": "When did this happen?",
+          "choices": [
+            "A. After the postal service started sending packages",
+            "B. After people invented mobile phones",
+            "C. After schools closed",
+            "D. After trains disappeared"
+          ],
+          "correct": "A. After the postal service started sending packages"
+        },
+        {
+          "id": "q4",
+          "kind": "mcq",
+          "text": "Where did some parents put stamps?",
+          "choices": [
+            "A. On the child’s clothes",
+            "B. On the child’s shoes only",
+            "C. On a school bag",
+            "D. On a toy box"
+          ],
+          "correct": "A. On the child’s clothes"
+        }
+      ]
+    },
+    {
+      "type": "wh_questions",
+      "label": "Part 3/4",
+      "title": "WH Questions",
+      "text": "It sounds shocking today, and it was not normal. It happened only in a few strange cases. The babies were not put in boxes. They travelled safely with trusted postmen.",
+      "image": "./assets/post3.png",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "open",
+          "text": "Were the babies put in boxes?",
+          "expectedIdea": "No, they were not put in boxes."
+        },
+        {
+          "id": "q6",
+          "kind": "open",
+          "text": "Who travelled with the babies?",
+          "expectedIdea": "Trusted postmen travelled with them."
+        }
+      ]
+    },
+    {
+      "type": "critical_thinking",
+      "label": "Part 4/4",
+      "title": "Critical Thinking",
+      "text": "Still, the idea was very unusual. Later, the rules changed clearly. After that, sending children by post was not allowed anymore. It is a weird history fact.",
+      "image": "./assets/post4.png",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Why do you think the rules changed?",
+          "expectedIdea": "The student gives a simple reason about safety or rules."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "Do you think this history fact is funny, strange, or shocking? Why?",
+          "expectedIdea": "The student gives an opinion and a simple reason."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "afraid-of-spiders",
+  "title": "Why Are Some People Afraid of Spiders?",
+  "level": "A1-A2",
+  "thumbnail": "./assets/spider_coverpage.png",
+  "parts": [
+    {
+      "type": "true_false",
+      "label": "Part 1/4",
+      "title": "True or False",
+      "text": "Some people are afraid of spiders because spiders look strange. They have many legs and move quickly. This fear is called arachnophobia. A person may feel scared.",
+      "image": "./assets/spider1.png",
+      "questions": [
+        {
+          "id": "q1",
+          "kind": "tf",
+          "text": "The fear of spiders is called arachnophobia.",
+          "correct": "True"
+        },
+        {
+          "id": "q2",
+          "kind": "tf",
+          "text": "Spiders usually have only two legs.",
+          "correct": "False"
+        }
+      ]
+    },
+    {
+      "type": "mcq",
+      "label": "Part 2/4",
+      "title": "Multiple Choice",
+      "text": "A small spider can make some people feel nervous. Their heart may beat fast. They may want to run away. Sometimes this fear starts in childhood.",
+      "image": "./assets/spider2.png",
+      "questions": [
+        {
+          "id": "q3",
+          "kind": "mcq",
+          "text": "What may happen when a person sees a spider?",
+          "choices": [
+            "A. Their heart may beat fast",
+            "B. They may start dancing",
+            "C. They may forget their name",
+            "D. They may fall asleep"
+          ],
+          "correct": "A. Their heart may beat fast"
+        },
+        {
+          "id": "q4",
+          "kind": "mcq",
+          "text": "When can this fear start?",
+          "choices": [
+            "A. Only in old age",
+            "B. During childhood",
+            "C. Only at school",
+            "D. After eating food"
+          ],
+          "correct": "B. During childhood"
+        }
+      ]
+    },
+    {
+      "type": "wh_questions",
+      "label": "Part 3/4",
+      "title": "WH Questions",
+      "text": "The fear can come from a bad experience. It can also come from seeing others act afraid. Stories and films can make spiders seem very dangerous.",
+      "image": "./assets/spider3.png",
+      "questions": [
+        {
+          "id": "q5",
+          "kind": "open",
+          "text": "What can cause fear of spiders?",
+          "expectedIdea": "A bad experience or seeing others feel afraid."
+        },
+        {
+          "id": "q6",
+          "kind": "open",
+          "text": "How can stories and films affect people?",
+          "expectedIdea": "They can make spiders seem dangerous."
+        }
+      ]
+    },
+    {
+      "type": "critical_thinking",
+      "label": "Part 4/4",
+      "title": "Critical Thinking",
+      "text": "Most spiders do not hurt humans. Many spiders are helpful because they eat insects. Still, fear can feel strong, even when there is no real danger.",
+      "image": "./assets/spider4.png",
+      "questions": [
+        {
+          "id": "q7",
+          "kind": "open",
+          "text": "Why do you think people still fear spiders?",
+          "expectedIdea": "The student gives a personal opinion and reason."
+        },
+        {
+          "id": "q8",
+          "kind": "open",
+          "text": "Do you think spiders are useful animals? Why?",
+          "expectedIdea": "The student gives an opinion about spiders eating insects."
+        }
+      ]
+    }
+  ]
+}
