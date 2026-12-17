@@ -3,7 +3,7 @@ const GL={"A":[80,["M40 0 L5 100","M40 0 L75 100","M18 66 L62 66"]],"B":[76,["M1
 const VOC={"A":[["Apple","apple"],["Ant","ant"],["Alligator","alligator"]],"B":[["Ball","ball"],["Banana","banana"],["Bird","bird"]],"C":[["Cake","cake"],["Car","car"],["Cat","cat"]],"D":[["Dog","dog"],["Drum","drum"],["Duck","duck"]],"E":[["Eagle","eagle"],["Egg","egg"],["Elephant","elephant"]],"F":[["Fish","fish"],["Flower","flower"],["Frog","frog"]],"G":[["Goat","goat"],["Grapes","grapes"],["Guitar","guitar"]],"H":[["Hat","hat"],["Horse","horse"],["House","house"]],"I":[["Ice cream","ice_cream"],["Igloo","igloo"],["Insect","insect"]],"J":[["Jaguar","jaguar"],["Jellyfish","jellyfish"],["Jug","jug"]],"K":[["Kangaroo","kangaroo"],["Key","key"],["Kite","kite"]],"L":[["Lamp","lamp"],["Leaf","leaf"],["Lion","lion"]],"M":[["Mango","mango"],["Monkey","monkey"],["Moon","moon"]],"N":[["Nest","nest"],["Nose","nose"],["Notebook","notebook"]],"O":[["Octopus","octopus"],["Orange","orange"],["Owl","owl"]],"P":[["Parrot","parrot"],["Pencil","pencil"],["Penguin","penguin"]],"Q":[["Queen","queen"],["Question mark","question_mark"],["Quilt","quilt"]],"R":[["Rabbit","rabbit"],["Rainbow","rainbow"],["Robot","robot"]],"S":[["Snake","snake"],["Star","star"],["Sun","sun"]],"T":[["Tiger","tiger"],["Train","train"],["Turtle","turtle"]],"U":[["Umbrella","umbrella"],["Unicorn","unicorn"],["Uniform","uniform"]],"V":[["Van","van"],["Vase","vase"],["Violin","violin"]],"W":[["Watch","watch"],["Watermelon","watermelon"],["Whale","whale"]],"X":[["Box with X","box_with_x"],["X-ray","x_ray_hand"],["Xylophone","xylophone"]],"Y":[["Yacht","yacht"],["Yak","yak"],["Yo-yo","yo_yo"]],"Z":[["Zebra","zebra"],["Zipper","zipper"],["Zoo","zoo_entrance"]]};
 const IMGS=null; /*IMGS*/
 const AUDIO=null; /*AUDIO*/
-const wordImg=(s,d='img')=>IMGS?IMGS[d+'/'+s]:`${d}/${s}.jpg`;
+const wordImg=(s,d='img')=>IMGS?IMGS[d+'/'+s]:`https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/alphabet/${d}/${s}.jpg`;
 
 /* ---------- constants ---------- */
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -38,13 +38,13 @@ const slug=w=>w.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const PHR={"Welcome! These pictures are letters of the English alphabet.": "p001", "Tap the letters. Do not tap the numbers or shapes.": "p002", "Listen and tap the letter.": "p003", "Point to each letter and say its name. Tap to hear.": "p004", "Tap the letter that is the same.": "p005", "Tap every letter you hear.": "p006", "These are capital letters. Tap to hear their names.": "p007", "Listen and tap the capital letter.": "p008", "Write the missing capital letters.": "p009", "These are small letters. Tap to hear their names.": "p010", "Listen and tap the small letter.": "p011", "Write the missing small letters.": "p012", "Match the big letter to the small letter.": "p013", "Find the small letter for each big letter.": "p014", "Sing the alphabet. Point to each letter.": "p015", "Put the missing letters of the song back.": "p016", "What comes next in the song?": "p017", "Find the letters in the pictures.": "p018", "Count the letters.": "p019", "Say the capital letters. Tap to hear them.": "p020", "Trace the capital": "p021", "Say the small letters. Tap to hear them.": "p022", "Trace the small": "p023", "Match each capital letter to its small letter.": "p024", "Look at the capital letter. Tap the matching small letter.": "p025", "Look at the small letter. Tap the matching capital letter.": "p026", "Which letter is missing?": "p027", "Which small letter is missing?": "p028", "This is the letter": "p029", "Capital": "p030", "Small": "p031", "Tap the letters and pictures to hear them.": "p032", "Put your finger on the number one. Trace the capital": "p033", "Now trace the small": "p034", "Start at the number one.": "p035", "Again. There are fewer clues this time!": "p036", "Tap every": "p037", "You can see.": "p038", "Which picture starts with the letter": "p039", "Put the missing letters on the train.": "p040", "Time to colour! Pick a colour and tap the picture.": "p041", "Look at the letter train. Say the letters in order from": "p042", "To": "p043", "Put the mixed up letters in order.": "p044", "What letter comes next or before?": "p045", "Put the letters": "p046", "In order.": "p047", "Start at": "p048", "Follow the letters in order to": "p049", "Find the small letter.": "p050", "Find each letter in the chart.": "p051", "Tap the letter that is different.": "p052", "Find the letter. Look for big and small letters.": "p053", "Find the letter.": "p054", "Look at the picture. Tap the letter you can see in its name.": "p055", "Tap the picture that starts with the letter.": "p056", "Find the letters. Count them.": "p057", "Part 1. Tap the capital letter.": "p058", "Part 2. Tap the small letter.": "p059", "Part 3. Match the big letter to the small letter.": "p060", "Part 4. Put the letters in order.": "p061", "Part 5. Write the missing letters.": "p062", "Part 6. Which letter does the picture start with?": "p063", "Part 7. Trace the letter neatly.": "p064", "Tap the letter": "p065", "Find the small letter for capital": "p066", "Find the capital letter for small": "p067", "Look for big and small letters.": "p068", "Which letter does it start with?": "p069", "Which letter comes before": "p070", "How many": "p071", "Can you see? Count the big and small ones.": "p072", "Eight": "p073", "Six": "p074", "Five": "p075", "That is a shape.": "p076", "Seven": "p077", "Three": "p078", "One": "p079", "Which letter comes after": "p080", "Four": "p081", "Two": "p082", "Well done! You finished letter": "p083", "Nine": "p084", "Ten": "p085", "Great!": "p086", "Super!": "p087", "Brilliant!": "p088", "Well done!": "p089", "Practice done! Well done!": "p090", "Congratulations! You are an alphabet champion!": "p091", "Well done! You finished the lesson.": "p092"};
 const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
 let HAS_AUDIO=!!AUDIO,spTok=0,curAud=null;
-if(!AUDIO)try{fetch('audio/n_A.mp3',{method:'HEAD'}).then(r=>{HAS_AUDIO=r.ok}).catch(()=>{})}catch(e){}
+if(!AUDIO)try{fetch('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/n_A.mp3',{method:'HEAD'}).then(r=>{HAS_AUDIO=r.ok}).catch(()=>{})}catch(e){}
 function segs(t){const out=[];String(t).split(/(\u2039.\u203A|\u00AB.*?\u00BB)/).forEach(p=>{if(!p)return;
   if(p[0]==='\u2039')out.push({k:'n',v:p[1]});else if(p[0]==='\u00AB')out.push({k:'w',v:p.slice(1,-1)});
   else{const x=p.replace(/^[\s.,!?;:]+/,'').replace(/[\s,;:]+$/,'').trim();if(x&&/[A-Za-z0-9]/.test(x))out.push({k:'p',v:x[0].toUpperCase()+x.slice(1)})}});return out}
 function tts(t,rate){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-GB';u.rate=rate;u.pitch=1.1;const v=s.getVoices().find(v=>v.lang==='en-GB'||v.lang==='en_GB');if(v)u.voice=v;s.speak(u)}catch(e){}}
 async function playSeq(ids,tok,fb){for(let i=0;i<ids.length;i++){if(tok!==spTok)return;
-  const ok=await new Promise(res=>{const a=new Audio(AUDIO?AUDIO[ids[i]]:`audio/${ids[i]}.mp3`);curAud=a;a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))});
+  const ok=await new Promise(res=>{const a=new Audio(AUDIO?AUDIO[ids[i]]:`https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/${ids[i]}.mp3`);curAud=a;a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))});
   if(!ok){if(i===0&&tok===spTok)fb();return}}}
 function speak(t,rate=.85){if(S.mute||!t)return;const tok=++spTok;
  try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(curAud){try{curAud.pause()}catch(e){}curAud=null}
@@ -58,7 +58,7 @@ function confetti(n=90){const c=document.createElement('canvas');c.className='cf
 function toast(t){const e=el(`<div class="toast">${t}</div>`);document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
 
 /* ---------- mascot + icons ---------- */
-const mascot=(s=90,mood='happy')=>`<img class="mas-img ${mood}" src="/assets/characters/girl_waving.png" width="${s}" height="${s}" alt="" aria-hidden="true">`;
+const mascot=(s=90,mood='happy')=>`<img class="mas-img ${mood}" src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png" width="${s}" height="${s}" alt="" aria-hidden="true">`;
 const STARSVG='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.6 5.9 21.1l1.4-6.8L2.2 9.6l6.9-.8z" fill="#FFD978" stroke="#D49B22" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const NI={learn:'<svg viewBox="0 0 24 24"><path d="M12 3l9 7.2V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.8z" fill="currentColor"/></svg>',
  practice:'<svg viewBox="0 0 24 24"><path d="M13.5 2L4.5 14H11l-1 8 9-12h-6.5z" fill="currentColor"/></svg>',
@@ -449,7 +449,7 @@ function focus(inner){app.className='focus';app.innerHTML=`<div class="lw">${inn
 function shell(active,inner,rail=''){app.className='shell';app.style.removeProperty('--c');app.style.removeProperty('--cd');
  const items=[['home','Learn','learn'],['practice','Practice','practice'],['cards','Stickers','stickers'],['parent','Grown-ups','parent']];
  const nav=items.map(([k,l,i])=>`<button class="nv ${active===k?'on':''}" data-a="${k}"><span class="ni">${NI[i]}</span><span class="nl">${l}</span></button>`).join('');
- app.innerHTML=`<nav class="side" aria-label="Main menu"><div class="brand"><img src="/assets/characters/girl_waving.png" alt=""><div><small>Storybook English</small>Alphabet<br>Adventure</div></div>${nav}<div style="flex:1"></div><button class="nv" data-a="mute"><span class="ni">${S.mute?NI.mute:NI.sound}</span><span class="nl">Sound ${S.mute?'off':'on'}</span></button></nav>
+ app.innerHTML=`<nav class="side" aria-label="Main menu"><div class="brand"><img src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png" alt=""><div><small>Storybook English</small>Alphabet<br>Adventure</div></div>${nav}<div style="flex:1"></div><button class="nv" data-a="mute"><span class="ni">${S.mute?NI.mute:NI.sound}</span><span class="nl">Sound ${S.mute?'off':'on'}</span></button></nav>
   <div class="main">${inner}</div><aside class="rail">${rail}</aside><nav class="tabs" aria-label="Main menu">${nav}</nav>`;
  window.scrollTo(0,0)}
 const chips=()=>`<div class="chip" title="Stars">${ic.star}${total()}</div><div class="chip" title="Day streak">${ic.flame}${S.streak||0}</div>`;
@@ -468,7 +468,7 @@ function home(){cur.fn=home;const nx=nextLesson();const nm=S.name?esc(S.name):''
   const nodes=u.lessons.map((l,i)=>{const d=S.done[l.id];const open=isOpen({...l,unit:u,idx:i});const isNext=nx&&nx.id===l.id;const off=Math.round(Math.sin(i*1.15)*62);const lcl=l.letter!==undefined?lc(l.letter):[c,cd];
    return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?'<span class="go">START</span>':''}</button>${isNext?`<div class="mp" style="${off>20?'left:auto;right:112px':''}">${mascot(70,'cheer')}</div>`:''}<div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
   return `<section class="us" style="--c:${c};--cd:${cd}"><div class="unit"><img src="${wordImg(u.img)}" alt=""><div style="min-width:0"><small>Unit ${u.n} · ${dn} of ${u.lessons.length} done</small><h2>${esc(u.title)}</h2><div class="upb"><i style="width:${Math.round(dn/u.lessons.length*100)}%"></i></div></div></div><div class="map">${nodes}</div></section>`}).join('');
- shell('home',`<div class="mtop"><img class="mlogo" src="/assets/characters/girl_waving.png" alt="Alphabet Adventure"><div class="sp"></div>${chips()}<button class="icon" data-a="mute" aria-label="Sound">${S.mute?NI.mute:NI.sound}</button></div>
+ shell('home',`<div class="mtop"><img class="mlogo" src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png" alt="Alphabet Adventure"><div class="sp"></div>${chips()}<button class="icon" data-a="mute" aria-label="Sound">${S.mute?NI.mute:NI.sound}</button></div>
   <div class="hero">${mascot(104,doneCount()?'happy':'cheer')}<div class="bubble">${say}</div></div>${cont}
   ${doneCount()>=2?`<button class="prac" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#F2A104')}</span><span><b>Quick practice</b><span>${weak?'Polish the letters you found tricky':'A mix of everything you know'}</span></span></button>`:''}${units}`,railHtml());
  requestAnimationFrame(()=>{drawPaths();const n=$('.node.next');if(n&&doneCount())try{n.scrollIntoView({block:'center'})}catch(e){}});setTimeout(drawPaths,400)}
@@ -546,8 +546,8 @@ function parent(){cur.fn=parent;
  $('#ua').onchange=e=>{S.unlockAll=e.target.checked;save()};$('#pn').oninput=e=>{S.name=e.target.value;save()}}
 function welcome(){app.className='focus';setCol(UC[4]);
  app.innerHTML=`<div class="welcome-wrap">
-  <img class="botanical bot-tl" src="/assets/decorations/leaves.png" alt="" aria-hidden="true">
-  <img class="botanical bot-br" src="/assets/decorations/flowers.png" alt="" aria-hidden="true">
+  <img class="botanical bot-tl" src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/leaves.png" alt="" aria-hidden="true">
+  <img class="botanical bot-br" src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/flowers.png" alt="" aria-hidden="true">
   <div class="welcome-card">
    <div class="welcome-copy">
     <span class="w-pill">Storybook Letters • A–Z</span>
@@ -562,7 +562,7 @@ function welcome(){app.className='focus';setCol(UC[4]);
    </div>
    <div class="welcome-art">
     <div class="w-halo" aria-hidden="true"></div>
-    <img src="/assets/characters/hero_girl_books.png" alt="Young girl sitting with illustrated storybooks">
+    <img src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/hero_girl_books.png" alt="Young girl sitting with illustrated storybooks">
    </div>
   </div>
  </div>`;

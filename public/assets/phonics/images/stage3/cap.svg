@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
-  <rect width="400" height="400" fill="#FFFFFF"/>
-  <ellipse cx="200" cy="312" rx="115" ry="16" fill="#E2E8F0"/>
-  <!-- Baseball cap -->
-  <path d="M95 230 C95 145 145 110 205 110 C265 110 305 150 305 230 Z" fill="#2563EB"/>
-  <path d="M205 110 C225 110 245 150 245 230" stroke="#1D4ED8" stroke-width="6" fill="none"/>
-  <circle cx="205" cy="108" r="10" fill="#FBBF24"/>
-  <path d="M95 230 C160 218 275 222 338 248 C305 268 185 265 95 245 Z" fill="#1D4ED8"/>
-</svg>

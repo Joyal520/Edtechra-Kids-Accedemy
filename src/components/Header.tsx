@@ -15,13 +15,13 @@ export function Header({ appName, onHomeClick, onProfileClick, onInfoLinkClick }
     <header className="sticky top-0 z-40 border-b border-[#EADBC8]/70 bg-[#FFF9EF]/92 backdrop-blur-md">
       {/* Subtle botanical corner accents */}
       <img
-        src="/assets/decorations/leaves.png"
+        src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/leaves.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -top-3 left-2 hidden h-14 w-14 object-contain opacity-35 sm:block"
       />
       <img
-        src="/assets/decorations/flowers.png"
+        src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/flowers.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -top-2 right-2 hidden h-12 w-12 object-contain opacity-35 sm:block"
@@ -41,7 +41,7 @@ export function Header({ appName, onHomeClick, onProfileClick, onInfoLinkClick }
         >
           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FFD978] bg-[#FFF4DB] shadow-sm transition-transform duration-300 group-hover:scale-105">
             <img
-              src="/assets/characters/girl_waving.png"
+              src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png"
               alt="EdTechra Kids Academy mascot"
               className="h-10 w-10 object-contain"
             />

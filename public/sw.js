@@ -1,14 +1,8 @@
-const CACHE_NAME = 'edtechra-kids-academy-v2';
+const CACHE_NAME = 'edtechra-kids-academy-v4';
 const PRECACHE_URLS = [
   '/manifest.json',
   '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png',
-  '/assets/characters/hero_girl_books.png',
-  '/assets/subjects/english.png',
-  '/assets/subjects/mathematics.png',
-  '/assets/subjects/science.png',
-  '/assets/subjects/digital_world.png',
-  '/assets/banners/learning_world_banner.png'
+  '/assets/icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -35,7 +29,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML / navigation requests so updates deploy immediately
   if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request)

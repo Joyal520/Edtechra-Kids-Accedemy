@@ -196,7 +196,7 @@ class Level1AudioManager {
     this.stop();
     const myRun = this.runId;
     this.setPlaying(true);
-    const promptUrl = `/audio/level-1/prompts/${promptKey}.mp3`;
+    const promptUrl = `https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/instructions/${promptKey}.mp3`;
     await this.playUrlSingle(promptUrl, undefined, myRun);
     if (myRun === this.runId) {
       await new Promise((r) => window.setTimeout(r, 120));
@@ -213,7 +213,7 @@ class Level1AudioManager {
     this.stop();
     const myRun = this.runId;
     this.setPlaying(true);
-    await this.playUrlSingle(`/audio/level-1/prompts/${promptKey}.mp3`, fallbackText, myRun);
+    await this.playUrlSingle(`https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/instructions/${promptKey}.mp3`, fallbackText, myRun);
     if (myRun === this.runId) {
       this.setPlaying(false);
     }

@@ -78,7 +78,7 @@ export function StorybookModal({
           <>
             <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] p-2">
               <img
-                src="/assets/characters/girl_waving.png"
+                src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png"
                 alt="Learner profile"
                 className="h-full w-full object-contain"
               />

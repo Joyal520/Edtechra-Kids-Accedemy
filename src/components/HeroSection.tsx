@@ -17,7 +17,7 @@ export function HeroSection({ hero, onExploreClick }: HeroSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-35"
         style={{
-          backgroundImage: "url('/assets/backgrounds/homepage_background_16x9.png')",
+          backgroundImage: "url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/backgrounds/homepage_background_16x9.png')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 65%, transparent 100%)',
@@ -71,7 +71,7 @@ export function HeroSection({ hero, onExploreClick }: HeroSectionProps) {
 
             {/* Floating butterfly accent */}
             <img
-              src="/assets/decorations/butterflies.png"
+              src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/butterflies.png"
               alt=""
               aria-hidden="true"
               className="animate-gentle-sway pointer-events-none absolute top-2 left-4 z-10 h-16 w-16 object-contain opacity-90 sm:top-4 sm:left-8 sm:h-20 sm:w-20"
@@ -79,7 +79,7 @@ export function HeroSection({ hero, onExploreClick }: HeroSectionProps) {
 
             {/* Floating botanical flowers accent */}
             <img
-              src="/assets/decorations/flowers.png"
+              src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/flowers.png"
               alt=""
               aria-hidden="true"
               className="animate-gentle-float pointer-events-none absolute right-3 bottom-4 z-10 h-20 w-20 object-contain opacity-85 sm:right-6 sm:h-24 sm:w-24"

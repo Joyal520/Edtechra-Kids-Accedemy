@@ -43,7 +43,7 @@ export function CategoriesSection({
     >
       {/* Subtle botanical decoration */}
       <img
-        src="/assets/decorations/small_birds.png"
+        src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/small_birds.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute top-8 right-6 hidden h-20 w-20 object-contain opacity-65 lg:block"

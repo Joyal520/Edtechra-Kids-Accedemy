@@ -14,13 +14,13 @@ export function EnglishDashboard({
     <section className="relative min-h-[calc(100vh-140px)] overflow-hidden bg-[#FFF9EF] py-8 pb-20 sm:py-12">
       {/* Subtle watercolor botanical corner accents */}
       <img
-        src="/assets/decorations/leaves.png"
+        src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/leaves.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute top-4 left-4 hidden h-24 w-24 object-contain opacity-35 lg:block"
       />
       <img
-        src="/assets/decorations/butterflies.png"
+        src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/butterflies.png"
         alt=""
         aria-hidden="true"
         className="animate-gentle-sway pointer-events-none absolute top-10 right-8 hidden h-20 w-20 object-contain opacity-70 lg:block"
