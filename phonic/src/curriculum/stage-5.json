@@ -1,0 +1,3586 @@
+{
+  "theme": {
+    "id": 5,
+    "levelNumber": 5,
+    "levelName": "Super Spellers",
+    "stageLabel": "Stage 5 • Grades 1–2",
+    "ageRange": "Ages 6–8",
+    "worldName": "Magic Reading Castle",
+    "worldEmoji": "🏰",
+    "colorHex": "#F59E0B",
+    "accentHex": "#FBBF24",
+    "bgGradient": "from-amber-400 to-orange-500",
+    "badgeBg": "bg-amber-100 text-amber-800",
+    "borderHex": "#FCD34D",
+    "description": "Unlock Magic e, soft c/g, silent letters, alternative vowel spellings, diphthongs and schwa!"
+  },
+  "units": [
+    {
+      "unitNumber": 17,
+      "stageId": 5,
+      "title": "ay ou ie ea oy",
+      "subtitle": "Alternative vowel teams",
+      "focusLabel": "Alternative vowel teams",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (ay, ou, ie, ea, oy), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Parent and teacher tip One sound can be spelled in many ways. Make a 'word wall' for each spelling and add new words as you find them. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. d ay p l ay s t ay ou t sh ou t c l ou d p ie t ie ea t s ea b oy t oy MATCH IT Read each word. Draw a line to its picture. pie toy cloud hay WORD CHAIN Read each word. Only one sound changes each time. Which one? day say pay play clay TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. oh their people could called READ THE SENTENCES Pink underlined words are tricky words. The boy can play all day. Shout it out loud! A pie is on the tray. I can eat at the sea. READ THE STORY Read it once slowly. Read it again with a happy voice. A Day at the Sea The boy and his dad went to the sea. They could play all day. A cloud came, and out came the rain. They ran home to eat pie. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "ay",
+          "upperLower": "Aay",
+          "keyword": "hay",
+          "soundCue": "ay",
+          "action": "ay says 'ay' as in day. It usually comes at the end of a word: day, play, stay.",
+          "chant": "Hooray, hooray, we play all day!"
+        },
+        {
+          "id": "card-2",
+          "grapheme": "ou",
+          "upperLower": "Oou",
+          "keyword": "cloud",
+          "soundCue": "ou",
+          "action": "ou says 'ow' as in cloud. Look for it in the middle of words: out, shout, house.",
+          "chant": "Out, out, shout it out, a cloud above the house!"
+        },
+        {
+          "id": "card-3",
+          "grapheme": "ie",
+          "upperLower": "Iie",
+          "keyword": "pie",
+          "soundCue": "ie",
+          "action": "ie often says 'igh' at the end of a short word: pie, tie, lie.",
+          "chant": "Pie, tie, lie and die: ie says igh, oh my!"
+        },
+        {
+          "id": "card-4",
+          "grapheme": "ea",
+          "upperLower": "Eea",
+          "keyword": "leaf",
+          "soundCue": "ea",
+          "action": "ea often says 'ee' as in leaf, sea and eat.",
+          "chant": "Eat a peach at the beach, ea, ea, ea!"
+        },
+        {
+          "id": "card-5",
+          "grapheme": "oy",
+          "upperLower": "Ooy",
+          "keyword": "toy",
+          "soundCue": "oy",
+          "action": "oy says 'oi' and comes at the end of a word: toy, boy, joy.",
+          "chant": "Boy oh boy, what a toy, oy, oy, oy!"
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "day",
+          "phonemes": [
+            "d",
+            "ay"
+          ]
+        },
+        {
+          "word": "play",
+          "phonemes": [
+            "p",
+            "l",
+            "ay"
+          ]
+        },
+        {
+          "word": "stay",
+          "phonemes": [
+            "s",
+            "t",
+            "ay"
+          ]
+        },
+        {
+          "word": "out",
+          "phonemes": [
+            "ou",
+            "t"
+          ]
+        },
+        {
+          "word": "shout",
+          "phonemes": [
+            "sh",
+            "ou",
+            "t"
+          ]
+        },
+        {
+          "word": "cloud",
+          "phonemes": [
+            "c",
+            "l",
+            "ou",
+            "d"
+          ]
+        },
+        {
+          "word": "pie",
+          "phonemes": [
+            "p",
+            "ie"
+          ]
+        },
+        {
+          "word": "tie",
+          "phonemes": [
+            "t",
+            "ie"
+          ]
+        },
+        {
+          "word": "eat",
+          "phonemes": [
+            "ea",
+            "t"
+          ]
+        },
+        {
+          "word": "sea",
+          "phonemes": [
+            "s",
+            "ea"
+          ]
+        },
+        {
+          "word": "boy",
+          "phonemes": [
+            "b",
+            "oy"
+          ]
+        },
+        {
+          "word": "toy",
+          "phonemes": [
+            "t",
+            "oy"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "pie",
+        "toy",
+        "cloud",
+        "hay"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "day",
+            "say",
+            "pay",
+            "play",
+            "clay"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "oh",
+        "their",
+        "people",
+        "could",
+        "called"
+      ],
+      "sentences": [
+        "The boy can play all day.",
+        "Shout it out loud!",
+        "A pie is on the tray.",
+        "I can eat at the sea."
+      ],
+      "story": {
+        "title": "A Day at the Sea",
+        "paragraphs": [
+          "The boy and his dad went to the sea.",
+          "They could play all day. A cloud came, and out came the rain.",
+          "They ran home to eat pie."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "day",
+        "out",
+        "pie",
+        "eat",
+        "toy"
+      ],
+      "dictationSentence": "The boy can play.",
+      "iCanStatements": [
+        "I can say the sounds ay, ou, ie, ea, oy.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Hop",
+        "description": "Put the sound cards on the floor in a line. Say a sound and hop to it. Say it again as you land!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 18,
+      "stageId": 5,
+      "title": "ir ue aw wh ph",
+      "subtitle": "Vowel & digraph teams",
+      "focusLabel": "Vowel & digraph teams",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (ir, ue, aw, wh, ph), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Parent and teacher tip Ask your child to hunt for these spellings in a favourite storybook and tally how many they find. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. g ir l b ir d sh ir t b l ue g l ue c l ue s aw p aw d r aw wh e n wh a t ph o n e MATCH IT Read each word. Draw a line to its picture. bird phone whale paw TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. Mr Mrs looked asked water READ THE SENTENCES Pink underlined words are tricky words. The girl has a blue shirt. A bird is in the tree. I saw a whale. What can you draw? READ THE STORY Read it once slowly. Read it again with a happy voice. The Blue Bird A girl has a blue shirt. A blue bird sat on her hand. She saw a clue on the bird's leg. It was a phone number! LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "ir",
+          "upperLower": "Iir",
+          "keyword": "girl",
+          "soundCue": "ir",
+          "action": "ir says 'ur' as in girl, bird and shirt.",
+          "chant": "A bird, a girl, a shirt that twirls, ir, ir, ir."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "ue",
+          "upperLower": "Uue",
+          "keyword": "blue",
+          "soundCue": "ue",
+          "action": "ue says 'oo' as in blue, glue and clue.",
+          "chant": "Blue glue, a true clue, ue, ue, ue!"
+        },
+        {
+          "id": "card-3",
+          "grapheme": "aw",
+          "upperLower": "Aaw",
+          "keyword": "paw",
+          "soundCue": "aw",
+          "action": "aw says 'or' as in paw, saw and draw.",
+          "chant": "Paw, claw, saw and draw, aw, aw, aw!"
+        },
+        {
+          "id": "card-4",
+          "grapheme": "wh",
+          "upperLower": "Wwh",
+          "keyword": "whale",
+          "soundCue": "wh",
+          "action": "wh begins question words: what, when, where, why.",
+          "chant": "Whale and wheel, when and what, wh, wh, wh!"
+        },
+        {
+          "id": "card-5",
+          "grapheme": "ph",
+          "upperLower": "Pph",
+          "keyword": "phone",
+          "soundCue": "ph",
+          "action": "ph says 'f' as in phone, photo and dolphin.",
+          "chant": "Ph says f: phone, photo, dolphin!"
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "girl",
+          "phonemes": [
+            "g",
+            "ir",
+            "l"
+          ]
+        },
+        {
+          "word": "bird",
+          "phonemes": [
+            "b",
+            "ir",
+            "d"
+          ]
+        },
+        {
+          "word": "shirt",
+          "phonemes": [
+            "sh",
+            "ir",
+            "t"
+          ]
+        },
+        {
+          "word": "blue",
+          "phonemes": [
+            "b",
+            "l",
+            "ue"
+          ]
+        },
+        {
+          "word": "glue",
+          "phonemes": [
+            "g",
+            "l",
+            "ue"
+          ]
+        },
+        {
+          "word": "clue",
+          "phonemes": [
+            "c",
+            "l",
+            "ue"
+          ]
+        },
+        {
+          "word": "saw",
+          "phonemes": [
+            "s",
+            "aw"
+          ]
+        },
+        {
+          "word": "paw",
+          "phonemes": [
+            "p",
+            "aw"
+          ]
+        },
+        {
+          "word": "draw",
+          "phonemes": [
+            "d",
+            "r",
+            "aw"
+          ]
+        },
+        {
+          "word": "when",
+          "phonemes": [
+            "wh",
+            "e",
+            "n"
+          ]
+        },
+        {
+          "word": "what",
+          "phonemes": [
+            "wh",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "phone",
+          "phonemes": [
+            "ph",
+            "o",
+            "n",
+            "e"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "bird",
+        "phone",
+        "whale",
+        "paw"
+      ],
+      "wordChains": [],
+      "trickyWords": [
+        "Mr",
+        "Mrs",
+        "looked",
+        "asked",
+        "water"
+      ],
+      "sentences": [
+        "The girl has a blue shirt.",
+        "A bird is in the tree.",
+        "I saw a whale.",
+        "What can you draw?"
+      ],
+      "story": {
+        "title": "The Blue Bird",
+        "paragraphs": [
+          "A girl has a blue shirt. A blue bird sat on her hand.",
+          "She saw a clue on the bird's leg. It was a phone number!"
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "girl",
+        "bird",
+        "blue",
+        "saw",
+        "what"
+      ],
+      "dictationSentence": "I saw a bird.",
+      "iCanStatements": [
+        "I can say the sounds ir, ue, aw, wh, ph.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Snap",
+        "description": "Make two sets of sound cards. Turn them over one at a time. When two match, shout 'Snap!' and say the sound.",
+        "gameType": "memoryMatch"
+      }
+    },
+    {
+      "unitNumber": 19,
+      "stageId": 5,
+      "title": "Magic e (Split Digraphs)",
+      "subtitle": "a-e, i-e, o-e, u-e, e-e",
+      "focusLabel": "a-e, i-e, o-e, u-e, e-e",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (a-e, i-e, o-e, u-e, e-e), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Parent and teacher tip Show your child how the final e 'jumps over' one letter to change the vowel sound: cap becomes cape. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. c a k e m a k e g a m e b i k e t i m e f i v e h o m e b o n e n o s e c u b e t u n e h u g e MATCH IT Read each word. Draw a line to its picture. cake bike home cube WORD CHAIN Read each word. Only one sound changes each time. Which one? cake bake make take tape cape TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. one once friend school where READ THE SENTENCES Pink underlined words are tricky words. I can make a cake at home. Jake has a bike. Jane has a huge bone. Smile and wave. READ THE STORY Read it once slowly. Read it again with a happy voice. Jake's Cake Jake made a cake at home. It was a huge cake! His friend came on a bike. They ate the cake and smiled. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "a-e",
+          "upperLower": "a-e",
+          "keyword": "cake",
+          "soundCue": "a-e",
+          "action": "The 'magic e' at the end makes the a say its name: cake, make, game.",
+          "chant": "Make a cake, bake a cake, a-e, a-e, a-e!"
+        },
+        {
+          "id": "card-2",
+          "grapheme": "i-e",
+          "upperLower": "i-e",
+          "keyword": "bike",
+          "soundCue": "i-e",
+          "action": "The 'magic e' makes the i say its name: bike, time, five.",
+          "chant": "Ride my bike, one more time, i-e, i-e!"
+        },
+        {
+          "id": "card-3",
+          "grapheme": "o-e",
+          "upperLower": "o-e",
+          "keyword": "home",
+          "soundCue": "o-e",
+          "action": "The 'magic e' makes the o say its name: home, bone, nose.",
+          "chant": "Home, home, a bone at home, o-e, o-e!"
+        },
+        {
+          "id": "card-4",
+          "grapheme": "u-e",
+          "upperLower": "u-e",
+          "keyword": "cube",
+          "soundCue": "u-e",
+          "action": "The 'magic e' makes the u say its name: cube, tune, huge.",
+          "chant": "A cube of ice, so cool and nice, u-e, u-e!"
+        },
+        {
+          "id": "card-5",
+          "grapheme": "e-e",
+          "upperLower": "e-e",
+          "keyword": "these",
+          "soundCue": "e-e",
+          "action": "The 'magic e' makes the e say its name: these, Pete. This one is rare!",
+          "chant": "These and Pete, how neat, e-e, e-e!"
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "cake",
+          "phonemes": [
+            "c",
+            "a",
+            "k",
+            "e"
+          ]
+        },
+        {
+          "word": "make",
+          "phonemes": [
+            "m",
+            "a",
+            "k",
+            "e"
+          ]
+        },
+        {
+          "word": "game",
+          "phonemes": [
+            "g",
+            "a",
+            "m",
+            "e"
+          ]
+        },
+        {
+          "word": "bike",
+          "phonemes": [
+            "b",
+            "i",
+            "k",
+            "e"
+          ]
+        },
+        {
+          "word": "time",
+          "phonemes": [
+            "t",
+            "i",
+            "m",
+            "e"
+          ]
+        },
+        {
+          "word": "five",
+          "phonemes": [
+            "f",
+            "i",
+            "v",
+            "e"
+          ]
+        },
+        {
+          "word": "home",
+          "phonemes": [
+            "h",
+            "o",
+            "m",
+            "e"
+          ]
+        },
+        {
+          "word": "bone",
+          "phonemes": [
+            "b",
+            "o",
+            "n",
+            "e"
+          ]
+        },
+        {
+          "word": "nose",
+          "phonemes": [
+            "n",
+            "o",
+            "s",
+            "e"
+          ]
+        },
+        {
+          "word": "cube",
+          "phonemes": [
+            "c",
+            "u",
+            "b",
+            "e"
+          ]
+        },
+        {
+          "word": "tune",
+          "phonemes": [
+            "t",
+            "u",
+            "n",
+            "e"
+          ]
+        },
+        {
+          "word": "huge",
+          "phonemes": [
+            "h",
+            "u",
+            "g",
+            "e"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "cake",
+        "bike",
+        "home",
+        "cube"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "cake",
+            "bake",
+            "make",
+            "take",
+            "tape",
+            "cape"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "one",
+        "once",
+        "friend",
+        "school",
+        "where"
+      ],
+      "sentences": [
+        "I can make a cake at home.",
+        "Jake has a bike.",
+        "Jane has a huge bone.",
+        "Smile and wave."
+      ],
+      "story": {
+        "title": "Jake's Cake",
+        "paragraphs": [
+          "Jake made a cake at home. It was a huge cake!",
+          "His friend came on a bike. They ate the cake and smiled."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "cake",
+        "game",
+        "bike",
+        "home",
+        "cube"
+      ],
+      "dictationSentence": "I like the cake.",
+      "iCanStatements": [
+        "I can say the sounds a-e, i-e, o-e, u-e, e-e.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Pop the Balloon",
+        "description": "Draw sounds on balloons. A grown-up says a sound. Pop the right balloon and say the sound.",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 20,
+      "stageId": 5,
+      "title": "One Sound, Many Spellings",
+      "subtitle": "Code chart & long vowel overview",
+      "focusLabel": "Code chart & long vowel overview",
+      "mode": "patterns-learn",
+      "bigIdea": "The same sound can be written in different ways. This chart is your sound-spelling code. Add new words to it!",
+      "objectives": [],
+      "parentTip": "Sort words by sound first, then by spelling. Sounds-first thinking helps children become confident spellers. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. r ai n p l ay c a k e s ee s ea h a p p y n igh t p ie s n ow m oo n n ew b l ue MATCH IT Read each word. Draw a line to its picture. snow sleep kite train TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. any many eye who through READ THE SENTENCES Pink underlined words are tricky words. The train is in the rain. We can play in the snow. I see the new moon. The kite is high at night. READ THE STORY Read it once slowly. Read it again with a happy voice. Snow Day It is a snow day! We play in the snow all day. We make a big snowman. At night, we sleep and dream. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "u20-card-1",
+          "grapheme": "Long a",
+          "keyword": "rain",
+          "soundCue": "Long a",
+          "spellingTip": "Pattern: ai rain, ay play, a-e cake, eigh eight",
+          "examples": [
+            "ai rain",
+            "ay play",
+            "a-e cake",
+            "eigh eight"
+          ]
+        },
+        {
+          "id": "u20-card-2",
+          "grapheme": "Long e",
+          "keyword": "see",
+          "soundCue": "Long e",
+          "spellingTip": "Pattern: ee see, ea sea, e-e these, y happy",
+          "examples": [
+            "ee see",
+            "ea sea",
+            "e-e these",
+            "y happy"
+          ]
+        },
+        {
+          "id": "u20-card-3",
+          "grapheme": "Long i",
+          "keyword": "night",
+          "soundCue": "Long i",
+          "spellingTip": "Pattern: igh night, ie pie, i-e bike, y cry",
+          "examples": [
+            "igh night",
+            "ie pie",
+            "i-e bike",
+            "y cry"
+          ]
+        },
+        {
+          "id": "u20-card-4",
+          "grapheme": "Long o",
+          "keyword": "boat",
+          "soundCue": "Long o",
+          "spellingTip": "Pattern: oa boat, ow snow, o-e home",
+          "examples": [
+            "oa boat",
+            "ow snow",
+            "o-e home"
+          ]
+        },
+        {
+          "id": "u20-card-5",
+          "grapheme": "Long oo",
+          "keyword": "moon",
+          "soundCue": "Long oo",
+          "spellingTip": "Pattern: oo moon, ue blue, ew new, u-e cube",
+          "examples": [
+            "oo moon",
+            "ue blue",
+            "ew new",
+            "u-e cube"
+          ]
+        },
+        {
+          "id": "u20-card-6",
+          "grapheme": "Soft c and g",
+          "keyword": "city",
+          "soundCue": "Soft c and g",
+          "spellingTip": "Pattern: city, cent, giant, gem",
+          "examples": [
+            "city",
+            "cent",
+            "giant",
+            "gem"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "Long a",
+          "words": [
+            "ai rain",
+            "ay play",
+            "a-e cake",
+            "eigh eight"
+          ]
+        },
+        {
+          "title": "Long e",
+          "words": [
+            "ee see",
+            "ea sea",
+            "e-e these",
+            "y happy"
+          ]
+        },
+        {
+          "title": "Long i",
+          "words": [
+            "igh night",
+            "ie pie",
+            "i-e bike",
+            "y cry"
+          ]
+        },
+        {
+          "title": "Long o",
+          "words": [
+            "oa boat",
+            "ow snow",
+            "o-e home"
+          ]
+        },
+        {
+          "title": "Long oo",
+          "words": [
+            "oo moon",
+            "ue blue",
+            "ew new",
+            "u-e cube"
+          ]
+        },
+        {
+          "title": "Soft c and g",
+          "words": [
+            "city",
+            "cent",
+            "giant",
+            "gem"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "rain",
+          "phonemes": [
+            "r",
+            "ai",
+            "n"
+          ]
+        },
+        {
+          "word": "play",
+          "phonemes": [
+            "p",
+            "l",
+            "ay"
+          ]
+        },
+        {
+          "word": "cake",
+          "phonemes": [
+            "c",
+            "a",
+            "k",
+            "e"
+          ]
+        },
+        {
+          "word": "see",
+          "phonemes": [
+            "s",
+            "ee"
+          ]
+        },
+        {
+          "word": "sea",
+          "phonemes": [
+            "s",
+            "ea"
+          ]
+        },
+        {
+          "word": "happy",
+          "phonemes": [
+            "h",
+            "a",
+            "p",
+            "p",
+            "y"
+          ]
+        },
+        {
+          "word": "night",
+          "phonemes": [
+            "n",
+            "igh",
+            "t"
+          ]
+        },
+        {
+          "word": "pie",
+          "phonemes": [
+            "p",
+            "ie"
+          ]
+        },
+        {
+          "word": "snow",
+          "phonemes": [
+            "s",
+            "n",
+            "ow"
+          ]
+        },
+        {
+          "word": "moon",
+          "phonemes": [
+            "m",
+            "oo",
+            "n"
+          ]
+        },
+        {
+          "word": "new",
+          "phonemes": [
+            "n",
+            "ew"
+          ]
+        },
+        {
+          "word": "blue",
+          "phonemes": [
+            "b",
+            "l",
+            "ue"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "snow",
+        "sleep",
+        "kite",
+        "train"
+      ],
+      "wordChains": [],
+      "trickyWords": [
+        "any",
+        "many",
+        "eye",
+        "who",
+        "through"
+      ],
+      "sentences": [
+        "The train is in the rain.",
+        "We can play in the snow.",
+        "I see the new moon.",
+        "The kite is high at night."
+      ],
+      "story": {
+        "title": "Snow Day",
+        "paragraphs": [
+          "It is a snow day! We play in the snow all day.",
+          "We make a big snowman. At night, we sleep and dream."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "rain",
+        "play",
+        "cake",
+        "see",
+        "night"
+      ],
+      "dictationSentence": "It is a new day.",
+      "iCanStatements": [
+        "I can read the new word patterns.",
+        "I can spell the dictation words.",
+        "I can read the story smoothly."
+      ],
+      "playGameIdea": {
+        "title": "Sound Treasure Hunt",
+        "description": "Hide sound cards around the room. Find one, say its sound and name something that starts with it.",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 21,
+      "stageId": 5,
+      "title": "Silent Letters & Tricky Bits",
+      "subtitle": "kn, wr, gn, mb, tch, dge",
+      "focusLabel": "kn, wr, gn, mb, tch, dge",
+      "mode": "patterns-learn",
+      "bigIdea": "Some letters are silent. We do not say them, but we still write them. Look carefully at these word patterns.",
+      "objectives": [],
+      "parentTip": "Silly pronunciation helps spelling: say 'k-nee' out loud when you write knee, then say it the right way. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. kn ee kn o t kn o ck wr a p wr i t e th u mb l a mb c a tch m a tch b a dge e dge gn a t MATCH IT Read each word. Draw a line to its picture. knot thumb lamb write TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. listen castle answer busy climb READ THE SENTENCES Pink underlined words are tricky words. Knock, knock, who is there? I can write my name. Catch the ball at the match. The lamb sat on my knee. READ THE STORY Read it once slowly. Read it again with a happy voice. The Lamb and the Knot A little lamb had a knot in its wool. I sat on my knee and looked at it. I did not knock it. I was gentle. Soon the knot was gone. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "u21-card-1",
+          "grapheme": "kn says n",
+          "keyword": "knee",
+          "soundCue": "kn says n",
+          "spellingTip": "Pattern: knee, knot, knock, knit",
+          "examples": [
+            "knee",
+            "knot",
+            "knock",
+            "knit"
+          ]
+        },
+        {
+          "id": "u21-card-2",
+          "grapheme": "wr says r",
+          "keyword": "wrap",
+          "soundCue": "wr says r",
+          "spellingTip": "Pattern: wrap, write, wrong, wrist",
+          "examples": [
+            "wrap",
+            "write",
+            "wrong",
+            "wrist"
+          ]
+        },
+        {
+          "id": "u21-card-3",
+          "grapheme": "gn says n",
+          "keyword": "gnat",
+          "soundCue": "gn says n",
+          "spellingTip": "Pattern: gnat, gnaw",
+          "examples": [
+            "gnat",
+            "gnaw"
+          ]
+        },
+        {
+          "id": "u21-card-4",
+          "grapheme": "mb says m",
+          "keyword": "thumb",
+          "soundCue": "mb says m",
+          "spellingTip": "Pattern: thumb, lamb, comb, climb",
+          "examples": [
+            "thumb",
+            "lamb",
+            "comb",
+            "climb"
+          ]
+        },
+        {
+          "id": "u21-card-5",
+          "grapheme": "tch says ch",
+          "keyword": "catch",
+          "soundCue": "tch says ch",
+          "spellingTip": "Pattern: catch, match, watch",
+          "examples": [
+            "catch",
+            "match",
+            "watch"
+          ]
+        },
+        {
+          "id": "u21-card-6",
+          "grapheme": "dge says j",
+          "keyword": "badge",
+          "soundCue": "dge says j",
+          "spellingTip": "Pattern: badge, edge, bridge",
+          "examples": [
+            "badge",
+            "edge",
+            "bridge"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "kn says n",
+          "words": [
+            "knee",
+            "knot",
+            "knock",
+            "knit"
+          ]
+        },
+        {
+          "title": "wr says r",
+          "words": [
+            "wrap",
+            "write",
+            "wrong",
+            "wrist"
+          ]
+        },
+        {
+          "title": "gn says n",
+          "words": [
+            "gnat",
+            "gnaw"
+          ]
+        },
+        {
+          "title": "mb says m",
+          "words": [
+            "thumb",
+            "lamb",
+            "comb",
+            "climb"
+          ]
+        },
+        {
+          "title": "tch says ch",
+          "words": [
+            "catch",
+            "match",
+            "watch"
+          ]
+        },
+        {
+          "title": "dge says j",
+          "words": [
+            "badge",
+            "edge",
+            "bridge"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "knee",
+          "phonemes": [
+            "kn",
+            "ee"
+          ]
+        },
+        {
+          "word": "knot",
+          "phonemes": [
+            "kn",
+            "o",
+            "t"
+          ]
+        },
+        {
+          "word": "knock",
+          "phonemes": [
+            "kn",
+            "o",
+            "ck"
+          ]
+        },
+        {
+          "word": "wrap",
+          "phonemes": [
+            "wr",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "word": "write",
+          "phonemes": [
+            "wr",
+            "i",
+            "t",
+            "e"
+          ]
+        },
+        {
+          "word": "thumb",
+          "phonemes": [
+            "th",
+            "u",
+            "mb"
+          ]
+        },
+        {
+          "word": "lamb",
+          "phonemes": [
+            "l",
+            "a",
+            "mb"
+          ]
+        },
+        {
+          "word": "catch",
+          "phonemes": [
+            "c",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "word": "match",
+          "phonemes": [
+            "m",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "word": "badge",
+          "phonemes": [
+            "b",
+            "a",
+            "dge"
+          ]
+        },
+        {
+          "word": "edge",
+          "phonemes": [
+            "e",
+            "dge"
+          ]
+        },
+        {
+          "word": "gnat",
+          "phonemes": [
+            "gn",
+            "a",
+            "t"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "knot",
+        "thumb",
+        "lamb",
+        "write"
+      ],
+      "wordChains": [],
+      "trickyWords": [
+        "listen",
+        "castle",
+        "answer",
+        "busy",
+        "climb"
+      ],
+      "sentences": [
+        "Knock, knock, who is there?",
+        "I can write my name.",
+        "Catch the ball at the match.",
+        "The lamb sat on my knee."
+      ],
+      "story": {
+        "title": "The Lamb and the Knot",
+        "paragraphs": [
+          "A little lamb had a knot in its wool.",
+          "I sat on my knee and looked at it. I did not knock it. I was gentle.",
+          "Soon the knot was gone."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "knee",
+        "knot",
+        "write",
+        "lamb",
+        "catch"
+      ],
+      "dictationSentence": "I can write my name.",
+      "iCanStatements": [
+        "I can read the new word patterns.",
+        "I can spell the dictation words.",
+        "I can read the story smoothly."
+      ],
+      "playGameIdea": {
+        "title": "Whisper and Shout",
+        "description": "Read the words on the Blend page in a tiny whisper voice, then in a big shout voice. Do it again, faster!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 22,
+      "stageId": 5,
+      "title": "Soft c and Soft g",
+      "subtitle": "c/g before e, i, y + hard g exceptions",
+      "focusLabel": "c/g before e, i, y + hard g exceptions",
+      "mode": "patterns-learn",
+      "bigIdea": "Usually c says /k/ and g says /g/. When c or g is followed by e, i or y, it changes to a soft sound: c says /s/ (city, cent) and g says /j/ (gem, giant).",
+      "objectives": [
+        "Read and spell words where c says /s/ (soft c) before e, i or y.",
+        "Read and spell words where g says /j/ (soft g) before e, i or y.",
+        "Spot common exceptions such as get, give and girl."
+      ],
+      "parentTip": "Remind learners of the 'Magic Trio' vowels (e, i, y). Whenever c or g stands right before e, i or y, test the soft sound first.",
+      "meetCards": [
+        {
+          "id": "u22-card-1",
+          "grapheme": "Soft c (c + e, i, y)",
+          "keyword": "cent",
+          "soundCue": "Soft c (c + e, i, y)",
+          "spellingTip": "c says /s/ before e, i or y.",
+          "examples": [
+            "cent",
+            "city",
+            "circle",
+            "pencil",
+            "cycle"
+          ]
+        },
+        {
+          "id": "u22-card-2",
+          "grapheme": "Soft g (g + e, i, y)",
+          "keyword": "gem",
+          "soundCue": "Soft g (g + e, i, y)",
+          "spellingTip": "g says /j/ before e, i or y.",
+          "examples": [
+            "gem",
+            "giant",
+            "giraffe",
+            "gym",
+            "magic"
+          ]
+        },
+        {
+          "id": "u22-card-3",
+          "grapheme": "Watch Out! Hard Exceptions",
+          "keyword": "get",
+          "soundCue": "Watch Out! Hard Exceptions",
+          "spellingTip": "A few common words keep hard /g/ even before e or i.",
+          "examples": [
+            "get",
+            "give",
+            "gift",
+            "girl",
+            "begin"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "Soft c (c + e, i, y)",
+          "subtitle": "says /s/",
+          "rule": "c says /s/ before e, i or y.",
+          "words": [
+            "cent",
+            "city",
+            "circle",
+            "pencil",
+            "cycle",
+            "face",
+            "rice",
+            "ice"
+          ]
+        },
+        {
+          "title": "Soft g (g + e, i, y)",
+          "subtitle": "says /j/",
+          "rule": "g says /j/ before e, i or y.",
+          "words": [
+            "gem",
+            "giant",
+            "giraffe",
+            "gym",
+            "magic",
+            "page",
+            "cage",
+            "stage"
+          ]
+        },
+        {
+          "title": "Watch Out! Hard Exceptions",
+          "subtitle": "hard g",
+          "rule": "A few common words keep hard /g/ even before e or i.",
+          "words": [
+            "get",
+            "give",
+            "gift",
+            "girl",
+            "begin",
+            "tiger"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "cent",
+          "phonemes": [
+            "c",
+            "e",
+            "n",
+            "t"
+          ]
+        },
+        {
+          "word": "city",
+          "phonemes": [
+            "c",
+            "i",
+            "t",
+            "y"
+          ]
+        },
+        {
+          "word": "face",
+          "phonemes": [
+            "f",
+            "a",
+            "c",
+            "e"
+          ]
+        },
+        {
+          "word": "gem",
+          "phonemes": [
+            "g",
+            "e",
+            "m"
+          ]
+        },
+        {
+          "word": "page",
+          "phonemes": [
+            "p",
+            "a",
+            "g",
+            "e"
+          ]
+        },
+        {
+          "word": "magic",
+          "phonemes": [
+            "m",
+            "a",
+            "g",
+            "i",
+            "c"
+          ]
+        },
+        {
+          "word": "pencil",
+          "phonemes": [
+            "p",
+            "e",
+            "n",
+            "c",
+            "i",
+            "l"
+          ]
+        },
+        {
+          "word": "giraffe",
+          "phonemes": [
+            "g",
+            "ir",
+            "a",
+            "ff",
+            "e"
+          ]
+        },
+        {
+          "word": "cycle",
+          "phonemes": [
+            "c",
+            "y",
+            "c",
+            "l",
+            "e"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "cent",
+        "city",
+        "face",
+        "gem"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "cat",
+            "cent",
+            "cell",
+            "sell",
+            "gem",
+            "gel",
+            "get"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "once",
+        "circle",
+        "giraffe",
+        "gym",
+        "friend"
+      ],
+      "sentences": [
+        "Grace rode her bicycle to the city.",
+        "The giant found a bright gem on the stage.",
+        "Please pass the pencil and a piece of rice cake.",
+        "The girl gave a nice gift to her friend."
+      ],
+      "story": {
+        "title": "Grace at the Magic Show",
+        "paragraphs": [
+          "Grace went to the city with her dad. They sat near the big stage.",
+          "A kind magician in a fancy coat came out. With a gentle wave, he turned a silver cent into a shiny gem!",
+          "Next, a tiny plastic giraffe danced in a circle. Grace clapped and smiled."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "ra + ce =",
+          "answer": "race"
+        },
+        {
+          "prompt": "pen + cil =",
+          "answer": "pencil"
+        },
+        {
+          "prompt": "ma + gic =",
+          "answer": "magic"
+        },
+        {
+          "prompt": "gi + ant =",
+          "answer": "giant"
+        },
+        {
+          "prompt": "sta + ge =",
+          "answer": "stage"
+        }
+      ],
+      "dictationWords": [
+        "cent",
+        "city",
+        "face",
+        "gem",
+        "page"
+      ],
+      "dictationSentence": "Grace rode her bicycle to the city.",
+      "iCanStatements": [
+        "I know when c says /s/ and g says /j/.",
+        "I can read and spell soft c and soft g words.",
+        "I can spot hard g exceptions like get and girl."
+      ],
+      "playGameIdea": {
+        "title": "Soft or Hard Sort",
+        "description": "Write word cards (cat, cent, goat, gem, city, girl, cage, cup). Sort them into two hoops: Hard Sound vs Soft Sound!",
+        "gameType": "memoryMatch"
+      }
+    },
+    {
+      "unitNumber": 23,
+      "stageId": 5,
+      "title": "ck, tch, dge & Consonant Positions",
+      "subtitle": "Short-vowel guard rules",
+      "focusLabel": "Short-vowel guard rules",
+      "mode": "patterns-learn",
+      "bigIdea": "Short vowels like a quick, strong guard at the end of a one-syllable word! Right after a single short vowel, use -ck (duck), -tch (catch) and -dge (badge). After a long vowel or another consonant, use -k, -ch, -ge.",
+      "objectives": [
+        "Use -ck, -tch and -dge right after a single short vowel in one-syllable words.",
+        "Compare -ck/-k, -tch/-ch and -dge/-ge based on vowel and consonant position.",
+        "Recognise where consonant spellings appear (start, middle or end of words)."
+      ],
+      "parentTip": "Teach the '1-1-1 Guard' question: Is it 1 syllable? Does it have 1 short vowel? Then guard it with ck, tch, or dge!",
+      "meetCards": [
+        {
+          "id": "u23-card-1",
+          "grapheme": "-ck vs -k",
+          "keyword": "back",
+          "soundCue": "-ck vs -k",
+          "spellingTip": "-ck follows 1 short vowel; -k follows a consonant or vowel team.",
+          "examples": [
+            "back",
+            "duck",
+            "clock",
+            "milk",
+            "park"
+          ]
+        },
+        {
+          "id": "u23-card-2",
+          "grapheme": "-tch vs -ch",
+          "keyword": "catch",
+          "soundCue": "-tch vs -ch",
+          "spellingTip": "-tch follows 1 short vowel; -ch follows a consonant or vowel team.",
+          "examples": [
+            "catch",
+            "match",
+            "witch",
+            "bench",
+            "lunch"
+          ]
+        },
+        {
+          "id": "u23-card-3",
+          "grapheme": "-dge vs -ge",
+          "keyword": "badge",
+          "soundCue": "-dge vs -ge",
+          "spellingTip": "-dge follows 1 short vowel; -ge follows a consonant or long vowel.",
+          "examples": [
+            "badge",
+            "edge",
+            "bridge",
+            "large",
+            "page"
+          ]
+        },
+        {
+          "id": "u23-card-4",
+          "grapheme": "Consonant Positions",
+          "keyword": "kitten",
+          "soundCue": "Consonant Positions",
+          "spellingTip": "Some spellings only live in one spot: ck, tch, dge never start a word!",
+          "examples": [
+            "kitten",
+            "rock",
+            "cheese",
+            "patch",
+            "jump"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "-ck vs -k",
+          "subtitle": "sound /k/",
+          "rule": "-ck follows 1 short vowel; -k follows a consonant or vowel team.",
+          "words": [
+            "back",
+            "duck",
+            "clock",
+            "milk",
+            "park",
+            "book"
+          ]
+        },
+        {
+          "title": "-tch vs -ch",
+          "subtitle": "sound /ch/",
+          "rule": "-tch follows 1 short vowel; -ch follows a consonant or vowel team.",
+          "words": [
+            "catch",
+            "match",
+            "witch",
+            "bench",
+            "lunch",
+            "beach"
+          ]
+        },
+        {
+          "title": "-dge vs -ge",
+          "subtitle": "sound /j/",
+          "rule": "-dge follows 1 short vowel; -ge follows a consonant or long vowel.",
+          "words": [
+            "badge",
+            "edge",
+            "bridge",
+            "large",
+            "page",
+            "cage"
+          ]
+        },
+        {
+          "title": "Consonant Positions",
+          "subtitle": "start / mid / end",
+          "rule": "Some spellings only live in one spot: ck, tch, dge never start a word!",
+          "words": [
+            "kitten",
+            "rock",
+            "cheese",
+            "patch",
+            "jump",
+            "fudge"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "back",
+          "phonemes": [
+            "b",
+            "a",
+            "ck"
+          ]
+        },
+        {
+          "word": "clock",
+          "phonemes": [
+            "c",
+            "l",
+            "o",
+            "ck"
+          ]
+        },
+        {
+          "word": "catch",
+          "phonemes": [
+            "c",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "word": "watch",
+          "phonemes": [
+            "w",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "word": "badge",
+          "phonemes": [
+            "b",
+            "a",
+            "dge"
+          ]
+        },
+        {
+          "word": "bridge",
+          "phonemes": [
+            "b",
+            "r",
+            "i",
+            "dge"
+          ]
+        },
+        {
+          "word": "bench",
+          "phonemes": [
+            "b",
+            "e",
+            "n",
+            "ch"
+          ]
+        },
+        {
+          "word": "large",
+          "phonemes": [
+            "l",
+            "ar",
+            "g",
+            "e"
+          ]
+        },
+        {
+          "word": "milk",
+          "phonemes": [
+            "m",
+            "i",
+            "l",
+            "k"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "back",
+        "clock",
+        "catch",
+        "watch"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "bat",
+            "back",
+            "pack",
+            "patch",
+            "match",
+            "madge",
+            "badge"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "watch",
+        "water",
+        "where",
+        "could",
+        "castle"
+      ],
+      "sentences": [
+        "Jack sat on the edge of the wooden bridge.",
+        "Please watch the match and catch the ball.",
+        "She put a shiny gold badge on her backpack.",
+        "We ate lunch on a bench near the park."
+      ],
+      "story": {
+        "title": "The Lost Badge by the Bridge",
+        "paragraphs": [
+          "Mitch wore his best scout badge to the park. He stopped on a narrow bridge to watch the ducks.",
+          "Suddenly, his badge slipped off the edge! It landed on a flat rock near the water.",
+          "Mitch climbed down carefully and picked it up. \"Good catch!\" said his dad with a grin."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "b + a + ck =",
+          "answer": "back"
+        },
+        {
+          "prompt": "m + a + tch =",
+          "answer": "match"
+        },
+        {
+          "prompt": "b + r + i + dge =",
+          "answer": "bridge"
+        },
+        {
+          "prompt": "b + e + n + ch =",
+          "answer": "bench"
+        },
+        {
+          "prompt": "p + a + ge =",
+          "answer": "page"
+        }
+      ],
+      "dictationWords": [
+        "back",
+        "clock",
+        "catch",
+        "watch",
+        "badge"
+      ],
+      "dictationSentence": "Jack sat on the edge of the wooden bridge.",
+      "iCanStatements": [
+        "I know when to spell /k/ as -ck or -k.",
+        "I know when to spell /ch/ as -tch or -ch.",
+        "I know when to spell /j/ as -dge or -ge."
+      ],
+      "playGameIdea": {
+        "title": "Short Vowel Guard",
+        "description": "Say a word (sock, desk, pitch, bench, fudge, cage). Hold up 1 finger if it has a short-vowel guard (-ck, -tch, -dge), or 2 fingers if not!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 24,
+      "stageId": 5,
+      "title": "Alternative Consonant Spellings",
+      "subtitle": "ph, kn, gn, wr, rh, ch(/k/)",
+      "focusLabel": "ph, kn, gn, wr, rh, ch(/k/)",
+      "mode": "patterns-learn",
+      "bigIdea": "One consonant sound can have several spellings! Knowing where a spelling sits in a word helps you read and spell with confidence.",
+      "objectives": [
+        "Recognise multiple spellings for /j/, /s/, /k/, /f/, /n/ and /r/.",
+        "Use word-position clues to choose the right consonant spelling.",
+        "Read and spell words with ph, ch (/k/), kn, gn, wr and ce/se."
+      ],
+      "parentTip": "Use the Sound-Spelling Code Chart at the back of the book to show that English is logical—most spellings follow position rules.",
+      "meetCards": [
+        {
+          "id": "u24-card-1",
+          "grapheme": "Sound /j/ & /s/",
+          "keyword": "jam",
+          "soundCue": "Sound /j/ & /s/",
+          "spellingTip": "ge/dge and ce/se often end words.",
+          "examples": [
+            "jam",
+            "giant",
+            "badge",
+            "sun",
+            "miss"
+          ]
+        },
+        {
+          "id": "u24-card-2",
+          "grapheme": "Sound /k/ & /f/",
+          "keyword": "cat",
+          "soundCue": "Sound /k/ & /f/",
+          "spellingTip": "ch says /k/ in Greek words; ph says /f/.",
+          "examples": [
+            "cat",
+            "kite",
+            "duck",
+            "school",
+            "fish"
+          ]
+        },
+        {
+          "id": "u24-card-3",
+          "grapheme": "Sound /n/ & /r/",
+          "keyword": "nose",
+          "soundCue": "Sound /n/ & /r/",
+          "spellingTip": "kn, gn and wr usually start words.",
+          "examples": [
+            "nose",
+            "knee",
+            "gnat",
+            "sign",
+            "run"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "Sound /j/ & /s/",
+          "subtitle": "j, g, ge, dge | s, ss, c, ce, se",
+          "rule": "ge/dge and ce/se often end words.",
+          "words": [
+            "jam",
+            "giant",
+            "badge",
+            "sun",
+            "miss",
+            "city",
+            "mice",
+            "house"
+          ]
+        },
+        {
+          "title": "Sound /k/ & /f/",
+          "subtitle": "c, k, ck, ch | f, ff, ph, gh",
+          "rule": "ch says /k/ in Greek words; ph says /f/.",
+          "words": [
+            "cat",
+            "kite",
+            "duck",
+            "school",
+            "fish",
+            "puff",
+            "phone",
+            "laugh"
+          ]
+        },
+        {
+          "title": "Sound /n/ & /r/",
+          "subtitle": "n, nn, kn, gn | r, rr, wr, rh",
+          "rule": "kn, gn and wr usually start words.",
+          "words": [
+            "nose",
+            "knee",
+            "gnat",
+            "sign",
+            "run",
+            "carry",
+            "write",
+            "rhyme"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "phone",
+          "phonemes": [
+            "ph",
+            "o",
+            "n",
+            "e"
+          ]
+        },
+        {
+          "word": "dolphin",
+          "phonemes": [
+            "d",
+            "o",
+            "l",
+            "ph",
+            "i",
+            "n"
+          ]
+        },
+        {
+          "word": "school",
+          "phonemes": [
+            "s",
+            "ch",
+            "oo",
+            "l"
+          ]
+        },
+        {
+          "word": "knee",
+          "phonemes": [
+            "kn",
+            "ee"
+          ]
+        },
+        {
+          "word": "write",
+          "phonemes": [
+            "wr",
+            "i",
+            "t",
+            "e"
+          ]
+        },
+        {
+          "word": "mice",
+          "phonemes": [
+            "m",
+            "i",
+            "c",
+            "e"
+          ]
+        },
+        {
+          "word": "house",
+          "phonemes": [
+            "h",
+            "ou",
+            "s",
+            "e"
+          ]
+        },
+        {
+          "word": "gnat",
+          "phonemes": [
+            "gn",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "rhyme",
+          "phonemes": [
+            "rh",
+            "y",
+            "m",
+            "e"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "phone",
+        "dolphin",
+        "school",
+        "knee"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "ring",
+            "wring",
+            "wing",
+            "sing",
+            "sign",
+            "sit",
+            "city"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "school",
+        "laugh",
+        "enough",
+        "answer",
+        "who"
+      ],
+      "sentences": [
+        "At school, we took a photo of a dolphin.",
+        "Please knock before you write your name on the sign.",
+        "A tiny gnat landed near the white house.",
+        "We had a good laugh at the silly rhyme."
+      ],
+      "story": {
+        "title": "The Dolphin Photo",
+        "paragraphs": [
+          "Philip took his dad's phone to the school science fair. He wanted to write a report on sea life.",
+          "On the wall was a giant sign with a photo of a leaping dolphin. Philip traced the shape with his finger and read every fact.",
+          "He knew enough to answer all the quiz questions!"
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "ph + o + ne =",
+          "answer": "phone"
+        },
+        {
+          "prompt": "s + ch + oo + l =",
+          "answer": "school"
+        },
+        {
+          "prompt": "kn + o + ck =",
+          "answer": "knock"
+        },
+        {
+          "prompt": "wr + i + te =",
+          "answer": "write"
+        },
+        {
+          "prompt": "h + ou + se =",
+          "answer": "house"
+        }
+      ],
+      "dictationWords": [
+        "phone",
+        "dolphin",
+        "school",
+        "knee",
+        "write"
+      ],
+      "dictationSentence": "At school, we took a photo of a dolphin.",
+      "iCanStatements": [
+        "I can read ph as /f/ and ch as /k/ in words like school.",
+        "I can read kn, gn and wr cleanly without saying the silent letter.",
+        "I can spot different spellings for /j/, /s/, /k/, /f/, /n/ and /r/."
+      ],
+      "playGameIdea": {
+        "title": "Sound Detective",
+        "description": "Call out a target sound (/f/, /k/, /n/, /r/, /s/, /j/). Players race to find a word card with an unusual spelling for that sound!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 25,
+      "stageId": 5,
+      "title": "Alternative Long Vowel Spellings",
+      "subtitle": "Long a, e, i, o, u code",
+      "focusLabel": "Long a, e, i, o, u code",
+      "mode": "patterns-learn",
+      "bigIdea": "Each long vowel sound has a family of spellings! For example, long /a/ can be spelled ai, ay, a- e, eigh, ey or ea (great). Spot the pattern and check where it sits in the word.",
+      "objectives": [
+        "Read and spell all major alternative spellings for long a, e, i, o and u/oo.",
+        "Notice common word positions (e.g. ai/oa in the middle, ay/ow at the end).",
+        "Distinguish homophones that use different long-vowel spellings."
+      ],
+      "parentTip": "When a child spells a long vowel, praise any phonetically plausible choice first ('rane' for rain), then guide them to the standard spelling.",
+      "meetCards": [
+        {
+          "id": "u25-card-1",
+          "grapheme": "Long a (/ā/)",
+          "keyword": "rain",
+          "soundCue": "Long a (/ā/)",
+          "spellingTip": "ay and ey usually end a word; ai sits in the middle.",
+          "examples": [
+            "rain",
+            "play",
+            "cake",
+            "eight",
+            "they"
+          ]
+        },
+        {
+          "id": "u25-card-2",
+          "grapheme": "Long e (/ē/)",
+          "keyword": "tree",
+          "soundCue": "Long e (/ē/)",
+          "spellingTip": "y says /ē/ at the end of 2-syllable words.",
+          "examples": [
+            "tree",
+            "beach",
+            "these",
+            "field",
+            "key"
+          ]
+        },
+        {
+          "id": "u25-card-3",
+          "grapheme": "Long i (/ī/)",
+          "keyword": "light",
+          "soundCue": "Long i (/ī/)",
+          "spellingTip": "y says /ī/ at the end of short 1-syllable words.",
+          "examples": [
+            "light",
+            "pie",
+            "bike",
+            "fly",
+            "kind"
+          ]
+        },
+        {
+          "id": "u25-card-4",
+          "grapheme": "Long o (/ō/) & Long u (/ū/)",
+          "keyword": "boat",
+          "soundCue": "Long o (/ō/) & Long u (/ū/)",
+          "spellingTip": "ow and ue/ew often sit at the end.",
+          "examples": [
+            "boat",
+            "snow",
+            "home",
+            "toe",
+            "moon"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "Long a (/ā/)",
+          "subtitle": "ai, ay, a-e, eigh, ey, ea",
+          "rule": "ay and ey usually end a word; ai sits in the middle.",
+          "words": [
+            "rain",
+            "play",
+            "cake",
+            "eight",
+            "they",
+            "great"
+          ]
+        },
+        {
+          "title": "Long e (/ē/)",
+          "subtitle": "ee, ea, e-e, ie, ey, y",
+          "rule": "y says /ē/ at the end of 2-syllable words.",
+          "words": [
+            "tree",
+            "beach",
+            "these",
+            "field",
+            "key",
+            "happy"
+          ]
+        },
+        {
+          "title": "Long i (/ī/)",
+          "subtitle": "igh, ie, i-e, y, i",
+          "rule": "y says /ī/ at the end of short 1-syllable words.",
+          "words": [
+            "light",
+            "pie",
+            "bike",
+            "fly",
+            "kind",
+            "child"
+          ]
+        },
+        {
+          "title": "Long o (/ō/) & Long u (/ū/)",
+          "subtitle": "oa, ow, o-e, oe | oo, ue, ew, u-e, ui",
+          "rule": "ow and ue/ew often sit at the end.",
+          "words": [
+            "boat",
+            "snow",
+            "home",
+            "toe",
+            "moon",
+            "blue",
+            "new",
+            "fruit"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "eight",
+          "phonemes": [
+            "eigh",
+            "t"
+          ]
+        },
+        {
+          "word": "great",
+          "phonemes": [
+            "g",
+            "r",
+            "ea",
+            "t"
+          ]
+        },
+        {
+          "word": "field",
+          "phonemes": [
+            "f",
+            "ie",
+            "l",
+            "d"
+          ]
+        },
+        {
+          "word": "key",
+          "phonemes": [
+            "k",
+            "ey"
+          ]
+        },
+        {
+          "word": "fly",
+          "phonemes": [
+            "f",
+            "l",
+            "y"
+          ]
+        },
+        {
+          "word": "toe",
+          "phonemes": [
+            "t",
+            "oe"
+          ]
+        },
+        {
+          "word": "snow",
+          "phonemes": [
+            "s",
+            "n",
+            "ow"
+          ]
+        },
+        {
+          "word": "new",
+          "phonemes": [
+            "n",
+            "ew"
+          ]
+        },
+        {
+          "word": "fruit",
+          "phonemes": [
+            "f",
+            "r",
+            "ui",
+            "t"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "eight",
+        "great",
+        "field",
+        "key"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "day",
+            "tray",
+            "train",
+            "rain",
+            "pain",
+            "pane",
+            "plane"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "great",
+        "they",
+        "key",
+        "people",
+        "through"
+      ],
+      "sentences": [
+        "Eight happy children played in the green field.",
+        "They found a shiny silver key near the boat.",
+        "We ate sweet fruit and pie at home.",
+        "The bright snow glowed under the new moon."
+      ],
+      "story": {
+        "title": "Eight Keys in the Snow",
+        "paragraphs": [
+          "On a bright winter day, Maya and Leo went out to play in the snow. Near the big oak tree, Maya spotted a blue bag.",
+          "Inside were eight tiny keys and a note that said, \"Find the great chest by the gate!\"",
+          "They followed the footprints across the field and unlocked a box full of sweet fruit pies."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "eigh + t =",
+          "answer": "eight"
+        },
+        {
+          "prompt": "f + ie + ld =",
+          "answer": "field"
+        },
+        {
+          "prompt": "b + r + igh + t =",
+          "answer": "bright"
+        },
+        {
+          "prompt": "w + i + n + d + ow =",
+          "answer": "window"
+        },
+        {
+          "prompt": "f + r + ui + t =",
+          "answer": "fruit"
+        }
+      ],
+      "dictationWords": [
+        "eight",
+        "great",
+        "field",
+        "key",
+        "fly"
+      ],
+      "dictationSentence": "Eight happy children played in the green field.",
+      "iCanStatements": [
+        "I can read multiple spellings for long a, e, i, o and u.",
+        "I know that ay, ey, ow, ue and ew often come at the end.",
+        "I can sort long-vowel words by their sound."
+      ],
+      "playGameIdea": {
+        "title": "Vowel Family Swap",
+        "description": "Write 5 long-vowel headings on the board. Draw a word card, read it aloud, and stick it under the matching long-vowel family!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 26,
+      "stageId": 5,
+      "title": "Additional & Less Common Vowel Teams",
+      "subtitle": "au, aw, al, augh, oul, ea(/e/), ui",
+      "focusLabel": "au, aw, al, augh, oul, ea(/e/), ui",
+      "mode": "patterns-learn",
+      "bigIdea": "Some vowel teams are less common or have a second sound! For example, ea usually says /ē/ (eat), but in words like bread and head it says short /e/.",
+      "objectives": [
+        "Read vowel teams au, aw, al and augh/ough for the /aw/ sound.",
+        "Read short /oo/ spelled oo, u and oul (could, would, should).",
+        "Read less common vowel teams: ea (/e/ in bread), ie (/ē/ in chief), ei and ui."
+      ],
+      "parentTip": "'Set for variability'—teaching children to flip a vowel sound when the first try doesn't make a real word—is one of the strongest reading strategies.",
+      "meetCards": [
+        {
+          "id": "u26-card-1",
+          "grapheme": "Sound /aw/",
+          "keyword": "sauce",
+          "soundCue": "Sound /aw/",
+          "spellingTip": "au sits in the middle; aw often ends a word or sits before n/l.",
+          "examples": [
+            "sauce",
+            "launch",
+            "draw",
+            "straw",
+            "walk"
+          ]
+        },
+        {
+          "id": "u26-card-2",
+          "grapheme": "Short /oo/",
+          "keyword": "book",
+          "soundCue": "Short /oo/",
+          "spellingTip": "oul appears in the famous trio: could, would, should.",
+          "examples": [
+            "book",
+            "wood",
+            "put",
+            "push",
+            "pull"
+          ]
+        },
+        {
+          "id": "u26-card-3",
+          "grapheme": "Short /e/ Spelled ea",
+          "keyword": "bread",
+          "soundCue": "Short /e/ Spelled ea",
+          "spellingTip": "Test /ē/ first; if it makes no sense, try short /e/!",
+          "examples": [
+            "bread",
+            "head",
+            "dead",
+            "ready",
+            "heavy"
+          ]
+        },
+        {
+          "id": "u26-card-4",
+          "grapheme": "Less Common Teams",
+          "keyword": "chief",
+          "soundCue": "Less Common Teams",
+          "spellingTip": "ie says /ē/ in chief; ui says /oo/ in juice; oo says /u/ in flood.",
+          "examples": [
+            "chief",
+            "thief",
+            "shield",
+            "vein",
+            "juice"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "Sound /aw/",
+          "subtitle": "au, aw, al, augh",
+          "rule": "au sits in the middle; aw often ends a word or sits before n/l.",
+          "words": [
+            "sauce",
+            "launch",
+            "draw",
+            "straw",
+            "walk",
+            "talk",
+            "caught"
+          ]
+        },
+        {
+          "title": "Short /oo/",
+          "subtitle": "oo, u, oul",
+          "rule": "oul appears in the famous trio: could, would, should.",
+          "words": [
+            "book",
+            "wood",
+            "put",
+            "push",
+            "pull",
+            "could",
+            "would",
+            "should"
+          ]
+        },
+        {
+          "title": "Short /e/ Spelled ea",
+          "subtitle": "ea = /e/",
+          "rule": "Test /ē/ first; if it makes no sense, try short /e/!",
+          "words": [
+            "bread",
+            "head",
+            "dead",
+            "ready",
+            "heavy",
+            "weather"
+          ]
+        },
+        {
+          "title": "Less Common Teams",
+          "subtitle": "ie, ei, ui, oo",
+          "rule": "ie says /ē/ in chief; ui says /oo/ in juice; oo says /u/ in flood.",
+          "words": [
+            "chief",
+            "thief",
+            "shield",
+            "vein",
+            "juice",
+            "cruise",
+            "flood"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "sauce",
+          "phonemes": [
+            "s",
+            "au",
+            "c",
+            "e"
+          ]
+        },
+        {
+          "word": "walk",
+          "phonemes": [
+            "w",
+            "al",
+            "k"
+          ]
+        },
+        {
+          "word": "bread",
+          "phonemes": [
+            "b",
+            "r",
+            "ea",
+            "d"
+          ]
+        },
+        {
+          "word": "head",
+          "phonemes": [
+            "h",
+            "ea",
+            "d"
+          ]
+        },
+        {
+          "word": "chief",
+          "phonemes": [
+            "ch",
+            "ie",
+            "f"
+          ]
+        },
+        {
+          "word": "juice",
+          "phonemes": [
+            "j",
+            "ui",
+            "c",
+            "e"
+          ]
+        },
+        {
+          "word": "push",
+          "phonemes": [
+            "p",
+            "u",
+            "sh"
+          ]
+        },
+        {
+          "word": "could",
+          "phonemes": [
+            "c",
+            "oul",
+            "d"
+          ]
+        },
+        {
+          "word": "caught",
+          "phonemes": [
+            "c",
+            "augh",
+            "t"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "sauce",
+        "walk",
+        "bread",
+        "head"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "saw",
+            "law",
+            "lawn",
+            "dawn",
+            "drawn",
+            "draw",
+            "straw"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "could",
+        "would",
+        "should",
+        "bought",
+        "thought"
+      ],
+      "sentences": [
+        "We bought fresh bread and apple juice at the shop.",
+        "You should wear a hat when the weather is cold.",
+        "The chief held a heavy wooden shield.",
+        "I thought I saw a hawk walk across the lawn."
+      ],
+      "story": {
+        "title": "Breakfast in Heavy Weather",
+        "paragraphs": [
+          "Dark clouds rolled in and heavy rain began to fall. \"We should stay inside,\" said Dad.",
+          "Paul put warm bread, jam and cold juice on the tray. Mom made hot soup with tomato sauce.",
+          "They sat by the window, watched the rain, and thought how cosy the house felt."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "s + au + ce =",
+          "answer": "sauce"
+        },
+        {
+          "prompt": "b + r + ea + d =",
+          "answer": "bread"
+        },
+        {
+          "prompt": "sh + ie + l + d =",
+          "answer": "shield"
+        },
+        {
+          "prompt": "j + ui + ce =",
+          "answer": "juice"
+        },
+        {
+          "prompt": "c + oul + d =",
+          "answer": "could"
+        }
+      ],
+      "dictationWords": [
+        "sauce",
+        "walk",
+        "bread",
+        "head",
+        "chief"
+      ],
+      "dictationSentence": "We bought fresh bread and apple juice at the shop.",
+      "iCanStatements": [
+        "I can read au, aw, al and augh words.",
+        "I remember to test short /e/ when ea sounds wrong as /ē/.",
+        "I can read could, would, should and less common teams like ui and ie."
+      ],
+      "playGameIdea": {
+        "title": "Flip the Sound!",
+        "description": "Write 'ea' words (leaf, bread, beach, head, seat, heavy) on cards. Read each word: if /ē/ sounds silly, shout 'Flip it!' and try short /e/!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 27,
+      "stageId": 5,
+      "title": "R-Controlled Vowels",
+      "subtitle": "ar, or/ore/oar, er/ir/ur, air/are/ear",
+      "focusLabel": "ar, or/ore/oar, er/ir/ur, air/are/ear",
+      "mode": "patterns-learn",
+      "bigIdea": "When the letter r follows a vowel, it takes control and changes the vowel's sound! We call this Bossy R. Notice that er, ir and ur all make the same /ur/ sound.",
+      "objectives": [
+        "Read and spell all major r-controlled vowel patterns: ar, or/ore/oar, er/ir/ur, air/are/ear.",
+        "Hear how bossy 'r' changes the vowel sound before it.",
+        "Choose between er, ir and ur using word-position clues."
+      ],
+      "parentTip": "Remind learners that 'er' is the most common spelling for /ur/ at the end of two-syllable words (teacher, helper, winter).",
+      "meetCards": [
+        {
+          "id": "u27-card-1",
+          "grapheme": "/ar/ & /or/",
+          "keyword": "star",
+          "soundCue": "/ar/ & /or/",
+          "spellingTip": "ore and oar often sit at the end of a word.",
+          "examples": [
+            "star",
+            "sharp",
+            "garden",
+            "fork",
+            "more"
+          ]
+        },
+        {
+          "id": "u27-card-2",
+          "grapheme": "/ur/ Family",
+          "keyword": "her",
+          "soundCue": "/ur/ Family",
+          "spellingTip": "er is common at word endings; ir and ur sit in the middle.",
+          "examples": [
+            "her",
+            "fern",
+            "sister",
+            "bird",
+            "girl"
+          ]
+        },
+        {
+          "id": "u27-card-3",
+          "grapheme": "/air/ & /ear/",
+          "keyword": "chair",
+          "soundCue": "/air/ & /ear/",
+          "spellingTip": "Multiple spellings share the /air/ and /ear/ sounds.",
+          "examples": [
+            "chair",
+            "stairs",
+            "care",
+            "share",
+            "bear"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "/ar/ & /or/",
+          "subtitle": "ar | or, ore, oar",
+          "rule": "ore and oar often sit at the end of a word.",
+          "words": [
+            "star",
+            "sharp",
+            "garden",
+            "fork",
+            "more",
+            "store",
+            "roar",
+            "board"
+          ]
+        },
+        {
+          "title": "/ur/ Family",
+          "subtitle": "er, ir, ur",
+          "rule": "er is common at word endings; ir and ur sit in the middle.",
+          "words": [
+            "her",
+            "fern",
+            "sister",
+            "bird",
+            "girl",
+            "first",
+            "turn",
+            "burn"
+          ]
+        },
+        {
+          "title": "/air/ & /ear/",
+          "subtitle": "air, are, ear | ear, eer",
+          "rule": "Multiple spellings share the /air/ and /ear/ sounds.",
+          "words": [
+            "chair",
+            "stairs",
+            "care",
+            "share",
+            "bear",
+            "wear",
+            "deer",
+            "cheer"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "sharp",
+          "phonemes": [
+            "sh",
+            "ar",
+            "p"
+          ]
+        },
+        {
+          "word": "store",
+          "phonemes": [
+            "s",
+            "t",
+            "ore"
+          ]
+        },
+        {
+          "word": "board",
+          "phonemes": [
+            "b",
+            "oar",
+            "d"
+          ]
+        },
+        {
+          "word": "sister",
+          "phonemes": [
+            "s",
+            "i",
+            "s",
+            "t",
+            "er"
+          ]
+        },
+        {
+          "word": "first",
+          "phonemes": [
+            "f",
+            "ir",
+            "s",
+            "t"
+          ]
+        },
+        {
+          "word": "turn",
+          "phonemes": [
+            "t",
+            "ur",
+            "n"
+          ]
+        },
+        {
+          "word": "share",
+          "phonemes": [
+            "sh",
+            "are"
+          ]
+        },
+        {
+          "word": "bear",
+          "phonemes": [
+            "b",
+            "ear"
+          ]
+        },
+        {
+          "word": "deer",
+          "phonemes": [
+            "d",
+            "eer"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "sharp",
+        "store",
+        "board",
+        "sister"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "car",
+            "card",
+            "hard",
+            "herd",
+            "her",
+            "fur",
+            "far"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "wear",
+        "where",
+        "there",
+        "their",
+        "water"
+      ],
+      "sentences": [
+        "The girl in the green shirt saw a deer in the park.",
+        "Please share the warm corn and butter.",
+        "We heard a loud roar near the dark barn.",
+        "My sister will wear her scarf at the fair."
+      ],
+      "story": {
+        "title": "Morning at the Forest Park",
+        "paragraphs": [
+          "Early in the morning, Bert and his sister walked along the forest trail. A small brown bird perched on a fern.",
+          "Near the wooden bridge, they spotted a young deer drinking from the clear stream. They stood still and did not scare it.",
+          "Before noon, they returned to the car and shared a basket of warm pears."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "sh + ar + p =",
+          "answer": "sharp"
+        },
+        {
+          "prompt": "st + ore =",
+          "answer": "store"
+        },
+        {
+          "prompt": "th + ir + st =",
+          "answer": "thirst"
+        },
+        {
+          "prompt": "sh + are =",
+          "answer": "share"
+        },
+        {
+          "prompt": "ch + eer =",
+          "answer": "cheer"
+        }
+      ],
+      "dictationWords": [
+        "sharp",
+        "store",
+        "board",
+        "sister",
+        "first"
+      ],
+      "dictationSentence": "The girl in the green shirt saw a deer in the park.",
+      "iCanStatements": [
+        "I can read and spell ar, or, ore and oar words.",
+        "I know that er, ir and ur all make the /ur/ sound.",
+        "I can read /air/ (chair, care, bear) and /ear/ (near, deer) words."
+      ],
+      "playGameIdea": {
+        "title": "Bossy R Bingo",
+        "description": "Draw a 3x3 grid with ar, or, ore, er, ir, ur, air, are, ear. A partner reads a word; cover the matching Bossy R pattern!",
+        "gameType": "memoryMatch"
+      }
+    },
+    {
+      "unitNumber": 28,
+      "stageId": 5,
+      "title": "Diphthongs: oi, oy, ou, ow",
+      "subtitle": "Position rules for diphthongs",
+      "focusLabel": "Position rules for diphthongs",
+      "mode": "patterns-learn",
+      "bigIdea": "A diphthong is a gliding vowel sound where your mouth moves from one shape to another in a single syllable! Use oi and ou in the middle of words; use oy and ow at the end (or before n/l).",
+      "objectives": [
+        "Read and spell the four diphthong teams: oi, oy, ou and ow.",
+        "Slide smoothly from the first vowel mouth shape to the second.",
+        "Use word-position rules to choose between oi/oy and ou/ow."
+      ],
+      "parentTip": "Watch out for the other sound of ow (/ō/ as in snow). If /ow/ doesn't make a real word, flip it to /ō/!",
+      "meetCards": [
+        {
+          "id": "u28-card-1",
+          "grapheme": "/oi/ Middle: oi",
+          "keyword": "oil",
+          "soundCue": "/oi/ Middle: oi",
+          "spellingTip": "oi sits at the start or in the middle of a word.",
+          "examples": [
+            "oil",
+            "coin",
+            "boil",
+            "soil",
+            "point"
+          ]
+        },
+        {
+          "id": "u28-card-2",
+          "grapheme": "/oi/ End: oy",
+          "keyword": "boy",
+          "soundCue": "/oi/ End: oy",
+          "spellingTip": "oy usually sits at the end of a word or syllable.",
+          "examples": [
+            "boy",
+            "toy",
+            "joy",
+            "enjoy",
+            "royal"
+          ]
+        },
+        {
+          "id": "u28-card-3",
+          "grapheme": "/ow/ Middle: ou",
+          "keyword": "out",
+          "soundCue": "/ow/ Middle: ou",
+          "spellingTip": "ou sits at the start or in the middle of a word.",
+          "examples": [
+            "out",
+            "cloud",
+            "loud",
+            "house",
+            "mouse"
+          ]
+        },
+        {
+          "id": "u28-card-4",
+          "grapheme": "/ow/ End & n/l: ow",
+          "keyword": "cow",
+          "soundCue": "/ow/ End & n/l: ow",
+          "spellingTip": "ow sits at the end, or before n, l or d.",
+          "examples": [
+            "cow",
+            "now",
+            "how",
+            "town",
+            "down"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "/oi/ Middle: oi",
+          "subtitle": "start or middle",
+          "rule": "oi sits at the start or in the middle of a word.",
+          "words": [
+            "oil",
+            "coin",
+            "boil",
+            "soil",
+            "point",
+            "noise",
+            "voice"
+          ]
+        },
+        {
+          "title": "/oi/ End: oy",
+          "subtitle": "end of syllable",
+          "rule": "oy usually sits at the end of a word or syllable.",
+          "words": [
+            "boy",
+            "toy",
+            "joy",
+            "enjoy",
+            "royal",
+            "loyal"
+          ]
+        },
+        {
+          "title": "/ow/ Middle: ou",
+          "subtitle": "start or middle",
+          "rule": "ou sits at the start or in the middle of a word.",
+          "words": [
+            "out",
+            "cloud",
+            "loud",
+            "house",
+            "mouse",
+            "shout",
+            "round"
+          ]
+        },
+        {
+          "title": "/ow/ End & n/l: ow",
+          "subtitle": "end or before n/l",
+          "rule": "ow sits at the end, or before n, l or d.",
+          "words": [
+            "cow",
+            "now",
+            "how",
+            "town",
+            "down",
+            "owl",
+            "crowd"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "coin",
+          "phonemes": [
+            "c",
+            "oi",
+            "n"
+          ]
+        },
+        {
+          "word": "point",
+          "phonemes": [
+            "p",
+            "oi",
+            "n",
+            "t"
+          ]
+        },
+        {
+          "word": "voice",
+          "phonemes": [
+            "v",
+            "oi",
+            "c",
+            "e"
+          ]
+        },
+        {
+          "word": "enjoy",
+          "phonemes": [
+            "e",
+            "n",
+            "j",
+            "oy"
+          ]
+        },
+        {
+          "word": "royal",
+          "phonemes": [
+            "r",
+            "oy",
+            "al"
+          ]
+        },
+        {
+          "word": "cloud",
+          "phonemes": [
+            "c",
+            "l",
+            "ou",
+            "d"
+          ]
+        },
+        {
+          "word": "house",
+          "phonemes": [
+            "h",
+            "ou",
+            "s",
+            "e"
+          ]
+        },
+        {
+          "word": "town",
+          "phonemes": [
+            "t",
+            "ow",
+            "n"
+          ]
+        },
+        {
+          "word": "crowd",
+          "phonemes": [
+            "c",
+            "r",
+            "ow",
+            "d"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "coin",
+        "point",
+        "voice",
+        "enjoy"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "cow",
+            "now",
+            "how",
+            "owl",
+            "town",
+            "down",
+            "clown"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "because",
+        "people",
+        "enough",
+        "country",
+        "young"
+      ],
+      "sentences": [
+        "The loyal boy found a gold coin in the soil.",
+        "A loud crowd cheered for the funny clown in town.",
+        "Point to the dark cloud above the round house.",
+        "We enjoy listening to the owl at night."
+      ],
+      "story": {
+        "title": "The Royal Toy in Town",
+        "paragraphs": [
+          "Roy walked down the busy street in town. A big crowd stood outside the toy shop, pointing at the window.",
+          "Inside was a wooden owl with a tiny silver crown. When Roy pressed a button, it made a joyful hoot!",
+          "\"How clever!\" shouted Roy. He counted his coins and bought the toy for his little sister."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "p + oi + n + t =",
+          "answer": "point"
+        },
+        {
+          "prompt": "e + n + j + oy =",
+          "answer": "enjoy"
+        },
+        {
+          "prompt": "c + l + ou + d =",
+          "answer": "cloud"
+        },
+        {
+          "prompt": "c + r + ow + d =",
+          "answer": "crowd"
+        },
+        {
+          "prompt": "v + oi + ce =",
+          "answer": "voice"
+        }
+      ],
+      "dictationWords": [
+        "coin",
+        "point",
+        "voice",
+        "enjoy",
+        "royal"
+      ],
+      "dictationSentence": "The loyal boy found a gold coin in the soil.",
+      "iCanStatements": [
+        "I can glide smoothly through /oi/ and /ow/ diphthongs.",
+        "I know that oi and ou sit in the middle, while oy and ow sit at the end.",
+        "I can read and spell ow words before n and l (town, owl)."
+      ],
+      "playGameIdea": {
+        "title": "Middle or End Jump",
+        "description": "Read a word aloud (coin, toy, cloud, cow, down, soil). Jump left for middle spellings (oi/ou) and right for end spellings (oy/ow)!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 29,
+      "stageId": 5,
+      "title": "Open, Closed, VCe Syllables & Schwa",
+      "subtitle": "Syllable types & unstressed schwa",
+      "focusLabel": "Syllable types & unstressed schwa",
+      "mode": "patterns-learn",
+      "bigIdea": "Every syllable has one vowel sound! A Closed syllable ends in a consonant (short vowel: rab- bit). An Open syllable ends in a vowel (long vowel: ti-ger). A VCe syllable has magic e (long vowel: cup-cake). In unstressed syllables, vowels often relax into a soft 'uh' called Schwa (/ ə/).",
+      "objectives": [
+        "Identify Closed, Open and Vowel-Consonant-e (VCe) syllables.",
+        "Predict whether a vowel is short or long from its syllable type.",
+        "Recognise the Schwa (/ə/) sound in unstressed syllables."
+      ],
+      "parentTip": "Schwa is the most common vowel sound in English. Teach children to 'flex' the vowel to a soft 'uh' when reading multisyllabic words.",
+      "meetCards": [
+        {
+          "id": "u29-card-1",
+          "grapheme": "Closed Syllables",
+          "keyword": "cat",
+          "soundCue": "Closed Syllables",
+          "spellingTip": "A consonant closes the door, keeping the vowel short.",
+          "examples": [
+            "cat",
+            "nap-kin",
+            "bas-ket",
+            "rab-bit",
+            "pic-nic"
+          ]
+        },
+        {
+          "id": "u29-card-2",
+          "grapheme": "Open Syllables",
+          "keyword": "me",
+          "soundCue": "Open Syllables",
+          "spellingTip": "The door is open, so the vowel shouts its long name!",
+          "examples": [
+            "me",
+            "go",
+            "ti-ger",
+            "pa-per",
+            "mu-sic"
+          ]
+        },
+        {
+          "id": "u29-card-3",
+          "grapheme": "VCe Syllables",
+          "keyword": "cake",
+          "soundCue": "VCe Syllables",
+          "spellingTip": "Silent e makes the vowel say its name.",
+          "examples": [
+            "cake",
+            "cup-cake",
+            "sun-shine",
+            "tad-pole",
+            "rep-tile"
+          ]
+        },
+        {
+          "id": "u29-card-4",
+          "grapheme": "Schwa (/ə/)",
+          "keyword": "a-bout",
+          "soundCue": "Schwa (/ə/)",
+          "spellingTip": "Any vowel (a, e, i, o, u) can say a quiet 'uh' when unstressed.",
+          "examples": [
+            "a-bout",
+            "ba-na-na",
+            "pen-cil",
+            "but-ton",
+            "prob-lem"
+          ]
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "Closed Syllables",
+          "subtitle": "VC -> short vowel",
+          "rule": "A consonant closes the door, keeping the vowel short.",
+          "words": [
+            "cat",
+            "nap-kin",
+            "bas-ket",
+            "rab-bit",
+            "pic-nic"
+          ]
+        },
+        {
+          "title": "Open Syllables",
+          "subtitle": "V -> long vowel",
+          "rule": "The door is open, so the vowel shouts its long name!",
+          "words": [
+            "me",
+            "go",
+            "ti-ger",
+            "pa-per",
+            "mu-sic",
+            "ro-bot"
+          ]
+        },
+        {
+          "title": "VCe Syllables",
+          "subtitle": "a-e, i-e, o-e, u-e",
+          "rule": "Silent e makes the vowel say its name.",
+          "words": [
+            "cake",
+            "cup-cake",
+            "sun-shine",
+            "tad-pole",
+            "rep-tile"
+          ]
+        },
+        {
+          "title": "Schwa (/ə/)",
+          "subtitle": "unstressed 'uh'",
+          "rule": "Any vowel (a, e, i, o, u) can say a quiet 'uh' when unstressed.",
+          "words": [
+            "a-bout",
+            "ba-na-na",
+            "pen-cil",
+            "but-ton",
+            "prob-lem"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "napkin",
+          "phonemes": [
+            "n",
+            "a",
+            "p",
+            "k",
+            "i",
+            "n"
+          ]
+        },
+        {
+          "word": "tiger",
+          "phonemes": [
+            "t",
+            "i",
+            "g",
+            "er"
+          ]
+        },
+        {
+          "word": "robot",
+          "phonemes": [
+            "r",
+            "o",
+            "b",
+            "o",
+            "t"
+          ]
+        },
+        {
+          "word": "cupcake",
+          "phonemes": [
+            "c",
+            "u",
+            "p",
+            "c",
+            "a",
+            "k",
+            "e"
+          ]
+        },
+        {
+          "word": "reptile",
+          "phonemes": [
+            "r",
+            "e",
+            "p",
+            "t",
+            "i",
+            "l",
+            "e"
+          ]
+        },
+        {
+          "word": "about",
+          "phonemes": [
+            "a",
+            "b",
+            "ou",
+            "t"
+          ]
+        },
+        {
+          "word": "pencil",
+          "phonemes": [
+            "p",
+            "e",
+            "n",
+            "c",
+            "i",
+            "l"
+          ]
+        },
+        {
+          "word": "button",
+          "phonemes": [
+            "b",
+            "u",
+            "t",
+            "t",
+            "o",
+            "n"
+          ]
+        },
+        {
+          "word": "paper",
+          "phonemes": [
+            "p",
+            "a",
+            "p",
+            "er"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "napkin",
+        "tiger",
+        "robot",
+        "cupcake"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "not",
+            "note",
+            "no",
+            "go",
+            "got",
+            "robot",
+            "rabbit"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "about",
+        "around",
+        "another",
+        "banana",
+        "different"
+      ],
+      "sentences": [
+        "The tiger walked quietly past the sleeping rabbit.",
+        "I wrote about a funny robot on my paper.",
+        "She ate a yellow banana and a sweet cupcake.",
+        "The green button fell beside my pencil."
+      ],
+      "story": {
+        "title": "The Robot and the Tiger",
+        "paragraphs": [
+          "Tara drew a silver robot on a sheet of white paper. Beside it, she drew a stripey tiger eating a banana.",
+          "\"There is just one problem,\" Tara said. \"The robot needs a red button on its jacket.\"",
+          "She took her sharp pencil, added the button, and taped the picture above her desk."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [
+        {
+          "prompt": "ti + ger =",
+          "answer": "tiger"
+        },
+        {
+          "prompt": "nap + kin =",
+          "answer": "napkin"
+        },
+        {
+          "prompt": "sun + shine =",
+          "answer": "sunshine"
+        },
+        {
+          "prompt": "a + bout =",
+          "answer": "about"
+        },
+        {
+          "prompt": "ro + bot =",
+          "answer": "robot"
+        }
+      ],
+      "dictationWords": [
+        "napkin",
+        "tiger",
+        "robot",
+        "cupcake",
+        "reptile"
+      ],
+      "dictationSentence": "The tiger walked quietly past the sleeping rabbit.",
+      "iCanStatements": [
+        "I can tell Closed, Open and VCe syllables apart.",
+        "I know that open syllables usually have a long vowel sound.",
+        "I can spot the quiet schwa (/ə/) sound in unstressed syllables."
+      ],
+      "playGameIdea": {
+        "title": "Open or Closed Door?",
+        "description": "Write 'go', 'got', 'me', 'met', 'hi', 'hit' on cards. Fold a paper flap over the last consonant: open the door for long vowel, close it for short vowel!",
+        "gameType": "popBalloon"
+      }
+    }
+  ],
+  "assessment": {
+    "stageId": 5,
+    "title": "Stage 5 Revision & End-of-Stage Assessment",
+    "subtitle": "Level 5: Super Spellers  |  Cumulative Check-Up (Units 17-29)",
+    "revisionActivities": [
+      "Review Magic e (a-e, i-e, o-e, u-e, e-e) vs short vowels (cap/cape, kit/kite).",
+      "Sort Soft c/g, -ck/-tch/-dge, silent letters (kn, wr, gn, mb) and alternative spellings.",
+      "Practise Open vs Closed vs VCe syllables and vowel-flexing for Schwa (/ə/)."
+    ],
+    "wordReadingCheck": [
+      "play",
+      "cake",
+      "city",
+      "giant",
+      "badge",
+      "catch",
+      "phone",
+      "knight",
+      "eight",
+      "bread",
+      "storm",
+      "coin",
+      "tiger",
+      "about"
+    ],
+    "sentenceReadingCheck": [
+      "Grace saw a giant giraffe in the city.",
+      "Eight people caught the train before the storm.",
+      "Could you write about the royal castle?"
+    ],
+    "dictationItems": [
+      {
+        "label": "Word 1 (soft c/g)",
+        "promptWord": "city",
+        "hint": "c before i says /s/"
+      },
+      {
+        "label": "Word 2 (-tch/-dge)",
+        "promptWord": "catch",
+        "hint": "-tch after 1 short vowel"
+      },
+      {
+        "label": "Word 3 (long vowel alt)",
+        "promptWord": "cake",
+        "hint": "Magic e makes a say its name"
+      },
+      {
+        "label": "Word 4 (r-controlled / diphthong)",
+        "promptWord": "storm",
+        "hint": "s - t - or - m"
+      },
+      {
+        "label": "Word 5 (open/schwa)",
+        "promptWord": "about",
+        "hint": "a-bout starts with unstressed schwa"
+      }
+    ],
+    "skills": [
+      {
+        "id": "s5-skill-1",
+        "label": "Applies soft c/g and -ck/-tch/-dge short-vowel guard rules",
+        "recommendedUnit": 17
+      },
+      {
+        "id": "s5-skill-2",
+        "label": "Reads alternative consonant and long/variant vowel spellings",
+        "recommendedUnit": 17
+      },
+      {
+        "id": "s5-skill-3",
+        "label": "Decodes r-controlled vowels and diphthongs accurately",
+        "recommendedUnit": 17
+      },
+      {
+        "id": "s5-skill-4",
+        "label": "Identifies open, closed, VCe syllables and schwa (/ə/)",
+        "recommendedUnit": 17
+      }
+    ]
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "theme": {
+    "id": 1,
+    "levelNumber": 1,
+    "levelName": "Ready to Listen",
+    "stageLabel": "Stage 1 • Pre-K to Kindergarten",
+    "ageRange": "Ages 3–5",
+    "worldName": "Listening Forest",
+    "worldEmoji": "🌳",
+    "colorHex": "#1D8FE1",
+    "accentHex": "#38BDF8",
+    "bgGradient": "from-sky-400 to-blue-600",
+    "badgeBg": "bg-sky-100 text-sky-700",
+    "borderHex": "#7DD3FC",
+    "description": "Train your ears! Play with environmental sounds, rhythm, rhymes, first sounds and robot talk."
+  },
+  "units": [
+    {
+      "unitNumber": 1,
+      "stageId": 1,
+      "title": "Listening Games",
+      "subtitle": "Train Your Ears Before Reading Letters",
+      "focusLabel": "Environmental sounds, beats, rhyme, robot talk",
+      "mode": "listening",
+      "bigIdea": "Before we read letters, we train our ears with sound walks, clapping syllable beats, rhymes, first sounds, robot talk and odd-one-out!",
+      "objectives": [
+        "Listen carefully to indoor and outdoor environmental sounds.",
+        "Clap the beats (syllables) in 1- to 4-syllable words.",
+        "Spot words that rhyme and words that start with the same first sound.",
+        "Blend spoken Robot Talk sounds (c-a-t) into whole words."
+      ],
+      "parentTip": "Keep listening games short and joyful, 5 to 10 minutes a day. Good listening now makes learning letter sounds much easier later. 1  Listen 2  Play RHYME MATCH Say the words. Draw a line between the pictures that rhyme. cat car bee spoon star dish moon hat fish tree CLAP THE BEATS Say the word. Clap each beat. Colour one circle for each clap. cat apple banana elephant butterfly FIRST SOUND DETECTIVE Say each picture. Circle the pictures that start with the sound. s m",
+      "listeningGames": [
+        {
+          "id": "lg-1",
+          "title": "Sound Walk",
+          "category": "environment",
+          "prompt": "Close your eyes and listen carefully. What can you hear around you?",
+          "examples": [
+            "bird",
+            "car",
+            "door",
+            "wind",
+            "bell"
+          ]
+        },
+        {
+          "id": "lg-2",
+          "title": "Clap the Beats",
+          "category": "syllables",
+          "prompt": "Say the word and clap one beat for each syllable!",
+          "examples": [
+            "cat (1)",
+            "ap-ple (2)",
+            "ba-na-na (3)",
+            "el-e-phant (3)",
+            "but-ter-fly (3)"
+          ]
+        },
+        {
+          "id": "lg-3",
+          "title": "Rhyme Time",
+          "category": "rhyme",
+          "prompt": "Words that end with the same sound rhyme! Match the rhyming pairs.",
+          "examples": [
+            "cat / hat",
+            "bee / tree",
+            "star / car",
+            "moon / spoon",
+            "fish / dish"
+          ]
+        },
+        {
+          "id": "lg-4",
+          "title": "First Sound Detective",
+          "category": "firstSound",
+          "prompt": "Stretch the first sound: sss-sun, mmm-moon. Which pictures start with that sound?",
+          "examples": [
+            "s: sun, socks",
+            "m: moon, mouse"
+          ]
+        },
+        {
+          "id": "lg-5",
+          "title": "Robot Talk",
+          "category": "robotTalk",
+          "prompt": "Listen to the robot say each sound slowly: c...a...t. Blend them together!",
+          "examples": [
+            "c-a-t -> cat",
+            "s-u-n -> sun",
+            "d-o-g -> dog",
+            "f-i-sh -> fish"
+          ]
+        },
+        {
+          "id": "lg-6",
+          "title": "Odd One Out",
+          "category": "oddOneOut",
+          "prompt": "Which word does NOT start with the same first sound?",
+          "examples": [
+            "sun, sock, ball -> ball",
+            "moon, mouse, fish -> fish"
+          ]
+        }
+      ],
+      "meetCards": [
+        {
+          "id": "lg-c1",
+          "grapheme": "👂",
+          "keyword": "Sound Walk",
+          "soundCue": "listen",
+          "action": "Cup both hands behind your ears and listen quietly.",
+          "chant": "Stop, look, listen around—what is that gentle sound?"
+        },
+        {
+          "id": "lg-c2",
+          "grapheme": "👏",
+          "keyword": "Clap the Beats",
+          "soundCue": "clap",
+          "action": "Clap once for every beat in your name or word!",
+          "chant": "Ba-na-na, 1-2-3, clap the beats along with me!"
+        },
+        {
+          "id": "lg-c3",
+          "grapheme": "🐱🎩",
+          "keyword": "Rhyme Time",
+          "soundCue": "rhyme",
+          "action": "Give a thumbs-up when two words end the same way!",
+          "chant": "Cat and hat rhyme—yes! Bee and tree rhyme—yes!"
+        },
+        {
+          "id": "lg-c4",
+          "grapheme": "🤖",
+          "keyword": "Robot Talk",
+          "soundCue": "robot",
+          "action": "Move like a robot for each sound, then zoom the word together!",
+          "chant": "c... a... t... CAT! s... u... n... SUN!"
+        }
+      ],
+      "wordPatterns": [
+        {
+          "title": "Rhyme Pairs",
+          "words": [
+            "cat / hat",
+            "bee / tree",
+            "star / car",
+            "moon / spoon",
+            "fish / dish"
+          ]
+        },
+        {
+          "title": "Clap the Beats",
+          "words": [
+            "cat (1)",
+            "apple (2)",
+            "banana (3)",
+            "elephant (3)",
+            "butterfly (3)"
+          ]
+        }
+      ],
+      "blendWords": [
+        {
+          "word": "cat",
+          "phonemes": [
+            "c",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "hat",
+          "phonemes": [
+            "h",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "sun",
+          "phonemes": [
+            "s",
+            "u",
+            "n"
+          ]
+        },
+        {
+          "word": "dog",
+          "phonemes": [
+            "d",
+            "o",
+            "g"
+          ]
+        },
+        {
+          "word": "fish",
+          "phonemes": [
+            "f",
+            "i",
+            "sh"
+          ]
+        },
+        {
+          "word": "moon",
+          "phonemes": [
+            "m",
+            "oo",
+            "n"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "cat",
+        "bee",
+        "star",
+        "moon",
+        "fish"
+      ],
+      "wordChains": [
+        {
+          "label": "Rhyme & Robot Words",
+          "words": [
+            "cat",
+            "hat",
+            "sun",
+            "moon",
+            "fish"
+          ]
+        }
+      ],
+      "trickyWords": [],
+      "sentences": [
+        "A cat sat in a hat.",
+        "A bee is by the tree.",
+        "Look at the star and the car.",
+        "The moon shines near the spoon."
+      ],
+      "story": {
+        "title": "Listening Walk",
+        "paragraphs": [
+          "Buddy the Owl went on a quiet listening walk in the forest.",
+          "First he heard a bee buzz by a tall tree.",
+          "Next he heard a cat purr near a funny hat.",
+          "Can you clap the beats in ba-na-na and el-e-phant with Buddy?"
+        ]
+      },
+      "dictationWords": [
+        "cat",
+        "sun",
+        "bee",
+        "moon",
+        "dog"
+      ],
+      "dictationSentence": "A cat in a hat.",
+      "iCanStatements": [
+        "I can listen carefully to sounds around me.",
+        "I can clap the beats in a word.",
+        "I can spot words that rhyme.",
+        "I can hear the first sound and blend Robot Talk words."
+      ],
+      "playGameIdea": {
+        "title": "First Sound & Rhyme Detective",
+        "description": "Listen to Buddy's sound clues and match rhymes, syllables and starting sounds!",
+        "gameType": "listenChoose"
+      }
+    }
+  ],
+  "assessment": {
+    "stageId": 1,
+    "title": "Stage 1 Revision & End-of-Stage Assessment",
+    "subtitle": "Level 1: Ready to Listen  |  Cumulative Check-Up (Unit 1)",
+    "revisionActivities": [
+      "Sound Walk: identify 5 indoor/outdoor sounds with eyes closed.",
+      "Clap the Beats: clap 1-, 2- and 3-syllable family names.",
+      "Robot Talk: blend oral sounds (c-a-t, s-u-n, f-i-sh) into whole words."
+    ],
+    "wordReadingCheck": [
+      "cat / hat",
+      "bee / tree",
+      "star / car",
+      "moon / spoon",
+      "fish / dish",
+      "sun / sock"
+    ],
+    "sentenceReadingCheck": [
+      "Say two words that rhyme with 'cat'.",
+      "Clap the syllables in 'el-e-phant'.",
+      "What is the first sound in 'mmm-moon'?"
+    ],
+    "dictationItems": [
+      {
+        "label": "First sound of 'sun'",
+        "promptWord": "sun",
+        "hint": "Listen to sss-sun. Pick the starting sound s!"
+      },
+      {
+        "label": "Rhyme for 'bee'",
+        "promptWord": "tree",
+        "hint": "bee and tree sound the same at the end!"
+      },
+      {
+        "label": "Blend 'd-o-g'",
+        "promptWord": "dog",
+        "hint": "Push d + o + g together: dog!"
+      },
+      {
+        "label": "Syllables in 'banana'",
+        "promptWord": "banana",
+        "hint": "ba-na-na has 3 claps!"
+      }
+    ],
+    "skills": [
+      {
+        "id": "s1-skill-1",
+        "label": "Distinguishes environmental and speech sounds",
+        "recommendedUnit": 1
+      },
+      {
+        "id": "s1-skill-2",
+        "label": "Claps 1- to 3-syllable words accurately",
+        "recommendedUnit": 1
+      },
+      {
+        "id": "s1-skill-3",
+        "label": "Identifies rhyming pairs and odd-one-out",
+        "recommendedUnit": 1
+      },
+      {
+        "id": "s1-skill-4",
+        "label": "Blends spoken CVC phonemes orally",
+        "recommendedUnit": 1
+      }
+    ]
+  }
+}

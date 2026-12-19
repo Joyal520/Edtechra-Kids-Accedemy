@@ -1,0 +1,606 @@
+﻿/* Scoped styles generated from phonic/src/index.css to preserve Phonics visual identity without leaking globally */
+@layer base {
+  .edtechra-phonics-root {
+    --bg-canvas: #FAF8F5;
+    --bg-surface: #FFFFFF;
+    --bg-muted: #F3EFE9;
+    --border-subtle: #E2DDD5;
+    --border-strong: #CBD5E1;
+    --text-primary: #14213D;
+    --text-secondary: #475569;
+    --accent-primary: #0F766E;
+    --accent-primary-hover: #115E59;
+    --accent-soft: #F0FDFA;
+    --accent-secondary: #2B5B84;
+    --success: #15803D;
+    --error: #B91C1C;
+    --warning: #B45309;
+
+    --font-phonics: 'Andika', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .edtechra-phonics-root {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .edtechra-phonics-root h1, .edtechra-phonics-root h2, .edtechra-phonics-root h3, .edtechra-phonics-root h4, .edtechra-phonics-root .font-display {
+    font-family: var(--font-display);
+  }
+
+  .edtechra-phonics-root .font-phonics {
+    font-family: var(--font-phonics);
+    letter-spacing: 0.01em;
+  }
+
+  .edtechra-phonics-root button:focus-visible, .edtechra-phonics-root a:focus-visible, .edtechra-phonics-root input:focus-visible, .edtechra-phonics-root select:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Purposeful educational animations only (zero distracting idle bouncing) */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes soundWavePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.32);
+  }
+  75% {
+    box-shadow: 0 0 0 10px rgba(15, 118, 110, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+  }
+}
+
+@keyframes waveBarBounce {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes slideMerge {
+  0% {
+    letter-spacing: 0.22em;
+  }
+  100% {
+    letter-spacing: 0em;
+  }
+}
+
+@keyframes shakeGentle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes successPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sound-wave {
+  animation: soundWavePulse 1.2s ease-out infinite;
+}
+
+.animate-wave-bar {
+  animation: waveBarBounce 0.6s ease-in-out infinite;
+}
+
+.animate-slide-merge {
+  animation: slideMerge 0.35s ease-out forwards;
+}
+
+.animate-shake-gentle {
+  animation: shakeGentle 0.36s ease-in-out;
+}
+
+.animate-success-pop {
+  animation: successPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes confettiPop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(var(--cx), var(--cy)) scale(1.1) rotate(var(--crot));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--cx) * 1.15), calc(var(--cy) + 18px)) scale(0.6) rotate(var(--crot));
+  }
+}
+
+.animate-confetti-pop {
+  animation: confettiPop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Kept as calm tactile utility aliases so existing views remain safe during migration */
+.btn-3d,
+.btn-calm {
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn-3d:active,
+.btn-calm:active {
+  transform: translateY(1px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .animate-sound-wave,
+  .animate-wave-bar,
+  .animate-slide-merge,
+  .animate-shake-gentle,
+  .animate-success-pop,
+  .animate-confetti-pop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+[data-reduced-motion='true'] .animate-pop-in,
+[data-reduced-motion='true'] .animate-sound-wave,
+[data-reduced-motion='true'] .animate-wave-bar,
+[data-reduced-motion='true'] .animate-slide-merge,
+[data-reduced-motion='true'] .animate-shake-gentle,
+[data-reduced-motion='true'] .animate-success-pop,
+[data-reduced-motion='true'] .animate-confetti-pop {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* Homepage Watercolor Learning World Environment */
+.home-main {
+  position: relative;
+  background: linear-gradient(180deg, #d7effe 0%, #e7f6ed 52%, #f4efd9 82%, #faf6e8 100%);
+  overflow-x: clip;
+}
+
+.home-bg-art {
+  background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/phonics-home-bg-desktop.webp');
+  background-size: cover;
+  background-position: 68% top;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .home-bg-art {
+    background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/phonics-home-bg-mobile.webp');
+    background-size: cover;
+    background-position: 62% top;
+    background-repeat: no-repeat;
+  }
+}
+
+.home-surface {
+  background: rgba(255, 252, 245, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 28px rgba(23, 37, 84, 0.08);
+}
+
+.home-hero-surface {
+  background: rgba(255, 252, 245, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 32px rgba(23, 37, 84, 0.09);
+}
+
+/* Roadmap Watercolor Learning World Environment */
+.roadmap-main {
+  position: relative;
+  background: linear-gradient(180deg, #cfe9fd 0%, #def4ea 54%, #f4efd9 85%, #faf6e8 100%);
+  overflow-x: clip;
+}
+
+.roadmap-bg-art {
+  background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/roadmap/phonics-roadmap-desktop.webp');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 767px) {
+  .roadmap-bg-art {
+    background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/roadmap/phonics-roadmap-mobile.webp');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+}
+
+.roadmap-surface {
+  background: rgba(255, 252, 245, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 24px rgba(30, 64, 100, 0.1);
+}
+
+.roadmap-header-glass {
+  background: rgba(255, 252, 245, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 30px rgba(30, 64, 100, 0.1);
+}
+
+@keyframes currentNodePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35), 0 10px 24px rgba(37, 99, 235, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(37, 99, 235, 0), 0 12px 28px rgba(37, 99, 235, 0.28);
+  }
+}
+
+.animate-current-node {
+  animation: currentNodePulse 2.2s ease-in-out infinite;
+}
+
+/* Word Connect Game Watercolor Background */
+.word-connect-bg {
+  background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/word-connect/word-connect-desktop.webp');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 767px) {
+  .word-connect-bg {
+    background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/word-connect/word-connect-mobile.webp');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Stage 1 SATPIN Adventure Lesson Environment */
+.satpin-adventure-main {
+  position: relative;
+  background: linear-gradient(180deg, #b8e3ff 0%, #d9f3e8 58%, #efe7c8 100%);
+  overflow-x: clip;
+}
+
+.satpin-adventure-bg {
+  background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/phonics-adventure-desktop.webp');
+  background-size: cover;
+  background-position: 78% center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .satpin-adventure-bg {
+    background-image: url('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/phonics-adventure-mobile.webp');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+}
+
+@keyframes letterPopGlow {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-letter-pop {
+  animation: letterPopGlow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes liquidReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.04);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes liquidSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes owlFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes owlBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-liquid-reveal {
+  animation: liquidReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-liquid-sheen {
+  animation: liquidSheen 2.8s ease-in-out infinite;
+}
+
+.animate-owl-float {
+  animation: owlFloat 3.2s ease-in-out infinite;
+}
+
+.animate-owl-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: owlBlink 4.2s ease-in-out infinite;
+}
+
+/* Level Completion Celebration Animations (lightweight GPU-friendly transforms) */
+@keyframes celBackdropIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes celPanelIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes celOwlPop {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.65) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.06) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes celStarPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-25deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes celRibbonIn {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.75) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scaleX(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) translateY(0);
+  }
+}
+
+@keyframes celCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes celCheckDraw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes celConfettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) translateX(0) rotate(0deg) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0px) translateX(calc(var(--drift, 12px) * 0.25)) rotate(45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(150px) translateX(var(--drift, 18px)) rotate(var(--rot, 240deg)) scale(0.85);
+  }
+}
+
+.animate-cel-backdrop {
+  animation: celBackdropIn 0.22s ease-out forwards;
+}
+
+.animate-cel-panel {
+  animation: celPanelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cel-owl {
+  opacity: 0;
+  animation: celOwlPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.animate-cel-star {
+  opacity: 0;
+  animation: celStarPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--star-delay, 0.28s) forwards;
+}
+
+.animate-cel-ribbon {
+  opacity: 0;
+  animation: celRibbonIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.animate-cel-check {
+  opacity: 0;
+  animation: celCheckPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+}
+
+.animate-cel-check-stroke {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: celCheckDraw 0.3s ease-out 0.78s forwards;
+}
+
+.animate-cel-confetti {
+  opacity: 0;
+  animation: celConfettiFall var(--dur, 1.5s) cubic-bezier(0.25, 0.8, 0.4, 1) var(--delay, 0.25s) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cel-backdrop,
+  .animate-cel-panel,
+  .animate-cel-owl,
+  .animate-cel-star,
+  .animate-cel-ribbon,
+  .animate-cel-check,
+  .animate-cel-check-stroke,
+  .animate-cel-confetti {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+[data-reduced-motion='true'] .animate-cel-backdrop,
+[data-reduced-motion='true'] .animate-cel-panel,
+[data-reduced-motion='true'] .animate-cel-owl,
+[data-reduced-motion='true'] .animate-cel-star,
+[data-reduced-motion='true'] .animate-cel-ribbon,
+[data-reduced-motion='true'] .animate-cel-check,
+[data-reduced-motion='true'] .animate-cel-check-stroke,
+[data-reduced-motion='true'] .animate-cel-confetti {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  stroke-dashoffset: 0 !important;
+}

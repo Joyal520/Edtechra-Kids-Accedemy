@@ -1,0 +1,1531 @@
+{
+  "theme": {
+    "id": 3,
+    "levelNumber": 3,
+    "levelName": "Sound Explorers",
+    "stageLabel": "Stage 3 • Kindergarten to Grade 1",
+    "ageRange": "Ages 5–6",
+    "worldName": "Sound Mountain",
+    "worldEmoji": "⛰️",
+    "colorHex": "#8B5CF6",
+    "accentHex": "#A78BFA",
+    "bgGradient": "from-violet-500 to-purple-600",
+    "badgeBg": "bg-violet-100 text-violet-700",
+    "borderHex": "#C4B5FD",
+    "description": "Explore consonant digraphs (ch, sh, th, ng) and long vowel teams (ai, ee, igh, oa, oo, ar, or)."
+  },
+  "units": [
+    {
+      "unitNumber": 7,
+      "stageId": 3,
+      "title": "j v w x",
+      "subtitle": "jet, van, worm, box",
+      "focusLabel": "jet, van, worm, box",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (j, v, w, x), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "The letter x makes two sounds together: k and s. Say 'ks' when you read fox, box and six. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. j Say it as you write:  Down, hook and dot. j j j j j j j j v Say it as you write:  Down and up. v v v v v v v w Say it as you write:  Down, up, down, up. w w w w w w x Say it as you write:  Cross two lines. x x x x x x x SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. j a m j e t j u g j o g v a n v e t w e b w e t w i n f i x b o x s i x MATCH IT Read each word. Draw a line to its picture. jet van web fox WORD CHAIN Read each word. Only one sound changes each time. Which one? van vat vet wet web TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. he she we READ THE SENTENCES Pink underlined words are tricky words. He has a jug. A fox is in a van. She can fix the box. We can jog and hop. READ THE STORY Read it once slowly. Read it again with a happy voice. Jax the Fox Jax the fox is in a van. The vet will fix his leg. A wet rag is on his leg. Jax is well! LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "j",
+          "upperLower": "Jj",
+          "keyword": "jet",
+          "soundCue": "j",
+          "action": "Spread your arms like a jet and jump: j, j, j.",
+          "chant": "Jet, jet, j-j-j, jump in the jet!",
+          "writeCue": "Down, hook and dot."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "v",
+          "upperLower": "Vv",
+          "keyword": "van",
+          "soundCue": "v",
+          "action": "Hold a steering wheel and rumble: vvv.",
+          "chant": "Vroom, vroom, vvv, the van goes far!",
+          "writeCue": "Down and up."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "w",
+          "upperLower": "Ww",
+          "keyword": "worm",
+          "soundCue": "w",
+          "action": "Wiggle your finger like a worm: w, w, w.",
+          "chant": "Wiggle, wriggle, w-w-w, a worm in the wet.",
+          "writeCue": "Down, up, down, up."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "x",
+          "upperLower": "Xx",
+          "keyword": "box",
+          "soundCue": "x",
+          "action": "Cross your arms to make an X: ks, ks, ks.",
+          "chant": "X marks the box, ks, ks, ks!",
+          "writeCue": "Cross two lines."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "jam",
+          "phonemes": [
+            "j",
+            "a",
+            "m"
+          ]
+        },
+        {
+          "word": "jet",
+          "phonemes": [
+            "j",
+            "e",
+            "t"
+          ]
+        },
+        {
+          "word": "jug",
+          "phonemes": [
+            "j",
+            "u",
+            "g"
+          ]
+        },
+        {
+          "word": "jog",
+          "phonemes": [
+            "j",
+            "o",
+            "g"
+          ]
+        },
+        {
+          "word": "van",
+          "phonemes": [
+            "v",
+            "a",
+            "n"
+          ]
+        },
+        {
+          "word": "vet",
+          "phonemes": [
+            "v",
+            "e",
+            "t"
+          ]
+        },
+        {
+          "word": "web",
+          "phonemes": [
+            "w",
+            "e",
+            "b"
+          ]
+        },
+        {
+          "word": "wet",
+          "phonemes": [
+            "w",
+            "e",
+            "t"
+          ]
+        },
+        {
+          "word": "win",
+          "phonemes": [
+            "w",
+            "i",
+            "n"
+          ]
+        },
+        {
+          "word": "fix",
+          "phonemes": [
+            "f",
+            "i",
+            "x"
+          ]
+        },
+        {
+          "word": "box",
+          "phonemes": [
+            "b",
+            "o",
+            "x"
+          ]
+        },
+        {
+          "word": "six",
+          "phonemes": [
+            "s",
+            "i",
+            "x"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "jet",
+        "van",
+        "web",
+        "fox"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "van",
+            "vat",
+            "vet",
+            "wet",
+            "web"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "he",
+        "she",
+        "we"
+      ],
+      "sentences": [
+        "He has a jug.",
+        "A fox is in a van.",
+        "She can fix the box.",
+        "We can jog and hop."
+      ],
+      "story": {
+        "title": "Jax the Fox",
+        "paragraphs": [
+          "Jax the fox is in a van. The vet will fix his leg.",
+          "A wet rag is on his leg. Jax is well!"
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "jam",
+        "van",
+        "web",
+        "fix",
+        "box"
+      ],
+      "dictationSentence": "The vet is in a van.",
+      "iCanStatements": [
+        "I can say the sounds j, v, w, x.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Bingo",
+        "description": "Make a 3 x 3 grid with sounds from this unit. A grown-up calls a sound. Cover it. Three in a row wins!",
+        "gameType": "memoryMatch"
+      }
+    },
+    {
+      "unitNumber": 8,
+      "stageId": 3,
+      "title": "y z zz qu",
+      "subtitle": "yo-yo, zebra, buzz, queen",
+      "focusLabel": "yo-yo, zebra, buzz, queen",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (y, z, zz, qu), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "q is always followed by u. Together they say 'kw'. Treat qu as one sound with two letters. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. y Say it as you write:  Down, up, down and curl. y y y y y y y z Say it as you write:  Across, slant, across. z z z z z z z zz Say it as you write:  Write two z letters. zz zz zz zz zz zz qu Say it as you write:  q: round, up, down, tail. u: down, curve, up. qu qu qu qu SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. y e s y e ll y a m z i p z a p z i g b u zz f i zz qu i t qu i z qu i ck qu i ll MATCH IT Read each word. Draw a line to its picture. yam zip buzz quiz WORD CHAIN Read each word. Only one sound changes each time. Which one? zip zap yap yam yum TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. me be was READ THE SENTENCES Pink underlined words are tricky words. Yes, we can zip up. A bug did buzz. It was a quick quiz! Zak can quit. READ THE STORY Read it once slowly. Read it again with a happy voice. Quick Quiz Quin has a quiz. It is a quick quiz! A bug did buzz at the quiz. Quin did not quit. Yes, yes, yes! LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "y",
+          "upperLower": "Yy",
+          "keyword": "yo-yo",
+          "soundCue": "y",
+          "action": "Move a yo-yo up and down: y, y, y.",
+          "chant": "Yes, yes, y-y-y, yo-yo up and down!",
+          "writeCue": "Down, up, down and curl."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "z",
+          "upperLower": "Zz",
+          "keyword": "zebra",
+          "soundCue": "z",
+          "action": "Zigzag your finger in the air: zzz.",
+          "chant": "Zig-zag zebra, z-z-z!",
+          "writeCue": "Across, slant, across."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "zz",
+          "upperLower": "Zzz",
+          "keyword": "buzz",
+          "soundCue": "zz",
+          "action": "Buzz like a busy bee: zz, zz, zz.",
+          "chant": "The bee goes buzz, zz, zz, zz.",
+          "writeCue": "Write two z letters."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "qu",
+          "upperLower": "Qqu",
+          "keyword": "queen",
+          "soundCue": "qu",
+          "action": "Place a crown on your head: kw, kw, kw.",
+          "chant": "Qu-qu-queen, quiet as can be.",
+          "writeCue": "q: round, up, down, tail. u: down, curve, up."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "yes",
+          "phonemes": [
+            "y",
+            "e",
+            "s"
+          ]
+        },
+        {
+          "word": "yell",
+          "phonemes": [
+            "y",
+            "e",
+            "ll"
+          ]
+        },
+        {
+          "word": "yam",
+          "phonemes": [
+            "y",
+            "a",
+            "m"
+          ]
+        },
+        {
+          "word": "zip",
+          "phonemes": [
+            "z",
+            "i",
+            "p"
+          ]
+        },
+        {
+          "word": "zap",
+          "phonemes": [
+            "z",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "word": "zig",
+          "phonemes": [
+            "z",
+            "i",
+            "g"
+          ]
+        },
+        {
+          "word": "buzz",
+          "phonemes": [
+            "b",
+            "u",
+            "zz"
+          ]
+        },
+        {
+          "word": "fizz",
+          "phonemes": [
+            "f",
+            "i",
+            "zz"
+          ]
+        },
+        {
+          "word": "quit",
+          "phonemes": [
+            "qu",
+            "i",
+            "t"
+          ]
+        },
+        {
+          "word": "quiz",
+          "phonemes": [
+            "qu",
+            "i",
+            "z"
+          ]
+        },
+        {
+          "word": "quick",
+          "phonemes": [
+            "qu",
+            "i",
+            "ck"
+          ]
+        },
+        {
+          "word": "quill",
+          "phonemes": [
+            "qu",
+            "i",
+            "ll"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "yam",
+        "zip",
+        "buzz",
+        "quiz"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "zip",
+            "zap",
+            "yap",
+            "yam",
+            "yum"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "me",
+        "be",
+        "was"
+      ],
+      "sentences": [
+        "Yes, we can zip up.",
+        "A bug did buzz.",
+        "It was a quick quiz!",
+        "Zak can quit."
+      ],
+      "story": {
+        "title": "Quick Quiz",
+        "paragraphs": [
+          "Quin has a quiz. It is a quick quiz!",
+          "A bug did buzz at the quiz. Quin did not quit. Yes, yes, yes!"
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "yes",
+        "zip",
+        "buzz",
+        "quiz",
+        "quit"
+      ],
+      "dictationSentence": "Yes, it is a quiz.",
+      "iCanStatements": [
+        "I can say the sounds y, z, zz, qu.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Robot Talk",
+        "description": "Talk like a robot: s-a-t. Your partner blends the sounds and says the word: sat!",
+        "gameType": "wordBuilder"
+      }
+    },
+    {
+      "unitNumber": 9,
+      "stageId": 3,
+      "title": "ch sh th ng",
+      "subtitle": "cheese, sheep, thumb, ring",
+      "focusLabel": "cheese, sheep, thumb, ring",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (ch, sh, th, ng), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Two letters, one sound! Draw a line under each digraph (ch, sh, th, ng) so your child sees it as one unit. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. ch Say it as you write:  Write c, then h. ch ch ch ch sh Say it as you write:  Write s, then h. sh sh sh sh sh sh th Say it as you write:  Write t, then h. th th th th th th ng Say it as you write:  Write n, then g. ng ng ng ng SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. ch i p ch o p sh i p sh o p f i sh d i sh th i s th a t w i th r i ng k i ng s o ng MATCH IT Read each word. Draw a line to its picture. chips ship bath ring WORD CHAIN Read each word. Only one sound changes each time. Which one? chop shop ship chip chin TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. me be was you READ THE SENTENCES Pink underlined words are tricky words. The king has a ring. Seth and Josh go to the shop. This fish is on a dish. I can sing a song. READ THE STORY Read it once slowly. Read it again with a happy voice. Fish and Chips Seth and Josh go to the shop. Seth gets a fish. Josh gets chips. The chips are hot, hot, hot! Josh and Seth sing a song. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "ch",
+          "upperLower": "Cch",
+          "keyword": "cheese",
+          "soundCue": "ch",
+          "action": "Pull an imaginary train whistle: ch, ch, ch.",
+          "chant": "Ch-ch-cheese on my chin, chomp, chomp, chomp!",
+          "writeCue": "Write c, then h."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "sh",
+          "upperLower": "Ssh",
+          "keyword": "sheep",
+          "soundCue": "sh",
+          "action": "Put a finger on your lips: shhh.",
+          "chant": "Shh, the sheep is sleeping, shhh, shhh.",
+          "writeCue": "Write s, then h."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "th",
+          "upperLower": "Tth",
+          "keyword": "thumb",
+          "soundCue": "th",
+          "action": "Stick out your tongue a little and give a thumbs up: th, th, th.",
+          "chant": "Th-th-thumb, thank you, thumbs up!",
+          "writeCue": "Write t, then h."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "ng",
+          "upperLower": "Nng",
+          "keyword": "ring",
+          "soundCue": "ng",
+          "action": "Pretend to ring a little bell by your ear: ng, ng, ng.",
+          "chant": "Ding, dong, ng, ng, sing the ring song.",
+          "writeCue": "Write n, then g."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "chip",
+          "phonemes": [
+            "ch",
+            "i",
+            "p"
+          ]
+        },
+        {
+          "word": "chop",
+          "phonemes": [
+            "ch",
+            "o",
+            "p"
+          ]
+        },
+        {
+          "word": "ship",
+          "phonemes": [
+            "sh",
+            "i",
+            "p"
+          ]
+        },
+        {
+          "word": "shop",
+          "phonemes": [
+            "sh",
+            "o",
+            "p"
+          ]
+        },
+        {
+          "word": "fish",
+          "phonemes": [
+            "f",
+            "i",
+            "sh"
+          ]
+        },
+        {
+          "word": "dish",
+          "phonemes": [
+            "d",
+            "i",
+            "sh"
+          ]
+        },
+        {
+          "word": "this",
+          "phonemes": [
+            "th",
+            "i",
+            "s"
+          ]
+        },
+        {
+          "word": "that",
+          "phonemes": [
+            "th",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "with",
+          "phonemes": [
+            "w",
+            "i",
+            "th"
+          ]
+        },
+        {
+          "word": "ring",
+          "phonemes": [
+            "r",
+            "i",
+            "ng"
+          ]
+        },
+        {
+          "word": "king",
+          "phonemes": [
+            "k",
+            "i",
+            "ng"
+          ]
+        },
+        {
+          "word": "song",
+          "phonemes": [
+            "s",
+            "o",
+            "ng"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "chips",
+        "ship",
+        "bath",
+        "ring"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "chop",
+            "shop",
+            "ship",
+            "chip",
+            "chin"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "me",
+        "be",
+        "was",
+        "you"
+      ],
+      "sentences": [
+        "The king has a ring.",
+        "Seth and Josh go to the shop.",
+        "This fish is on a dish.",
+        "I can sing a song."
+      ],
+      "story": {
+        "title": "Fish and Chips",
+        "paragraphs": [
+          "Seth and Josh go to the shop. Seth gets a fish. Josh gets chips.",
+          "The chips are hot, hot, hot! Josh and Seth sing a song."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "chip",
+        "ship",
+        "fish",
+        "this",
+        "song"
+      ],
+      "dictationSentence": "The king sings a song.",
+      "iCanStatements": [
+        "I can say the sounds ch, sh, th, ng.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Hop",
+        "description": "Put the sound cards on the floor in a line. Say a sound and hop to it. Say it again as you land!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 10,
+      "stageId": 3,
+      "title": "ai ee igh oa",
+      "subtitle": "rain, feet, night, boat",
+      "focusLabel": "rain, feet, night, boat",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (ai, ee, igh, oa), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "These are vowel sounds that say their name. Read the whole sound together: igh is one sound with three letters. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. ai Say it as you write:  Write a, then i. ai ai ai ai ai ai ee Say it as you write:  Write two e letters. ee ee ee ee igh Say it as you write:  Write i, g, then h. igh igh igh igh oa Say it as you write:  Write o, then a. oa oa oa oa SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. r ai n t ai l w ai t s ee f ee t k ee p n igh t l igh t h igh b oa t c oa t r oa d MATCH IT Read each word. Draw a line to its picture. rain tree light coat WORD CHAIN Read each word. Only one sound changes each time. Which one? rain pain paid maid TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. you they all READ THE SENTENCES Pink underlined words are tricky words. The rain fell on the boat. I see a light at night. The goat is on the road. Keep the coat on. READ THE STORY Read it once slowly. Read it again with a happy voice. The Goat on the Boat A goat got on a boat. The rain fell. The goat is wet! At night, the light is on. The goat can see the boat. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "ai",
+          "upperLower": "Aai",
+          "keyword": "rain",
+          "soundCue": "ai",
+          "action": "Wiggle your fingers down like falling rain: ai, ai.",
+          "chant": "Rain, rain, ai, ai, ai, falls on the train.",
+          "writeCue": "Write a, then i."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "ee",
+          "upperLower": "Eee",
+          "keyword": "feet",
+          "soundCue": "ee",
+          "action": "Wiggle your toes and smile wide: eee.",
+          "chant": "Eee, eee, wiggle my feet, a bee and a tree and me.",
+          "writeCue": "Write two e letters."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "igh",
+          "upperLower": "igh",
+          "keyword": "night",
+          "soundCue": "igh",
+          "action": "Rest your head on your hands like sleeping: igh.",
+          "chant": "Igh, igh, night, night, sleep tight in the moonlight.",
+          "writeCue": "Write i, g, then h."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "oa",
+          "upperLower": "Ooa",
+          "keyword": "boat",
+          "soundCue": "oa",
+          "action": "Row an invisible boat: oa, oa, oa.",
+          "chant": "Oa, oa, row the boat, row the boat to the coast.",
+          "writeCue": "Write o, then a."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "rain",
+          "phonemes": [
+            "r",
+            "ai",
+            "n"
+          ]
+        },
+        {
+          "word": "tail",
+          "phonemes": [
+            "t",
+            "ai",
+            "l"
+          ]
+        },
+        {
+          "word": "wait",
+          "phonemes": [
+            "w",
+            "ai",
+            "t"
+          ]
+        },
+        {
+          "word": "see",
+          "phonemes": [
+            "s",
+            "ee"
+          ]
+        },
+        {
+          "word": "feet",
+          "phonemes": [
+            "f",
+            "ee",
+            "t"
+          ]
+        },
+        {
+          "word": "keep",
+          "phonemes": [
+            "k",
+            "ee",
+            "p"
+          ]
+        },
+        {
+          "word": "night",
+          "phonemes": [
+            "n",
+            "igh",
+            "t"
+          ]
+        },
+        {
+          "word": "light",
+          "phonemes": [
+            "l",
+            "igh",
+            "t"
+          ]
+        },
+        {
+          "word": "high",
+          "phonemes": [
+            "h",
+            "igh"
+          ]
+        },
+        {
+          "word": "boat",
+          "phonemes": [
+            "b",
+            "oa",
+            "t"
+          ]
+        },
+        {
+          "word": "coat",
+          "phonemes": [
+            "c",
+            "oa",
+            "t"
+          ]
+        },
+        {
+          "word": "road",
+          "phonemes": [
+            "r",
+            "oa",
+            "d"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "rain",
+        "tree",
+        "light",
+        "coat"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "rain",
+            "pain",
+            "paid",
+            "maid"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "you",
+        "they",
+        "all"
+      ],
+      "sentences": [
+        "The rain fell on the boat.",
+        "I see a light at night.",
+        "The goat is on the road.",
+        "Keep the coat on."
+      ],
+      "story": {
+        "title": "The Goat on the Boat",
+        "paragraphs": [
+          "A goat got on a boat. The rain fell. The goat is wet!",
+          "At night, the light is on. The goat can see the boat."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "rain",
+        "feet",
+        "night",
+        "boat",
+        "coat"
+      ],
+      "dictationSentence": "The goat got wet.",
+      "iCanStatements": [
+        "I can say the sounds ai, ee, igh, oa.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Snap",
+        "description": "Make two sets of sound cards. Turn them over one at a time. When two match, shout 'Snap!' and say the sound.",
+        "gameType": "memoryMatch"
+      }
+    },
+    {
+      "unitNumber": 11,
+      "stageId": 3,
+      "title": "oo oo ar or",
+      "subtitle": "moon, book, car, fork",
+      "focusLabel": "moon, book, car, fork",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (oo, oo, ar, or), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "oo has two sounds: a long one (moon) and a short one (book). Try both when your child meets a new oo word. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. oo Say it as you write:  Write two o letters. oo oo oo oo oo Say it as you write:  Write two o letters. oo oo oo oo ar Say it as you write:  Write a, then r. ar ar ar ar ar ar or Say it as you write:  Write o, then r. or or or or or or SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. m oo n z oo m f oo d p oo l b oo k l oo k f oo t c ar p ar k d ar k f or k c or n MATCH IT Read each word. Draw a line to its picture. spoon foot star horn WORD CHAIN Read each word. Only one sound changes each time. Which one? book look took cook cool pool TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. are my her all READ THE SENTENCES Pink underlined words are tricky words. Look at the moon. The car is in the park. The cook has a good book. A fork is for the corn. READ THE STORY Read it once slowly. Read it again with a happy voice. A Night at the Farm Dad parks the car at a farm. Tim looks at the corn and the barn. At night, Tim sees the moon. It is cool. Tim has a good book. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "oo",
+          "upperLower": "Ooo",
+          "keyword": "moon",
+          "soundCue": "oo",
+          "action": "Zoom your hand up to the moon: oo, oo, oo.",
+          "chant": "Oo, oo, zoom to the moon, back by noon.",
+          "writeCue": "Write two o letters."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "oo",
+          "upperLower": "Ooo",
+          "keyword": "book",
+          "soundCue": "oo",
+          "action": "Open your hands like a book: oo, oo (a short one).",
+          "chant": "Look at my book, oo, oo, a good, good book.",
+          "writeCue": "Write two o letters."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "ar",
+          "upperLower": "Aar",
+          "keyword": "car",
+          "soundCue": "ar",
+          "action": "Open your mouth wide, like at the doctor: ar, ar.",
+          "chant": "Ar, ar, the car goes far, far, far.",
+          "writeCue": "Write a, then r."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "or",
+          "upperLower": "Oor",
+          "keyword": "fork",
+          "soundCue": "or",
+          "action": "Lift an invisible fork to your mouth: or, or, or.",
+          "chant": "Or, or, a fork for the corn.",
+          "writeCue": "Write o, then r."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "moon",
+          "phonemes": [
+            "m",
+            "oo",
+            "n"
+          ]
+        },
+        {
+          "word": "zoom",
+          "phonemes": [
+            "z",
+            "oo",
+            "m"
+          ]
+        },
+        {
+          "word": "food",
+          "phonemes": [
+            "f",
+            "oo",
+            "d"
+          ]
+        },
+        {
+          "word": "pool",
+          "phonemes": [
+            "p",
+            "oo",
+            "l"
+          ]
+        },
+        {
+          "word": "book",
+          "phonemes": [
+            "b",
+            "oo",
+            "k"
+          ]
+        },
+        {
+          "word": "look",
+          "phonemes": [
+            "l",
+            "oo",
+            "k"
+          ]
+        },
+        {
+          "word": "foot",
+          "phonemes": [
+            "f",
+            "oo",
+            "t"
+          ]
+        },
+        {
+          "word": "car",
+          "phonemes": [
+            "c",
+            "ar"
+          ]
+        },
+        {
+          "word": "park",
+          "phonemes": [
+            "p",
+            "ar",
+            "k"
+          ]
+        },
+        {
+          "word": "dark",
+          "phonemes": [
+            "d",
+            "ar",
+            "k"
+          ]
+        },
+        {
+          "word": "fork",
+          "phonemes": [
+            "f",
+            "or",
+            "k"
+          ]
+        },
+        {
+          "word": "corn",
+          "phonemes": [
+            "c",
+            "or",
+            "n"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "spoon",
+        "foot",
+        "star",
+        "horn"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "book",
+            "look",
+            "took",
+            "cook",
+            "cool",
+            "pool"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "are",
+        "my",
+        "her",
+        "all"
+      ],
+      "sentences": [
+        "Look at the moon.",
+        "The car is in the park.",
+        "The cook has a good book.",
+        "A fork is for the corn."
+      ],
+      "story": {
+        "title": "A Night at the Farm",
+        "paragraphs": [
+          "Dad parks the car at a farm. Tim looks at the corn and the barn.",
+          "At night, Tim sees the moon. It is cool. Tim has a good book."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "moon",
+        "book",
+        "car",
+        "park",
+        "fork"
+      ],
+      "dictationSentence": "Look at the moon!",
+      "iCanStatements": [
+        "I can say the sounds oo, oo, ar, or.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Pop the Balloon",
+        "description": "Draw sounds on balloons. A grown-up says a sound. Pop the right balloon and say the sound.",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 12,
+      "stageId": 3,
+      "title": "ur er ow oi",
+      "subtitle": "burger, hammer, cow, coin",
+      "focusLabel": "burger, hammer, cow, coin",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (ur, er, ow, oi), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "ur and er both say 'urr'. ur is usually in the middle of a word and er is usually at the end. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. ur Say it as you write:  Write u, then r. ur ur ur ur ur ur er Say it as you write:  Write e, then r. er er er er er er ow Say it as you write:  Write o, then w. ow ow ow ow oi Say it as you write:  Write o, then i. oi oi oi oi oi oi SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. t ur n h ur t f ur h er f er n c ow n ow d ow n t ow n c oi n oi l s oi l MATCH IT Read each word. Draw a line to its picture. owl coin oil fern WORD CHAIN Read each word. Only one sound changes each time. Which one? cow now how bow TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. her was they READ THE SENTENCES Pink underlined words are tricky words. The brown cow is in town. Jon has a coin. Turn down the hill. I can see an owl. READ THE STORY Read it once slowly. Read it again with a happy voice. The Brown Cow A brown cow is in the town. Jon has a coin. The coin fell down. The cow can turn and get the coin. Good cow! Jon is not sad. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "ur",
+          "upperLower": "Uur",
+          "keyword": "burger",
+          "soundCue": "ur",
+          "action": "Rub your tummy and growl like it's hungry: urr.",
+          "chant": "Urr, urr, the burger goes urr, urr.",
+          "writeCue": "Write u, then r."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "er",
+          "upperLower": "Eer",
+          "keyword": "hammer",
+          "soundCue": "er",
+          "action": "Hammer your fist on your palm: er, er, er.",
+          "chant": "Hammer, hammer, er, er, er, fix the fern for her.",
+          "writeCue": "Write e, then r."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "ow",
+          "upperLower": "Oow",
+          "keyword": "cow",
+          "soundCue": "ow",
+          "action": "Put your hands on your head like horns: ow, ow, ow.",
+          "chant": "Ow, ow, the brown cow is down in town.",
+          "writeCue": "Write o, then w."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "oi",
+          "upperLower": "Ooi",
+          "keyword": "coin",
+          "soundCue": "oi",
+          "action": "Flip an invisible coin in the air: oi, oi, oi.",
+          "chant": "Oi, oi, spin the coin, oi, oi, oi.",
+          "writeCue": "Write o, then i."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "turn",
+          "phonemes": [
+            "t",
+            "ur",
+            "n"
+          ]
+        },
+        {
+          "word": "hurt",
+          "phonemes": [
+            "h",
+            "ur",
+            "t"
+          ]
+        },
+        {
+          "word": "fur",
+          "phonemes": [
+            "f",
+            "ur"
+          ]
+        },
+        {
+          "word": "her",
+          "phonemes": [
+            "h",
+            "er"
+          ]
+        },
+        {
+          "word": "fern",
+          "phonemes": [
+            "f",
+            "er",
+            "n"
+          ]
+        },
+        {
+          "word": "cow",
+          "phonemes": [
+            "c",
+            "ow"
+          ]
+        },
+        {
+          "word": "now",
+          "phonemes": [
+            "n",
+            "ow"
+          ]
+        },
+        {
+          "word": "down",
+          "phonemes": [
+            "d",
+            "ow",
+            "n"
+          ]
+        },
+        {
+          "word": "town",
+          "phonemes": [
+            "t",
+            "ow",
+            "n"
+          ]
+        },
+        {
+          "word": "coin",
+          "phonemes": [
+            "c",
+            "oi",
+            "n"
+          ]
+        },
+        {
+          "word": "oil",
+          "phonemes": [
+            "oi",
+            "l"
+          ]
+        },
+        {
+          "word": "soil",
+          "phonemes": [
+            "s",
+            "oi",
+            "l"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "owl",
+        "coin",
+        "oil",
+        "fern"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "cow",
+            "now",
+            "how",
+            "bow"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "her",
+        "was",
+        "they"
+      ],
+      "sentences": [
+        "The brown cow is in town.",
+        "Jon has a coin.",
+        "Turn down the hill.",
+        "I can see an owl."
+      ],
+      "story": {
+        "title": "The Brown Cow",
+        "paragraphs": [
+          "A brown cow is in the town. Jon has a coin. The coin fell down.",
+          "The cow can turn and get the coin. Good cow! Jon is not sad."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "cow",
+        "town",
+        "coin",
+        "fur",
+        "fern"
+      ],
+      "dictationSentence": "The cow is in town.",
+      "iCanStatements": [
+        "I can say the sounds ur, er, ow, oi.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Treasure Hunt",
+        "description": "Hide sound cards around the room. Find one, say its sound and name something that starts with it.",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 13,
+      "stageId": 3,
+      "title": "ear air ure",
+      "subtitle": "ear, chair, pure",
+      "focusLabel": "ear, chair, pure",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (ear, air, ure), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Parent and teacher tip Great job finishing Stage 3! Review all the sound cards at the back of the book before moving on. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. ear Say it as you write:  Write e, a, then r. ear ear ear ear air Say it as you write:  Write a, i, then r. air air air air air ure Say it as you write:  Write u, r, then e. ure ure ure ure SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. ear h ear n ear d ear y ear air h air f air ch air p air s ure p ure MATCH IT Read each word. Draw a line to its picture. ear chair hair fair WORD CHAIN Read each word. Only one sound changes each time. Which one? ear hear near dear fear TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. my by all are READ THE SENTENCES Pink underlined words are tricky words. I can hear a song. The fair is near. A chair is at the stairs. The air is cool. READ THE STORY Read it once slowly. Read it again with a happy voice. At the Fair I can hear a song at the fair. A chair is at the stairs. I sit in the chair. The air is cool. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "ear",
+          "upperLower": "ear",
+          "keyword": "ear",
+          "soundCue": "ear",
+          "action": "Cup your hand behind your ear: ear, ear.",
+          "chant": "Ear, ear, I can hear, a sound is very near.",
+          "writeCue": "Write e, a, then r."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "air",
+          "upperLower": "air",
+          "keyword": "chair",
+          "soundCue": "air",
+          "action": "Sit on an invisible chair and pat your hair: air, air.",
+          "chant": "Air, air, a pair of chairs, sit upon the stairs.",
+          "writeCue": "Write a, i, then r."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "ure",
+          "upperLower": "ure",
+          "keyword": "pure",
+          "soundCue": "ure",
+          "action": "Hold up a clear glass of pure water: ure, ure.",
+          "chant": "Pure, pure water, sure, sure, sure.",
+          "writeCue": "Write u, r, then e."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "ear",
+          "phonemes": [
+            "ear"
+          ]
+        },
+        {
+          "word": "hear",
+          "phonemes": [
+            "h",
+            "ear"
+          ]
+        },
+        {
+          "word": "near",
+          "phonemes": [
+            "n",
+            "ear"
+          ]
+        },
+        {
+          "word": "dear",
+          "phonemes": [
+            "d",
+            "ear"
+          ]
+        },
+        {
+          "word": "year",
+          "phonemes": [
+            "y",
+            "ear"
+          ]
+        },
+        {
+          "word": "air",
+          "phonemes": [
+            "air"
+          ]
+        },
+        {
+          "word": "hair",
+          "phonemes": [
+            "h",
+            "air"
+          ]
+        },
+        {
+          "word": "fair",
+          "phonemes": [
+            "f",
+            "air"
+          ]
+        },
+        {
+          "word": "chair",
+          "phonemes": [
+            "ch",
+            "air"
+          ]
+        },
+        {
+          "word": "pair",
+          "phonemes": [
+            "p",
+            "air"
+          ]
+        },
+        {
+          "word": "sure",
+          "phonemes": [
+            "s",
+            "ure"
+          ]
+        },
+        {
+          "word": "pure",
+          "phonemes": [
+            "p",
+            "ure"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "ear",
+        "chair",
+        "hair",
+        "fair"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "ear",
+            "hear",
+            "near",
+            "dear",
+            "fear"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "my",
+        "by",
+        "all",
+        "are"
+      ],
+      "sentences": [
+        "I can hear a song.",
+        "The fair is near.",
+        "A chair is at the stairs.",
+        "The air is cool."
+      ],
+      "story": {
+        "title": "At the Fair",
+        "paragraphs": [
+          "I can hear a song at the fair. A chair is at the stairs.",
+          "I sit in the chair. The air is cool."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "ear",
+        "hear",
+        "air",
+        "hair",
+        "chair"
+      ],
+      "dictationSentence": "I sit in a chair.",
+      "iCanStatements": [
+        "I can say the sounds ear, air, ure.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Whisper and Shout",
+        "description": "Read the words on the Blend page in a tiny whisper voice, then in a big shout voice. Do it again, faster!",
+        "gameType": "popBalloon"
+      }
+    }
+  ],
+  "assessment": {
+    "stageId": 3,
+    "title": "Stage 3 Revision & End-of-Stage Assessment",
+    "subtitle": "Level 3: Sound Explorers  |  Cumulative Check-Up (Units 7-13)",
+    "revisionActivities": [
+      "Flash Stage 3 digraphs & vowel teams: j v w x y z zz qu ch sh th ng ai ee igh oa oo ar or ur er ow oi",
+      "ear air ure.",
+      "Sort long vs short oo words (moon, zoom vs book, foot).",
+      "Practise Stage 3 tricky words: he, she, we, me, be, was, you, they, all, are, my, her, by."
+    ],
+    "wordReadingCheck": [
+      "jet",
+      "quiz",
+      "chip",
+      "sheep",
+      "ring",
+      "rain",
+      "night",
+      "boat",
+      "moon",
+      "book",
+      "fork",
+      "chair"
+    ],
+    "sentenceReadingCheck": [
+      "He can see a bright light at night.",
+      "They are in the park near the fair.",
+      "My brown cow sat by the wooden chair."
+    ],
+    "dictationItems": [
+      {
+        "label": "Word 1 (digraph)",
+        "promptWord": "ship",
+        "hint": "sh - i - p"
+      },
+      {
+        "label": "Word 2 (ai/ee/igh/oa)",
+        "promptWord": "rain",
+        "hint": "r - ai - n"
+      },
+      {
+        "label": "Word 3 (oo/ar/or)",
+        "promptWord": "moon",
+        "hint": "m - oo - n"
+      },
+      {
+        "label": "Word 4 (ur/ow/oi)",
+        "promptWord": "coin",
+        "hint": "c - oi - n"
+      },
+      {
+        "label": "Word 5 (ear/air/ure)",
+        "promptWord": "chair",
+        "hint": "ch - air"
+      }
+    ],
+    "skills": [
+      {
+        "id": "s3-skill-1",
+        "label": "Reads all consonant digraphs (ch, sh, th, ng, qu)",
+        "recommendedUnit": 7
+      },
+      {
+        "id": "s3-skill-2",
+        "label": "Reads core vowel teams (ai, ee, igh, oa, oo, ar, or, ur, er, ow, oi, ear, air, ure)",
+        "recommendedUnit": 7
+      },
+      {
+        "id": "s3-skill-3",
+        "label": "Spells 1-syllable words with taught digraphs",
+        "recommendedUnit": 7
+      },
+      {
+        "id": "s3-skill-4",
+        "label": "Reads Stage 3 tricky words automatically",
+        "recommendedUnit": 7
+      }
+    ]
+  }
+}

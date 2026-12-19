@@ -1,0 +1,213 @@
+{
+  "title": "Final Phonics Proficiency Assessment",
+  "subtitle": "Comprehensive End-of-Curriculum Evaluation (Stages 1–6)",
+  "soundSpellingCode": [
+    {
+      "grapheme": "ck",
+      "example": "duck",
+      "cue": "k after a short vowel"
+    },
+    {
+      "grapheme": "sh",
+      "example": "ship",
+      "cue": "shhh"
+    },
+    {
+      "grapheme": "ai",
+      "example": "rain",
+      "cue": "long a in the middle"
+    },
+    {
+      "grapheme": "igh",
+      "example": "night",
+      "cue": "long i trigraph"
+    },
+    {
+      "grapheme": "oo",
+      "example": "moon",
+      "cue": "long oo"
+    },
+    {
+      "grapheme": "ar",
+      "example": "car",
+      "cue": "arr like a pirate"
+    },
+    {
+      "grapheme": "ur",
+      "example": "burn",
+      "cue": "err"
+    },
+    {
+      "grapheme": "ow",
+      "example": "cow",
+      "cue": "ow!"
+    },
+    {
+      "grapheme": "oi",
+      "example": "coin",
+      "cue": "oy in the middle"
+    },
+    {
+      "grapheme": "ear",
+      "example": "hear",
+      "cue": "ear"
+    },
+    {
+      "grapheme": "a-e",
+      "example": "cake",
+      "cue": "Magic e long a"
+    },
+    {
+      "grapheme": "kn",
+      "example": "knee",
+      "cue": "silent k, sounds like n"
+    },
+    {
+      "grapheme": "wr",
+      "example": "write",
+      "cue": "silent w, sounds like r"
+    },
+    {
+      "grapheme": "ph",
+      "example": "phone",
+      "cue": "sounds like f"
+    },
+    {
+      "grapheme": "tch",
+      "example": "catch",
+      "cue": "ch after 1 short vowel"
+    },
+    {
+      "grapheme": "dge",
+      "example": "badge",
+      "cue": "j after 1 short vowel"
+    },
+    {
+      "grapheme": "au",
+      "example": "sauce",
+      "cue": "aw sound"
+    },
+    {
+      "grapheme": "ore",
+      "example": "more",
+      "cue": "r-controlled or"
+    },
+    {
+      "grapheme": "ti",
+      "example": "station",
+      "cue": "sh in -tion"
+    },
+    {
+      "grapheme": "schwa",
+      "example": "about",
+      "cue": "unstressed soft uh"
+    }
+  ],
+  "realWords": [
+    "cent",
+    "giant",
+    "bridge",
+    "phone",
+    "eight",
+    "bread",
+    "storm",
+    "royal",
+    "tiger",
+    "about",
+    "hopping",
+    "smiling",
+    "babies",
+    "candle",
+    "telescope"
+  ],
+  "nonsenseWords": [
+    "blimp",
+    "chatch",
+    "spidge",
+    "phote",
+    "knaid",
+    "spling",
+    "froud",
+    "turlip",
+    "vamble"
+  ],
+  "spellingDictation": [
+    {
+      "id": "fd-1",
+      "prompt": "Word 1 (-tch after short vowel)",
+      "answer": "catch"
+    },
+    {
+      "id": "fd-2",
+      "prompt": "Word 2 (soft g)",
+      "answer": "giant"
+    },
+    {
+      "id": "fd-3",
+      "prompt": "Word 3 (1-1-1 doubling rule)",
+      "answer": "hopping"
+    },
+    {
+      "id": "fd-4",
+      "prompt": "Word 4 (change y to i)",
+      "answer": "happier"
+    },
+    {
+      "id": "fd-5",
+      "prompt": "Word 5 (Greek root + ph)",
+      "answer": "telephone"
+    },
+    {
+      "id": "fd-6",
+      "prompt": "Dictation Sentence",
+      "answer": "They're baking eight sweet pies at their house.",
+      "isSentence": true
+    }
+  ],
+  "fluencyPassage": {
+    "title": "The Lantern on Starlight Pier",
+    "paragraphs": [
+      "On a crisp autumn evening, Clara walked briskly along Starlight Pier with her grandfather. Overhead, golden seagulls wheeled through the purple sky while fishing boats bobbed gently beside the wooden pilings.",
+      "\"Remember to read the tide sign carefully,\" Grandfather said, pointing to a freshly painted board near the lighthouse. A thick sea mist was beginning to drift across the harbour.",
+      "Clara switched on her brass lantern and held it high. Instantly, its warm beam sliced through the fog, helping two returning crews spot the safe harbour wall and steer gently home."
+    ],
+    "questions": [
+      {
+        "id": "fp-q1",
+        "type": "mainIdea",
+        "question": "What is the main idea of this passage?",
+        "options": [
+          "Clara uses a lantern to help fishing boats find the harbour safely through sea mist",
+          "Clara and Grandfather go fishing for golden seagulls",
+          "The wooden pier breaks during a summer storm"
+        ],
+        "correctIndex": 0,
+        "hint": "Think about what Clara does in the final paragraph and why it matters."
+      },
+      {
+        "id": "fp-q2",
+        "type": "inference",
+        "question": "Why was Clara's bright lantern so helpful to the boat crews?",
+        "options": [
+          "Because thick sea mist made it hard for them to see the harbour wall",
+          "Because they forgot their compasses on the pier",
+          "Because the lighthouse was broken permanently"
+        ],
+        "correctIndex": 0,
+        "hint": "Connect the drifting sea mist in paragraph 2 with the beam in paragraph 3."
+      },
+      {
+        "id": "fp-q3",
+        "type": "summary",
+        "question": "Which 2-sentence summary best retells the passage?",
+        "options": [
+          "Clara and her grandfather walked onto Starlight Pier as thick sea mist rolled in. Clara shone her brass lantern high so returning fishing boats could steer safely home.",
+          "Clara painted a wooden sign near a lighthouse. Then she bought a boat and sailed away at sunrise.",
+          "Seagulls ate fish near a quiet pier all morning. Everyone went home before night fell."
+        ],
+        "correctIndex": 0,
+        "hint": "Choose the summary that covers Somebody, Wanted/Problem, Action and Result."
+      }
+    ]
+  }
+}

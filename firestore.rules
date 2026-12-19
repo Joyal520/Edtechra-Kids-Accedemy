@@ -12,15 +12,118 @@ rules_version = '2';
 //   - appName: string (required, 1..100 chars) - Application title
 //   - tagline: string (required, 1..200 chars) - Homepage tagline
 //   - published: bool (required) - Controls public visibility (must be true for public read)
-//   - hero: map (required) - Hero section content (heading, tagline, ctaLabel, imageRef, optional storagePath, visible)
+//   - hero: map (required) - Hero section content
 //   - categoriesSectionTitle: string (required, 1..150 chars) - Categories heading
 //   - categoriesSectionSubtitle: string (required, 1..300 chars) - Categories subtitle
 //   - categories: list (required, max 20 items) - Ordered learning category cards
-//   - banner: map (required) - Explore banner content (heading, supportingText, ctaLabel, imageRef, optional storagePath, visible)
-//   - visibility: map (required) - Section visibility toggles (showHeader, showHero, showCategories, showExploreBanner, showFooter)
+//   - banner: map (required) - Explore banner content
+//   - visibility: map (required) - Section visibility toggles
+//   Note: Public educational homepage content only; no PII stored here.
 //
-// Note: Contains public educational homepage content only; no PII is stored here.
-// Phase 1 writes are managed exclusively via Admin SDK / Firebase Console.
+// Collection: users
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - uid: string (required, immutable, matches userId) - Auth UID
+//   - fullName: string (required, 1..120 chars) - Display/full name
+//   - email: string (required, valid email, <=254 chars) - User email (PII)
+//   - role: string (required, 'parent' | 'teacher' | 'student' | 'admin') - Account role
+//     * Self-create restricted to 'parent' or 'teacher' ONLY.
+//     * Immutable for non-admins on update.
+//   - accountStatus: string (required, 'active' | 'pending_approval' | 'suspended')
+//     * Self-create: 'teacher' -> 'pending_approval', 'parent' -> 'active'.
+//     * Immutable for non-admins on update.
+//   - country: string (required, 1..100 chars) - Country name/code
+//   - phoneNumber: string (optional, 0..30 chars) - Contact phone (PII)
+//   - createdAt: timestamp (optional, immutable on update)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: students
+// Document ID: {studentId}
+// Fields:
+//   - id: string (optional, 1..128 chars) - Document ID mirror
+//   - parentIds: list<string> (required, 1..5 UIDs) - Owning parent UIDs
+//   - fullName: string (required, 1..100 chars) - Student full name
+//   - preferredName: string (optional, 0..60 chars) - Student nickname
+//   - age: int (required, 5..10) - Student age
+//   - ageGroup: string (required, 'level-1' | 'level-2' | 'level-3')
+//   - avatar: string (required, 1..300 chars) - Avatar key/reference
+//   - preferredLanguage: string (optional, 0..30 chars)
+//   - loginIdentifier: string (required, 1..80 chars) - Child login username/code
+//   - pinHash: string (optional, 0..256 chars) - Salted hash ONLY (plain-text 'pin' FORBIDDEN)
+//   - status: string (required, 'active' | 'inactive') - Soft-delete flag
+//   - createdAt: timestamp (optional, immutable on update)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: teachers
+// Document ID: {teacherId} (Firebase Auth UID)
+// Fields:
+//   - userId: string (required, immutable, matches teacherId) - Auth UID
+//   - institution: string (optional, 0..200 chars) - School/organization
+//   - experience: string (optional, 0..200 chars) - Teaching experience summary
+//   - subjects: list<string> (required, max 20 items)
+//   - ageGroups: list<string> (required, max 10 items)
+//   - intendedUsage: string (required, 1..1000 chars)
+//   - approvalStatus: string (required, 'pending_approval' | 'approved' | 'rejected' | 'suspended')
+//     * Self-create restricted to 'pending_approval'. Immutable for non-admins.
+//   - createdAt: timestamp (optional, immutable on update)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: teacherApplications
+// Document ID: {applicationId}
+// Fields:
+//   - userId: string (required, immutable) - Applicant Auth UID
+//   - fullName: string (optional, 1..120 chars)
+//   - email: string (optional, valid email, <=254 chars)
+//   - institution: string (optional, 0..200 chars)
+//   - experience: string (optional, 0..200 chars)
+//   - subjects: list<string> (optional, max 20 items)
+//   - ageGroups: list<string> (optional, max 10 items)
+//   - intendedUsage: string (optional, 0..1000 chars)
+//   - notes: string (optional, 0..1000 chars)
+//   - applicationStatus: string (required, 'pending_approval' | 'approved' | 'rejected')
+//     * Self-create restricted to 'pending_approval'.
+//   - reviewedBy: string (optional, 1..128 chars, admin-only)
+//   - reviewedAt: timestamp (optional, admin-only)
+//   - createdAt: timestamp (optional, immutable on update)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: classrooms
+// Document ID: {classroomId}
+// Fields:
+//   - id: string (optional, 1..128 chars)
+//   - teacherId: string (required, immutable) - Owning teacher Auth UID
+//   - classroomName: string (required, 1..120 chars)
+//   - ageGroup: string (required, 1..40 chars)
+//   - description: string (optional, 0..500 chars)
+//   - invitationCode: string (required, 4..32 chars)
+//   - status: string (required, 'active' | 'archived')
+//   - createdAt: timestamp (optional, immutable on update)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: classroomEnrollments
+// Document ID: {enrollmentId}
+// Fields:
+//   - id: string (optional, 1..128 chars)
+//   - classroomId: string (required, immutable)
+//   - studentId: string (required, immutable)
+//   - studentName: string (optional, 0..100 chars)
+//   - classroomName: string (optional, 0..120 chars)
+//   - parentApprovalStatus: string (required, 'pending' | 'approved' | 'rejected')
+//   - enrollmentStatus: string (required, 'active' | 'pending' | 'removed')
+//   - joinedAt: timestamp (optional, immutable on update)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: studentProgress
+// Document ID: {progressId}
+// Fields:
+//   - id: string (optional, 1..128 chars)
+//   - studentId: string (required, immutable)
+//   - category: string (required, 1..80 chars)
+//   - activityId: string (required, 1..120 chars)
+//   - score: number (required, 0..10000)
+//   - completionStatus: string (required, 'completed' | 'in_progress')
+//   - completedAt: timestamp (optional)
+//   - updatedAt: timestamp (optional)
 //
 // ===============================================================
 
@@ -31,6 +134,21 @@ service cloud.firestore {
     // Helper Functions
     // ===============================================================
 
+    // Check if the request is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user has the trusted admin custom claim
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    // Check if the authenticated user owns the document by path UID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
     // Check if a document exists and is explicitly marked as published
     function isPublished() {
       return resource != null &&
@@ -39,16 +157,431 @@ service cloud.firestore {
              resource.data.published == true;
     }
 
+    // Validate required keys exist on a map
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Enforce strict schema (no extraneous fields)
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Ensure specified fields are not added, removed, or modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a required string field's length bounds
+    function isValidString(data, field, minLen, maxLen) {
+      return field in data &&
+             data[field] is string &&
+             data[field].size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    // Validate an optional string field's type and length bounds
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             (data[field] is string &&
+              data[field].size() >= minLen &&
+              data[field].size() <= maxLen);
+    }
+
+    // Validate an optional timestamp field
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    // Validate email format and max length
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate a list enforces max size
+    function isValidList(listVal, maxSize) {
+      return listVal is list && listVal.size() <= maxSize;
+    }
+
+    // Deep inspection for UID string arrays (1..5 valid UIDs)
+    function isValidParentIdList(parentIds) {
+      return parentIds is list &&
+             parentIds.size() >= 1 &&
+             parentIds.size() <= 5 &&
+             (parentIds[0] is string && parentIds[0].size() >= 1 && parentIds[0].size() <= 128) &&
+             (parentIds.size() < 2 || (parentIds[1] is string && parentIds[1].size() >= 1 && parentIds[1].size() <= 128)) &&
+             (parentIds.size() < 3 || (parentIds[2] is string && parentIds[2].size() >= 1 && parentIds[2].size() <= 128)) &&
+             (parentIds.size() < 4 || (parentIds[3] is string && parentIds[3].size() >= 1 && parentIds[3].size() <= 128)) &&
+             (parentIds.size() < 5 || (parentIds[4] is string && parentIds[4].size() >= 1 && parentIds[4].size() <= 128));
+    }
+
+    // Check if the authenticated user is an active, approved teacher
+    function isActiveTeacher() {
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher' &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountStatus == 'active';
+    }
+
+    // Check if the authenticated user is listed in a student's parentIds
+    function isParentOfStudent(studentId) {
+      return isAuthenticated() &&
+             studentId is string &&
+             exists(/databases/$(database)/documents/students/$(studentId)) &&
+             request.auth.uid in get(/databases/$(database)/documents/students/$(studentId)).data.parentIds;
+    }
+
+    // Check if the authenticated user owns the specified classroom
+    function isTeacherOwnerOfClassroom(classroomId) {
+      return isAuthenticated() &&
+             classroomId is string &&
+             exists(/databases/$(database)/documents/classrooms/$(classroomId)) &&
+             get(/databases/$(database)/documents/classrooms/$(classroomId)).data.teacherId == request.auth.uid;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields(data, [
+               'uid', 'fullName', 'email', 'role', 'accountStatus',
+               'country', 'phoneNumber', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(data, [
+               'uid', 'fullName', 'email', 'role', 'accountStatus', 'country'
+             ]) &&
+             isValidString(data, 'uid', 1, 128) &&
+             data.uid == userId &&
+             isValidString(data, 'fullName', 1, 120) &&
+             isValidEmail(data.email) &&
+             data.role in ['parent', 'teacher', 'student', 'admin'] &&
+             data.accountStatus in ['active', 'pending_approval', 'suspended'] &&
+             isValidString(data, 'country', 1, 100) &&
+             isValidOptionalString(data, 'phoneNumber', 0, 30) &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidStudent(data) {
+      return !('pin' in data) &&
+             hasOnlyAllowedFields(data, [
+               'id', 'parentIds', 'fullName', 'preferredName', 'age',
+               'ageGroup', 'avatar', 'preferredLanguage', 'loginIdentifier',
+               'pinHash', 'status', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(data, [
+               'parentIds', 'fullName', 'age', 'ageGroup',
+               'avatar', 'loginIdentifier', 'status'
+             ]) &&
+             isValidOptionalString(data, 'id', 1, 128) &&
+             isValidParentIdList(data.parentIds) &&
+             isValidString(data, 'fullName', 1, 100) &&
+             isValidOptionalString(data, 'preferredName', 0, 60) &&
+             data.age is int &&
+             data.age >= 5 &&
+             data.age <= 10 &&
+             data.ageGroup in ['level-1', 'level-2', 'level-3'] &&
+             isValidString(data, 'avatar', 1, 300) &&
+             isValidOptionalString(data, 'preferredLanguage', 0, 30) &&
+             isValidString(data, 'loginIdentifier', 1, 80) &&
+             isValidOptionalString(data, 'pinHash', 0, 256) &&
+             data.status in ['active', 'inactive'] &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidTeacher(data, teacherId) {
+      return hasOnlyAllowedFields(data, [
+               'userId', 'institution', 'experience', 'subjects',
+               'ageGroups', 'intendedUsage', 'approvalStatus',
+               'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(data, [
+               'userId', 'subjects', 'ageGroups', 'intendedUsage', 'approvalStatus'
+             ]) &&
+             isValidString(data, 'userId', 1, 128) &&
+             data.userId == teacherId &&
+             isValidOptionalString(data, 'institution', 0, 200) &&
+             isValidOptionalString(data, 'experience', 0, 200) &&
+             isValidList(data.subjects, 20) &&
+             isValidList(data.ageGroups, 10) &&
+             isValidString(data, 'intendedUsage', 1, 1000) &&
+             data.approvalStatus in ['pending_approval', 'approved', 'rejected', 'suspended'] &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidTeacherApplication(data) {
+      return hasOnlyAllowedFields(data, [
+               'userId', 'fullName', 'email', 'institution', 'experience',
+               'subjects', 'ageGroups', 'intendedUsage', 'notes',
+               'applicationStatus', 'reviewedBy', 'reviewedAt',
+               'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(data, ['userId', 'applicationStatus']) &&
+             isValidString(data, 'userId', 1, 128) &&
+             isValidOptionalString(data, 'fullName', 1, 120) &&
+             (!('email' in data) || isValidEmail(data.email)) &&
+             isValidOptionalString(data, 'institution', 0, 200) &&
+             isValidOptionalString(data, 'experience', 0, 200) &&
+             (!('subjects' in data) || isValidList(data.subjects, 20)) &&
+             (!('ageGroups' in data) || isValidList(data.ageGroups, 10)) &&
+             isValidOptionalString(data, 'intendedUsage', 0, 1000) &&
+             isValidOptionalString(data, 'notes', 0, 1000) &&
+             data.applicationStatus in ['pending_approval', 'approved', 'rejected'] &&
+             isValidOptionalString(data, 'reviewedBy', 1, 128) &&
+             isValidOptionalTimestamp(data, 'reviewedAt') &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidClassroom(data) {
+      return hasOnlyAllowedFields(data, [
+               'id', 'teacherId', 'classroomName', 'ageGroup',
+               'description', 'invitationCode', 'status',
+               'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(data, [
+               'teacherId', 'classroomName', 'ageGroup', 'invitationCode', 'status'
+             ]) &&
+             isValidOptionalString(data, 'id', 1, 128) &&
+             isValidString(data, 'teacherId', 1, 128) &&
+             isValidString(data, 'classroomName', 1, 120) &&
+             isValidString(data, 'ageGroup', 1, 40) &&
+             isValidOptionalString(data, 'description', 0, 500) &&
+             isValidString(data, 'invitationCode', 4, 32) &&
+             data.status in ['active', 'archived'] &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidEnrollment(data) {
+      return hasOnlyAllowedFields(data, [
+               'id', 'classroomId', 'studentId', 'studentName', 'classroomName',
+               'parentApprovalStatus', 'enrollmentStatus', 'joinedAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(data, [
+               'classroomId', 'studentId', 'parentApprovalStatus', 'enrollmentStatus'
+             ]) &&
+             isValidOptionalString(data, 'id', 1, 128) &&
+             isValidString(data, 'classroomId', 1, 128) &&
+             isValidString(data, 'studentId', 1, 128) &&
+             isValidOptionalString(data, 'studentName', 0, 100) &&
+             isValidOptionalString(data, 'classroomName', 0, 120) &&
+             data.parentApprovalStatus in ['pending', 'approved', 'rejected'] &&
+             data.enrollmentStatus in ['active', 'pending', 'removed'] &&
+             isValidOptionalTimestamp(data, 'joinedAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidStudentProgress(data) {
+      return hasOnlyAllowedFields(data, [
+               'id', 'studentId', 'category', 'activityId',
+               'score', 'completionStatus', 'completedAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(data, [
+               'studentId', 'category', 'activityId', 'score', 'completionStatus'
+             ]) &&
+             isValidOptionalString(data, 'id', 1, 128) &&
+             isValidString(data, 'studentId', 1, 128) &&
+             isValidString(data, 'category', 1, 80) &&
+             isValidString(data, 'activityId', 1, 120) &&
+             data.score is number &&
+             data.score >= 0 &&
+             data.score <= 10000 &&
+             data.completionStatus in ['completed', 'in_progress'] &&
+             isValidOptionalTimestamp(data, 'completedAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
 
-    // Homepage content collection (`home_content/main`, etc.)
-    // Public read (get, list) is permitted ONLY when `published == true`.
-    // All client-side writes are strictly denied in Phase 1.
+    // 1. Homepage content collection (`home_content/main`, etc.)
+    // Public read (get, list) ONLY when `published == true`.
+    // All client-side writes are strictly denied.
     match /home_content/{docId} {
       allow get, list: if isPublished();
       allow create, update, delete: if false;
+    }
+
+    // 2. Users collection (contains PII: email, optional phoneNumber)
+    // Owner can get own doc; admin can get/list/update.
+    // Self-create limited strictly to parent (active) or teacher (pending_approval).
+    // Users cannot escalate `role` or self-approve `accountStatus`.
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isOwner(userId) &&
+                       isValidUser(request.resource.data, userId) &&
+                       request.resource.data.role in ['parent', 'teacher'] &&
+                       (
+                         (request.resource.data.role == 'teacher' &&
+                          request.resource.data.accountStatus == 'pending_approval') ||
+                         (request.resource.data.role == 'parent' &&
+                          request.resource.data.accountStatus == 'active')
+                       );
+
+      allow update: if isValidUser(request.resource.data, userId) &&
+                       areImmutableFieldsUnchanged(['uid', 'createdAt']) &&
+                       (
+                         (isOwner(userId) &&
+                          areImmutableFieldsUnchanged(['role', 'accountStatus'])) ||
+                         isAdmin()
+                       );
+
+      allow delete: if false;
+    }
+
+    // 3. Students collection
+    // Accessible only to listed parent(s) or admin. Plain-text `pin` is forbidden.
+    // Parents cannot remove themselves from parentIds or hard-delete records.
+    match /students/{studentId} {
+      allow get, list: if isAuthenticated() &&
+                          (request.auth.uid in resource.data.parentIds || isAdmin());
+
+      allow create: if isAuthenticated() &&
+                       isValidStudent(request.resource.data) &&
+                       request.auth.uid in request.resource.data.parentIds &&
+                       request.resource.data.age >= 5 &&
+                       request.resource.data.age <= 10;
+
+      allow update: if isAuthenticated() &&
+                       isValidStudent(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['createdAt']) &&
+                       (
+                         (request.auth.uid in resource.data.parentIds &&
+                          request.auth.uid in request.resource.data.parentIds) ||
+                         isAdmin()
+                       );
+
+      allow delete: if isAdmin();
+    }
+
+    // 4. Teachers collection
+    // Owner can get/create (pending_approval)/update non-approval fields.
+    // Admin can get/list/update approvalStatus.
+    match /teachers/{teacherId} {
+      allow get: if isOwner(teacherId) || isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isOwner(teacherId) &&
+                       isValidTeacher(request.resource.data, teacherId) &&
+                       request.resource.data.userId == request.auth.uid &&
+                       request.resource.data.approvalStatus == 'pending_approval';
+
+      allow update: if isValidTeacher(request.resource.data, teacherId) &&
+                       areImmutableFieldsUnchanged(['userId', 'createdAt']) &&
+                       (
+                         (isOwner(teacherId) &&
+                          areImmutableFieldsUnchanged(['approvalStatus'])) ||
+                         isAdmin()
+                       );
+
+      allow delete: if false;
+    }
+
+    // 5. Teacher applications collection
+    // Owner can get own application and submit with pending_approval status.
+    // Admin-only for listing, updating (reviewing), and deleting.
+    match /teacherApplications/{applicationId} {
+      allow get: if isAuthenticated() &&
+                    (resource.data.userId == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isAuthenticated() &&
+                       isValidTeacherApplication(request.resource.data) &&
+                       request.resource.data.userId == request.auth.uid &&
+                       request.resource.data.applicationStatus == 'pending_approval' &&
+                       !('reviewedBy' in request.resource.data) &&
+                       !('reviewedAt' in request.resource.data);
+
+      allow update: if isAdmin() &&
+                       isValidTeacherApplication(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['userId', 'createdAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // 6. Classrooms collection
+    // Readable by owning teacher or admin.
+    // Writable only by active approved owning teacher (or admin for updates).
+    match /classrooms/{classroomId} {
+      allow get, list: if isAuthenticated() &&
+                          (resource.data.teacherId == request.auth.uid || isAdmin());
+
+      allow create: if isActiveTeacher() &&
+                       isValidClassroom(request.resource.data) &&
+                       request.resource.data.teacherId == request.auth.uid;
+
+      allow update: if isValidClassroom(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['teacherId', 'createdAt']) &&
+                       (
+                         (isActiveTeacher() &&
+                          resource.data.teacherId == request.auth.uid) ||
+                         isAdmin()
+                       );
+
+      allow delete: if false;
+    }
+
+    // 7. Classroom enrollments collection
+    // Readable by student's parent, classroom's teacher, or admin.
+    // Parent creates with parentApprovalStatus == 'approved'; active teacher creates with 'pending'.
+    // Parent updates only parentApprovalStatus; active teacher updates only enrollmentStatus; admin can update either.
+    match /classroomEnrollments/{enrollmentId} {
+      allow get, list: if isAuthenticated() &&
+                          (
+                            isParentOfStudent(resource.data.studentId) ||
+                            isTeacherOwnerOfClassroom(resource.data.classroomId) ||
+                            isAdmin()
+                          );
+
+      allow create: if isValidEnrollment(request.resource.data) &&
+                       (
+                         (isParentOfStudent(request.resource.data.studentId) &&
+                          request.resource.data.parentApprovalStatus == 'approved') ||
+                         (isActiveTeacher() &&
+                          isTeacherOwnerOfClassroom(request.resource.data.classroomId) &&
+                          request.resource.data.parentApprovalStatus == 'pending')
+                       );
+
+      allow update: if isValidEnrollment(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['classroomId', 'studentId', 'joinedAt']) &&
+                       (
+                         (isParentOfStudent(resource.data.studentId) &&
+                          request.resource.data.diff(resource.data).affectedKeys()
+                            .hasOnly(['parentApprovalStatus', 'updatedAt'])) ||
+                         (isActiveTeacher() &&
+                          isTeacherOwnerOfClassroom(resource.data.classroomId) &&
+                          request.resource.data.diff(resource.data).affectedKeys()
+                            .hasOnly(['enrollmentStatus', 'updatedAt'])) ||
+                         isAdmin()
+                       );
+
+      allow delete: if false;
+    }
+
+    // 8. Student progress collection
+    // Accessible only to the student's parent(s) or admin.
+    match /studentProgress/{progressId} {
+      allow get, list: if isAuthenticated() &&
+                          (isParentOfStudent(resource.data.studentId) || isAdmin());
+
+      allow create: if isValidStudentProgress(request.resource.data) &&
+                       (isParentOfStudent(request.resource.data.studentId) || isAdmin());
+
+      allow update: if isValidStudentProgress(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['studentId']) &&
+                       (isParentOfStudent(resource.data.studentId) || isAdmin());
+
+      allow delete: if false;
     }
 
     // ===============================================================

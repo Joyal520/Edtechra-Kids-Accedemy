@@ -9,6 +9,8 @@ build/
 # Original large source archives (extracted into public/assets/)
 *.zip
 *.docx
+phonic/public/
+phonic/*.pdf
 
 # Environment variables
 .env

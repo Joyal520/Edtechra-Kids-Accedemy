@@ -6,9 +6,16 @@ interface HeaderProps {
   onHomeClick?: () => void;
   onProfileClick: () => void;
   onInfoLinkClick: (topic: 'about' | 'contact' | 'privacy') => void;
+  profileLabel?: string;
 }
 
-export function Header({ appName, onHomeClick, onProfileClick, onInfoLinkClick }: HeaderProps) {
+export function Header({
+  appName,
+  onHomeClick,
+  onProfileClick,
+  onInfoLinkClick,
+  profileLabel,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -108,11 +115,16 @@ export function Header({ appName, onHomeClick, onProfileClick, onInfoLinkClick }
           <button
             type="button"
             onClick={onProfileClick}
-            aria-label="Learner profile"
-            title="Learner Profile (Coming in Phase 2)"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] text-[#3B2F2F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFD978]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55]"
+            aria-label={profileLabel || 'Account & Dashboard'}
+            title={profileLabel || 'Sign In / Register / Dashboard'}
+            className="flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] px-2.5 text-[#3B2F2F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFD978]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55]"
           >
             <User className="h-5 w-5 text-[#6E5D57]" />
+            {profileLabel && (
+              <span className="hidden max-w-[110px] truncate text-xs font-extrabold text-[#3B2F2F] sm:inline">
+                {profileLabel}
+              </span>
+            )}
           </button>
 
           <button

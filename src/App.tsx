@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { ShieldAlert } from 'lucide-react';
 import { DEFAULT_HOME_CONTENT } from './data/fallbackHomeContent';
 import { fetchHomeContent, type HomeContentSource } from './firebase/firestore';
-import { subscribeToAuthState } from './firebase/auth';
 import type { HomeContentData, LearningCategory } from './types/homepage';
 import type { EnglishCategoryId } from './data/englishData';
+import { useAuth } from './auth/AuthContext';
+import { AuthPortal } from './auth/AuthPortal';
+import { ParentDashboard } from './auth/ParentDashboard';
+import { TeacherDashboard } from './auth/TeacherDashboard';
+import { StudentDashboard } from './auth/StudentDashboard';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { CategoriesSection } from './components/CategoriesSection';
@@ -15,15 +20,22 @@ import { EmbeddedModuleView } from './components/EmbeddedModuleView';
 import { VocabularyView } from './components/VocabularyView';
 import { GrammarView } from './components/GrammarView';
 
+const PhonicsView = lazy(() =>
+  import('./components/PhonicsView').then((mod) => ({ default: mod.PhonicsView }))
+);
+
 type AppRoute =
   | '/'
   | '/english'
   | '/english/alphabets'
   | '/english/phonics'
+  | '/phonics'
   | '/english/vocabulary'
   | '/english/grammar'
   | '/english/stories'
-  | '/mathematics';
+  | '/mathematics'
+  | '/account'
+  | '/dashboard';
 
 function normalizeRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
@@ -31,10 +43,13 @@ function normalizeRoute(pathname: string): AppRoute {
     case '/english':
     case '/english/alphabets':
     case '/english/phonics':
+    case '/phonics':
     case '/english/vocabulary':
     case '/english/grammar':
     case '/english/stories':
     case '/mathematics':
+    case '/account':
+    case '/dashboard':
       return clean;
     default:
       return '/';
@@ -42,6 +57,15 @@ function normalizeRoute(pathname: string): AppRoute {
 }
 
 export function App() {
+  const {
+    firebaseUser,
+    profile,
+    activeStudent,
+    loading: authLoading,
+    setActiveStudent,
+    refreshProfile,
+    logout,
+  } = useAuth();
   const [route, setRoute] = useState<AppRoute>(() => normalizeRoute(window.location.pathname));
   const [content, setContent] = useState<HomeContentData>(DEFAULT_HOME_CONTENT);
   const [contentSource, setContentSource] = useState<HomeContentSource>('fallback');
@@ -74,13 +98,8 @@ export function App() {
       setContentSource(result.source);
     });
 
-    const unsubscribeAuth = subscribeToAuthState(() => {
-      // Auth listener prepared for Phase 2+ user sessions
-    });
-
     return () => {
       active = false;
-      unsubscribeAuth();
     };
   }, []);
 
@@ -121,16 +140,33 @@ export function App() {
     );
   }
 
-  if (route === '/english/phonics') {
+  if (route === '/english/phonics' || route === '/phonics') {
     return (
-      <EmbeddedModuleView
-        title="EdTechra Phonics Adventures"
-        subtitle="Learn sounds, blending & CVC word building"
-        src="/assets/phonics/index.html"
-        backLabel="English World"
-        onBack={() => navigate('/english')}
-        onBackHome={() => navigate('/')}
-      />
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] text-[#14213D]">
+            <div className="text-center">
+              <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-[#0F766E]/25 border-t-[#0F766E]" />
+              <p className="text-sm font-semibold text-[#475569]">
+                Loading EdTechra Phonics Adventures...
+              </p>
+            </div>
+          </div>
+        }
+      >
+        <PhonicsView
+          onBackEnglish={() => navigate('/english')}
+          studentAccount={
+            firebaseUser
+              ? {
+                  uid: firebaseUser.uid,
+                  displayName: activeStudent?.preferredName || activeStudent?.fullName || firebaseUser.displayName,
+                  email: firebaseUser.email,
+                }
+              : null
+          }
+        />
+      </Suspense>
     );
   }
 
@@ -178,6 +214,129 @@ export function App() {
     );
   }
 
+  const profileLabel = activeStudent
+    ? activeStudent.preferredName || activeStudent.fullName
+    : profile?.fullName
+      ? profile.fullName.split(' ')[0]
+      : undefined;
+
+  const renderAccountView = () => {
+    if (authLoading) {
+      return (
+        <div className="flex min-h-[60vh] items-center justify-center px-4 py-16">
+          <div className="text-center">
+            <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-[#76BDB5]/30 border-t-[#76BDB5]" />
+            <p className="text-sm font-bold text-[#6E5D57]">Loading your account...</p>
+          </div>
+        </div>
+      );
+    }
+
+    if (!firebaseUser) {
+      return (
+        <AuthPortal
+          onSuccess={() => navigate('/dashboard')}
+          onBackHome={() => navigate('/')}
+        />
+      );
+    }
+
+    if (activeStudent) {
+      return (
+        <StudentDashboard
+          onNavigate={navigate}
+          onExitStudent={() => {
+            setActiveStudent(null);
+            navigate('/dashboard');
+          }}
+        />
+      );
+    }
+
+    if (profile?.role === 'teacher') {
+      return <TeacherDashboard />;
+    }
+
+    if (profile?.role === 'parent') {
+      return (
+        <ParentDashboard
+          onOpenStudentDashboard={() => navigate('/dashboard')}
+        />
+      );
+    }
+
+    if (profile?.role === 'admin') {
+      return (
+        <div className="mx-auto max-w-xl px-4 py-14 text-center">
+          <div className="storybook-shadow rounded-[32px] border-2 border-[#FFD978] bg-[#FFF4DB] p-8 sm:p-10">
+            <ShieldAlert className="mx-auto h-12 w-12 text-[#D97706]" />
+            <h1 className="mt-4 font-display text-3xl font-bold text-[#3B2F2F]">
+              Administrator Access
+            </h1>
+            <p className="mt-3 text-sm font-medium text-[#6E5D57]">
+              Privileged administrator actions (such as approving teacher applications or setting
+              Custom Claims) are protected server-side and disabled in the browser on the Firebase
+              Spark plan. Manage users directly in the Firebase Console until Cloud Functions are
+              enabled.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="cursor-pointer rounded-full border-2 border-[#EADBC8] bg-white px-5 py-2.5 text-sm font-bold text-[#3B2F2F]"
+              >
+                Back Home
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                  navigate('/account');
+                }}
+                className="cursor-pointer rounded-full bg-[#F28B55] px-5 py-2.5 text-sm font-bold text-white"
+              >
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="mx-auto max-w-xl px-4 py-14 text-center">
+        <div className="storybook-shadow rounded-[32px] border-2 border-[#EADBC8] bg-white p-8 sm:p-10">
+          <h1 className="font-display text-2xl font-bold text-[#3B2F2F]">
+            Finishing Account Setup
+          </h1>
+          <p className="mt-3 text-sm font-medium text-[#6E5D57]">
+            You are signed in as <strong>{firebaseUser.email}</strong>, but we could not load your
+            profile document yet.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => refreshProfile()}
+              className="cursor-pointer rounded-full bg-[#76BDB5] px-5 py-2.5 text-sm font-bold text-white"
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                await logout();
+                navigate('/account');
+              }}
+              className="cursor-pointer rounded-full border-2 border-[#EADBC8] bg-white px-5 py-2.5 text-sm font-bold text-[#3B2F2F]"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div
       className="flex min-h-screen flex-col bg-[#FFF9EF] text-[#3B2F2F]"
@@ -186,14 +345,17 @@ export function App() {
       {content.visibility.showHeader && (
         <Header
           appName={content.appName}
+          profileLabel={profileLabel}
           onHomeClick={() => navigate('/')}
-          onProfileClick={() => setProfileNoticeOpen(true)}
+          onProfileClick={() => navigate('/account')}
           onInfoLinkClick={(topic) => setInfoTopic(topic)}
         />
       )}
 
       <main className="flex-1">
-        {route === '/english' ? (
+        {route === '/account' || route === '/dashboard' ? (
+          renderAccountView()
+        ) : route === '/english' ? (
           <EnglishDashboard
             onBackHome={() => navigate('/')}
             onSelectCategory={handleEnglishCategorySelect}

@@ -1,0 +1,727 @@
+[
+  {
+    "id": "a-short",
+    "category": "short-vowel",
+    "ipa": "\u00e6",
+    "ml2": {
+      "totalSec": 0.511,
+      "activeSec": 0.291,
+      "peak": 0.762,
+      "rmsDb": -17.9,
+      "zcr": 0.108,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.279,
+      "activeSec": 0.227,
+      "peak": 0.919,
+      "rmsDb": -11.9,
+      "zcr": 0.081,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.05,
+      "activeSec": 0.92,
+      "peak": 0.803,
+      "rmsDb": -16.2,
+      "zcr": 0.109,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "e-short",
+    "category": "short-vowel",
+    "ipa": "e",
+    "ml2": {
+      "totalSec": 0.743,
+      "activeSec": 0.63,
+      "peak": 0.774,
+      "rmsDb": -22.1,
+      "zcr": 0.114,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.279,
+      "activeSec": 0.186,
+      "peak": 0.855,
+      "rmsDb": -16.2,
+      "zcr": 0.053,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.648,
+      "peak": 0.796,
+      "rmsDb": -14.0,
+      "zcr": 0.076,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "i-short",
+    "category": "short-vowel",
+    "ipa": "\u026a",
+    "ml2": {
+      "totalSec": 0.697,
+      "activeSec": 0.639,
+      "peak": 0.539,
+      "rmsDb": -26.1,
+      "zcr": 0.136,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.279,
+      "activeSec": 0.219,
+      "peak": 0.942,
+      "rmsDb": -12.2,
+      "zcr": 0.116,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.885,
+      "peak": 0.797,
+      "rmsDb": -14.1,
+      "zcr": 0.062,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "o-short",
+    "category": "short-vowel",
+    "ipa": "\u0252",
+    "ml2": {
+      "totalSec": 0.789,
+      "activeSec": 0.492,
+      "peak": 0.334,
+      "rmsDb": -23.2,
+      "zcr": 0.043,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.372,
+      "activeSec": 0.309,
+      "peak": 0.805,
+      "rmsDb": -18.5,
+      "zcr": 0.086,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.681,
+      "peak": 0.8,
+      "rmsDb": -13.1,
+      "zcr": 0.076,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "u-short",
+    "category": "short-vowel",
+    "ipa": "\u028c",
+    "ml2": {
+      "totalSec": 0.697,
+      "activeSec": 0.338,
+      "peak": 0.988,
+      "rmsDb": -19.7,
+      "zcr": 0.114,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.325,
+      "activeSec": 0.284,
+      "peak": 0.531,
+      "rmsDb": -19.2,
+      "zcr": 0.051,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.621,
+      "peak": 0.807,
+      "rmsDb": -15.3,
+      "zcr": 0.085,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "ee",
+    "category": "long-vowel",
+    "ipa": "i\u02d0",
+    "ml2": {
+      "totalSec": 0.975,
+      "activeSec": 0.043,
+      "peak": 0.028,
+      "rmsDb": -56.3,
+      "zcr": 0.222,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.418,
+      "activeSec": 0.348,
+      "peak": 0.859,
+      "rmsDb": -17.2,
+      "zcr": 0.05,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.589,
+      "peak": 0.807,
+      "rmsDb": -14.7,
+      "zcr": 0.111,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "ar",
+    "category": "long-vowel",
+    "ipa": "\u0251\u02d0",
+    "ml2": {
+      "totalSec": 0.743,
+      "activeSec": 0.544,
+      "peak": 0.633,
+      "rmsDb": -20.7,
+      "zcr": 0.073,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.325,
+      "activeSec": 0.252,
+      "peak": 0.613,
+      "rmsDb": -19.4,
+      "zcr": 0.07,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.684,
+      "peak": 0.802,
+      "rmsDb": -13.2,
+      "zcr": 0.085,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "or",
+    "category": "long-vowel",
+    "ipa": "\u0254\u02d0",
+    "ml2": {
+      "totalSec": 0.743,
+      "activeSec": 0.433,
+      "peak": 0.712,
+      "rmsDb": -20.2,
+      "zcr": 0.058,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.325,
+      "activeSec": 0.272,
+      "peak": 0.234,
+      "rmsDb": -20.7,
+      "zcr": 0.038,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.766,
+      "peak": 0.797,
+      "rmsDb": -13.9,
+      "zcr": 0.083,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "oo-long",
+    "category": "long-vowel",
+    "ipa": "u\u02d0",
+    "ml2": {
+      "totalSec": 0.743,
+      "activeSec": 0.505,
+      "peak": 0.85,
+      "rmsDb": -17.8,
+      "zcr": 0.04,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.325,
+      "activeSec": 0.279,
+      "peak": 0.253,
+      "rmsDb": -21.4,
+      "zcr": 0.036,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.786,
+      "peak": 0.8,
+      "rmsDb": -10.6,
+      "zcr": 0.032,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "s",
+    "category": "continuant",
+    "ipa": "s",
+    "ml2": {
+      "totalSec": 0.836,
+      "activeSec": 0.819,
+      "peak": 0.476,
+      "rmsDb": -20.2,
+      "zcr": 0.141,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.372,
+      "activeSec": 0.316,
+      "peak": 0.401,
+      "rmsDb": -22.8,
+      "zcr": 0.175,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.125,
+      "activeSec": 0.985,
+      "peak": 0.765,
+      "rmsDb": -19.2,
+      "zcr": 0.715,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "m",
+    "category": "continuant",
+    "ipa": "m",
+    "ml2": {
+      "totalSec": 0.929,
+      "activeSec": 0.686,
+      "peak": 0.393,
+      "rmsDb": -21.1,
+      "zcr": 0.024,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.418,
+      "activeSec": 0.37,
+      "peak": 0.475,
+      "rmsDb": -20.3,
+      "zcr": 0.029,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.565,
+      "peak": 0.801,
+      "rmsDb": -12.3,
+      "zcr": 0.026,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "f",
+    "category": "continuant",
+    "ipa": "f",
+    "ml2": {
+      "totalSec": 0.836,
+      "activeSec": 0.783,
+      "peak": 0.408,
+      "rmsDb": -19.8,
+      "zcr": 0.085,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.325,
+      "activeSec": 0.278,
+      "peak": 0.489,
+      "rmsDb": -20.3,
+      "zcr": 0.058,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 0.978,
+      "activeSec": 0.852,
+      "peak": 0.744,
+      "rmsDb": -21.2,
+      "zcr": 0.471,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "n",
+    "category": "continuant",
+    "ipa": "n",
+    "ml2": {
+      "totalSec": 0.836,
+      "activeSec": 0.422,
+      "peak": 0.341,
+      "rmsDb": -23.5,
+      "zcr": 0.03,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.372,
+      "activeSec": 0.332,
+      "peak": 0.53,
+      "rmsDb": -19.4,
+      "zcr": 0.066,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.894,
+      "peak": 0.802,
+      "rmsDb": -6.8,
+      "zcr": 0.026,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "r",
+    "category": "continuant",
+    "ipa": "r",
+    "ml2": {
+      "totalSec": 0.743,
+      "activeSec": 0.416,
+      "peak": 0.705,
+      "rmsDb": -21.2,
+      "zcr": 0.072,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.325,
+      "activeSec": 0.277,
+      "peak": 0.4,
+      "rmsDb": -21.2,
+      "zcr": 0.071,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.876,
+      "peak": 0.797,
+      "rmsDb": -11.9,
+      "zcr": 0.094,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "p",
+    "category": "stop",
+    "ipa": "p",
+    "ml2": {
+      "totalSec": 0.511,
+      "activeSec": 0.511,
+      "peak": 0.477,
+      "rmsDb": -19.2,
+      "zcr": 0.08,
+      "stopTailRatio": 15.176
+    },
+    "ipaFlash": {
+      "totalSec": 0.882,
+      "activeSec": 0.638,
+      "peak": 0.584,
+      "rmsDb": -21.3,
+      "zcr": 0.105,
+      "stopTailRatio": 4.878
+    },
+    "existing": {
+      "totalSec": 1.39,
+      "activeSec": 1.27,
+      "peak": 0.808,
+      "rmsDb": -20.0,
+      "zcr": 0.043,
+      "stopTailRatio": 0.397
+    }
+  },
+  {
+    "id": "t",
+    "category": "stop",
+    "ipa": "t",
+    "ml2": {
+      "totalSec": 0.65,
+      "activeSec": 0.532,
+      "peak": 0.41,
+      "rmsDb": -23.0,
+      "zcr": 0.157,
+      "stopTailRatio": 0.913
+    },
+    "ipaFlash": {
+      "totalSec": 0.743,
+      "activeSec": 0.54,
+      "peak": 0.878,
+      "rmsDb": -21.9,
+      "zcr": 0.17,
+      "stopTailRatio": 1.546
+    },
+    "existing": {
+      "totalSec": 1.625,
+      "activeSec": 1.505,
+      "peak": 0.799,
+      "rmsDb": -24.8,
+      "zcr": 0.163,
+      "stopTailRatio": 0.399
+    }
+  },
+  {
+    "id": "k",
+    "category": "stop",
+    "ipa": "k",
+    "ml2": {
+      "totalSec": 0.604,
+      "activeSec": 0.283,
+      "peak": 0.468,
+      "rmsDb": -24.3,
+      "zcr": 0.103,
+      "stopTailRatio": 1.114
+    },
+    "ipaFlash": {
+      "totalSec": 1.254,
+      "activeSec": 0.595,
+      "peak": 0.566,
+      "rmsDb": -24.9,
+      "zcr": 0.238,
+      "stopTailRatio": 1.495
+    },
+    "existing": {
+      "totalSec": 1.624,
+      "activeSec": 1.498,
+      "peak": 0.793,
+      "rmsDb": -20.0,
+      "zcr": 0.057,
+      "stopTailRatio": 0.379
+    }
+  },
+  {
+    "id": "b",
+    "category": "stop",
+    "ipa": "b",
+    "ml2": {
+      "totalSec": 0.65,
+      "activeSec": 0.599,
+      "peak": 0.347,
+      "rmsDb": -24.8,
+      "zcr": 0.12,
+      "stopTailRatio": 1.025
+    },
+    "ipaFlash": {
+      "totalSec": 0.464,
+      "activeSec": 0.147,
+      "peak": 0.29,
+      "rmsDb": -26.0,
+      "zcr": 0.096,
+      "stopTailRatio": 0.431
+    },
+    "existing": {
+      "totalSec": 1.315,
+      "activeSec": 1.207,
+      "peak": 0.803,
+      "rmsDb": -20.9,
+      "zcr": 0.019,
+      "stopTailRatio": 0.406
+    }
+  },
+  {
+    "id": "d",
+    "category": "stop",
+    "ipa": "d",
+    "ml2": {
+      "totalSec": 0.65,
+      "activeSec": 0.413,
+      "peak": 0.388,
+      "rmsDb": -23.8,
+      "zcr": 0.087,
+      "stopTailRatio": 1.537
+    },
+    "ipaFlash": {
+      "totalSec": 0.511,
+      "activeSec": 0.429,
+      "peak": 0.667,
+      "rmsDb": -18.6,
+      "zcr": 0.13,
+      "stopTailRatio": 0.569
+    },
+    "existing": {
+      "totalSec": 1.24,
+      "activeSec": 1.124,
+      "peak": 0.802,
+      "rmsDb": -23.5,
+      "zcr": 0.04,
+      "stopTailRatio": 0.417
+    }
+  },
+  {
+    "id": "g",
+    "category": "stop",
+    "ipa": "\u0261",
+    "ml2": {
+      "totalSec": 0.65,
+      "activeSec": 0.355,
+      "peak": 0.406,
+      "rmsDb": -23.8,
+      "zcr": 0.127,
+      "stopTailRatio": 0.901
+    },
+    "ipaFlash": {
+      "totalSec": 0.882,
+      "activeSec": 0.389,
+      "peak": 0.385,
+      "rmsDb": -25.1,
+      "zcr": 0.112,
+      "stopTailRatio": 1.237
+    },
+    "existing": {
+      "totalSec": 1.27,
+      "activeSec": 1.15,
+      "peak": 0.795,
+      "rmsDb": -21.4,
+      "zcr": 0.022,
+      "stopTailRatio": 0.412
+    }
+  },
+  {
+    "id": "sh",
+    "category": "digraph",
+    "ipa": "\u0283",
+    "ml2": {
+      "totalSec": 0.836,
+      "activeSec": 0.734,
+      "peak": 0.376,
+      "rmsDb": -23.5,
+      "zcr": 0.395,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.65,
+      "activeSec": 0.281,
+      "peak": 0.336,
+      "rmsDb": -27.2,
+      "zcr": 0.424,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.143,
+      "activeSec": 0.996,
+      "peak": 0.771,
+      "rmsDb": -18.6,
+      "zcr": 0.373,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "ch",
+    "category": "digraph",
+    "ipa": "t\u0283",
+    "ml2": {
+      "totalSec": 0.65,
+      "activeSec": 0.452,
+      "peak": 0.464,
+      "rmsDb": -22.9,
+      "zcr": 0.209,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.743,
+      "activeSec": 0.652,
+      "peak": 0.392,
+      "rmsDb": -24.9,
+      "zcr": 0.092,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.656,
+      "activeSec": 1.535,
+      "peak": 0.777,
+      "rmsDb": -22.1,
+      "zcr": 0.148,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "th-unvoiced",
+    "category": "digraph",
+    "ipa": "\u03b8",
+    "ml2": {
+      "totalSec": 0.604,
+      "activeSec": 0.48,
+      "peak": 0.396,
+      "rmsDb": -21.3,
+      "zcr": 0.171,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.697,
+      "activeSec": 0.439,
+      "peak": 0.422,
+      "rmsDb": -21.6,
+      "zcr": 0.048,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.038,
+      "activeSec": 0.896,
+      "peak": 0.712,
+      "rmsDb": -19.2,
+      "zcr": 0.547,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "th-voiced",
+    "category": "digraph",
+    "ipa": "\u00f0",
+    "ml2": {
+      "totalSec": 0.604,
+      "activeSec": 0.326,
+      "peak": 0.635,
+      "rmsDb": -21.8,
+      "zcr": 0.223,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.743,
+      "activeSec": 0.278,
+      "peak": 0.291,
+      "rmsDb": -26.3,
+      "zcr": 0.238,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.038,
+      "activeSec": 0.896,
+      "peak": 0.712,
+      "rmsDb": -19.2,
+      "zcr": 0.547,
+      "stopTailRatio": 0.0
+    }
+  },
+  {
+    "id": "ng",
+    "category": "digraph",
+    "ipa": "\u014b",
+    "ml2": {
+      "totalSec": 0.929,
+      "activeSec": 0.498,
+      "peak": 0.324,
+      "rmsDb": -24.1,
+      "zcr": 0.069,
+      "stopTailRatio": 0.0
+    },
+    "ipaFlash": {
+      "totalSec": 0.65,
+      "activeSec": 0.623,
+      "peak": 0.617,
+      "rmsDb": -21.1,
+      "zcr": 0.049,
+      "stopTailRatio": 0.0
+    },
+    "existing": {
+      "totalSec": 1.0,
+      "activeSec": 0.86,
+      "peak": 0.803,
+      "rmsDb": -15.0,
+      "zcr": 0.092,
+      "stopTailRatio": 0.0
+    }
+  }
+]

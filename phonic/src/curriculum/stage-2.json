@@ -1,0 +1,1109 @@
+{
+  "theme": {
+    "id": 2,
+    "levelNumber": 2,
+    "levelName": "First Sounds",
+    "stageLabel": "Stage 2 • Kindergarten",
+    "ageRange": "Ages 4–5",
+    "worldName": "Letter Village",
+    "worldEmoji": "🏡",
+    "colorHex": "#EB5E55",
+    "accentHex": "#FB7185",
+    "bgGradient": "from-rose-400 to-red-500",
+    "badgeBg": "bg-rose-100 text-rose-700",
+    "borderHex": "#FDA4AF",
+    "description": "Meet your first 20 pure letter sounds + ff, ll, ss and blend them into real words and sentences!"
+  },
+  "units": [
+    {
+      "unitNumber": 2,
+      "stageId": 2,
+      "title": "s a t p",
+      "subtitle": "snake, apple, tiger, pig",
+      "focusLabel": "snake, apple, tiger, pig",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (s, a, t, p), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Say pure sounds: 'sss', not 'suh'. Keep each sound short and crisp. Practise with the actions every day. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. s Say it as you write:  Curve like a snake. s s s s s s s a Say it as you write:  Round, up and down. a a a a a a a t Say it as you write:  Down, then cross. t t t t t t t p Say it as you write:  Down, then round. p p p p p p p SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. s a t p a t t a p s a p a t a s p a t s t a p s MATCH IT Read each word. Draw a line to its picture. tap sat WORD CHAIN Read each word. Only one sound changes each time. Which one? tap sap sat pat READ THE SENTENCES Pink underlined words are tricky words. Pat sat. A tap. Pat taps. Sat at a tap. READ THE STORY Read it once slowly. Read it again with a happy voice. Pat at the Tap Pat sat at a tap. Tap, tap, tap! Pat taps. Pat pats. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "s",
+          "upperLower": "Ss",
+          "keyword": "snake",
+          "soundCue": "s",
+          "action": "Wiggle your hand like a slithering snake and hiss: sss.",
+          "chant": "Sam the snake slides, sss, sss, sss.",
+          "writeCue": "Curve like a snake."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "a",
+          "upperLower": "Aa",
+          "keyword": "apple",
+          "soundCue": "a",
+          "action": "Pretend to take a big, crunchy bite of an apple: a, a, a.",
+          "chant": "A-a-apple, red and round, crunch it up with a-a-a!",
+          "writeCue": "Round, up and down."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "t",
+          "upperLower": "Tt",
+          "keyword": "tiger",
+          "soundCue": "t",
+          "action": "Tap your toes quickly on the floor: t, t, t.",
+          "chant": "Tippy-tap toes, t-t-t, the tiger taps with me.",
+          "writeCue": "Down, then cross."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "p",
+          "upperLower": "Pp",
+          "keyword": "pig",
+          "soundCue": "p",
+          "action": "Pop your lips like a tiny bubble: p, p, p.",
+          "chant": "Pop, pop, pop goes the pink pig's bubble!",
+          "writeCue": "Down, then round."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "sat",
+          "phonemes": [
+            "s",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "pat",
+          "phonemes": [
+            "p",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "tap",
+          "phonemes": [
+            "t",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "word": "sap",
+          "phonemes": [
+            "s",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "word": "at",
+          "phonemes": [
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "as",
+          "phonemes": [
+            "a",
+            "s"
+          ]
+        },
+        {
+          "word": "pats",
+          "phonemes": [
+            "p",
+            "a",
+            "t",
+            "s"
+          ]
+        },
+        {
+          "word": "taps",
+          "phonemes": [
+            "t",
+            "a",
+            "p",
+            "s"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "tap",
+        "sat"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "tap",
+            "sap",
+            "sat",
+            "pat"
+          ]
+        }
+      ],
+      "trickyWords": [],
+      "sentences": [
+        "Pat sat.",
+        "A tap.",
+        "Pat taps.",
+        "Sat at a tap."
+      ],
+      "story": {
+        "title": "Pat at the Tap",
+        "paragraphs": [
+          "Pat sat at a tap. Tap, tap, tap! Pat taps. Pat pats."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "at",
+        "as",
+        "sat",
+        "pat",
+        "tap"
+      ],
+      "dictationSentence": "Pat sat.",
+      "iCanStatements": [
+        "I can say the sounds s, a, t, p.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Snap",
+        "description": "Make two sets of sound cards. Turn them over one at a time. When two match, shout 'Snap!' and say the sound.",
+        "gameType": "memoryMatch"
+      }
+    },
+    {
+      "unitNumber": 3,
+      "stageId": 2,
+      "title": "i n m d",
+      "subtitle": "insect, nose, mouse, drum",
+      "focusLabel": "insect, nose, mouse, drum",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (i, n, m, d), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Touch under each letter as your child says its sound, then slide your finger along the word to blend. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. i Say it as you write:  Down, then dot. i i i i i i i i n Say it as you write:  Down, up and over. n n n n n n n m Say it as you write:  Down, up, over, up and over. m m m m m d Say it as you write:  Round, up and down. d d d d d d d SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. s i t s i p p i n t i n n a p m a n m a p d i p d a d m a d p a n t i p MATCH IT Read each word. Draw a line to its picture. pin tin map pan WORD CHAIN Read each word. Only one sound changes each time. Which one? sit pit pin tin tip dip READ THE SENTENCES Pink underlined words are tricky words. Dad and Tim sit. Pat nips a tin. A man tips a pan. Sam is mad! READ THE STORY Read it once slowly. Read it again with a happy voice. Tim's Pan Tim sat in a pan. Dad did tip it! Tim is mad. Dad and Tim sit and nap. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "i",
+          "upperLower": "Ii",
+          "keyword": "insect",
+          "soundCue": "i",
+          "action": "Wiggle one finger like an itchy insect on your arm: i, i, i.",
+          "chant": "Itchy insect, i-i-i, tickle on my knee!",
+          "writeCue": "Down, then dot."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "n",
+          "upperLower": "Nn",
+          "keyword": "nose",
+          "soundCue": "n",
+          "action": "Touch your nose and hum: nnn.",
+          "chant": "Nnn, nnn, nnn, nod your nose with me.",
+          "writeCue": "Down, up and over."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "m",
+          "upperLower": "Mm",
+          "keyword": "mouse",
+          "soundCue": "m",
+          "action": "Rub your tummy and say: mmm, yummy!",
+          "chant": "Munch, munch, mmm, the mouse likes milk.",
+          "writeCue": "Down, up, over, up and over."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "d",
+          "upperLower": "Dd",
+          "keyword": "drum",
+          "soundCue": "d",
+          "action": "Drum your fingers on the desk: d, d, d.",
+          "chant": "Dum, dum, d-d-d, drum the daily beat!",
+          "writeCue": "Round, up and down."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "sit",
+          "phonemes": [
+            "s",
+            "i",
+            "t"
+          ]
+        },
+        {
+          "word": "sip",
+          "phonemes": [
+            "s",
+            "i",
+            "p"
+          ]
+        },
+        {
+          "word": "pin",
+          "phonemes": [
+            "p",
+            "i",
+            "n"
+          ]
+        },
+        {
+          "word": "tin",
+          "phonemes": [
+            "t",
+            "i",
+            "n"
+          ]
+        },
+        {
+          "word": "nap",
+          "phonemes": [
+            "n",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "word": "man",
+          "phonemes": [
+            "m",
+            "a",
+            "n"
+          ]
+        },
+        {
+          "word": "map",
+          "phonemes": [
+            "m",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "word": "dip",
+          "phonemes": [
+            "d",
+            "i",
+            "p"
+          ]
+        },
+        {
+          "word": "dad",
+          "phonemes": [
+            "d",
+            "a",
+            "d"
+          ]
+        },
+        {
+          "word": "mad",
+          "phonemes": [
+            "m",
+            "a",
+            "d"
+          ]
+        },
+        {
+          "word": "pan",
+          "phonemes": [
+            "p",
+            "a",
+            "n"
+          ]
+        },
+        {
+          "word": "tip",
+          "phonemes": [
+            "t",
+            "i",
+            "p"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "pin",
+        "tin",
+        "map",
+        "pan"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "sit",
+            "pit",
+            "pin",
+            "tin",
+            "tip",
+            "dip"
+          ]
+        }
+      ],
+      "trickyWords": [],
+      "sentences": [
+        "Dad and Tim sit.",
+        "Pat nips a tin.",
+        "A man tips a pan.",
+        "Sam is mad!"
+      ],
+      "story": {
+        "title": "Tim's Pan",
+        "paragraphs": [
+          "Tim sat in a pan. Dad did tip it! Tim is mad.",
+          "Dad and Tim sit and nap."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "sit",
+        "pin",
+        "map",
+        "tin",
+        "dad"
+      ],
+      "dictationSentence": "Tim is in a tin.",
+      "iCanStatements": [
+        "I can say the sounds i, n, m, d.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Pop the Balloon",
+        "description": "Draw sounds on balloons. A grown-up says a sound. Pop the right balloon and say the sound.",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 4,
+      "stageId": 2,
+      "title": "g o c k",
+      "subtitle": "goat, octopus, cat, kite",
+      "focusLabel": "goat, octopus, cat, kite",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (g, o, c, k), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Tricky words cannot be fully sounded out. Say them together, point out the tricky part and practise them often. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. g Say it as you write:  Round, up, down and curl. g g g g g g g o Say it as you write:  Round and close. o o o o o o o c Say it as you write:  Curl around. c c c c c c c k Say it as you write:  Down, in and out. k k k k k k k SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. g o t d o g d o t c o t c a p c a n c a t k i d k i t m o p t o p p i g MATCH IT Read each word. Draw a line to its picture. dog cat cap pig WORD CHAIN Read each word. Only one sound changes each time. Which one? cat cot dot dog dig pig TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. I to the no go READ THE SENTENCES Pink underlined words are tricky words. The cat can nap on a cot. Dad got a dog. No, no! Go to the top. I can mop. READ THE STORY Read it once slowly. Read it again with a happy voice. The Cat and the Dog The cat sat on a cot. A dog got on top. No, no, dog! Go, go, go! The cat can nap on a mat. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "g",
+          "upperLower": "Gg",
+          "keyword": "goat",
+          "soundCue": "g",
+          "action": "Pretend to gulp down water: g, g, g.",
+          "chant": "Gulp, gulp, g-g-g, the goat is thirsty.",
+          "writeCue": "Round, up, down and curl."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "o",
+          "upperLower": "Oo",
+          "keyword": "octopus",
+          "soundCue": "o",
+          "action": "Make a round O with your mouth and arms: o, o, o.",
+          "chant": "O-o-octopus, orange and round, eight arms waving all around.",
+          "writeCue": "Round and close."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "c",
+          "upperLower": "Cc",
+          "keyword": "cat",
+          "soundCue": "c",
+          "action": "Curl your fingers like cat claws and scratch the air: c, c, c.",
+          "chant": "Cat claws click, c-c-c, creeping in the dark.",
+          "writeCue": "Curl around."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "k",
+          "upperLower": "Kk",
+          "keyword": "kite",
+          "soundCue": "k",
+          "action": "Kick your foot as if kicking a ball: k, k, k.",
+          "chant": "Kick, kick, k-k-k, fly the kite up high!",
+          "writeCue": "Down, in and out."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "got",
+          "phonemes": [
+            "g",
+            "o",
+            "t"
+          ]
+        },
+        {
+          "word": "dog",
+          "phonemes": [
+            "d",
+            "o",
+            "g"
+          ]
+        },
+        {
+          "word": "dot",
+          "phonemes": [
+            "d",
+            "o",
+            "t"
+          ]
+        },
+        {
+          "word": "cot",
+          "phonemes": [
+            "c",
+            "o",
+            "t"
+          ]
+        },
+        {
+          "word": "cap",
+          "phonemes": [
+            "c",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "word": "can",
+          "phonemes": [
+            "c",
+            "a",
+            "n"
+          ]
+        },
+        {
+          "word": "cat",
+          "phonemes": [
+            "c",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "kid",
+          "phonemes": [
+            "k",
+            "i",
+            "d"
+          ]
+        },
+        {
+          "word": "kit",
+          "phonemes": [
+            "k",
+            "i",
+            "t"
+          ]
+        },
+        {
+          "word": "mop",
+          "phonemes": [
+            "m",
+            "o",
+            "p"
+          ]
+        },
+        {
+          "word": "top",
+          "phonemes": [
+            "t",
+            "o",
+            "p"
+          ]
+        },
+        {
+          "word": "pig",
+          "phonemes": [
+            "p",
+            "i",
+            "g"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "dog",
+        "cat",
+        "cap",
+        "pig"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "cat",
+            "cot",
+            "dot",
+            "dog",
+            "dig",
+            "pig"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "I",
+        "to",
+        "the",
+        "no",
+        "go"
+      ],
+      "sentences": [
+        "The cat can nap on a cot.",
+        "Dad got a dog.",
+        "No, no! Go to the top.",
+        "I can mop."
+      ],
+      "story": {
+        "title": "The Cat and the Dog",
+        "paragraphs": [
+          "The cat sat on a cot. A dog got on top.",
+          "No, no, dog! Go, go, go! The cat can nap on a mat."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "got",
+        "dog",
+        "cat",
+        "kid",
+        "top"
+      ],
+      "dictationSentence": "I got a cap.",
+      "iCanStatements": [
+        "I can say the sounds g, o, c, k.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Sound Treasure Hunt",
+        "description": "Hide sound cards around the room. Find one, say its sound and name something that starts with it.",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 5,
+      "stageId": 2,
+      "title": "ck e u r",
+      "subtitle": "duck, egg, umbrella, rabbit",
+      "focusLabel": "duck, egg, umbrella, rabbit",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (ck, e, u, r), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "ck is one sound made with two letters. Look for it at the end of short words: duck, sock, kick. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. ck Say it as you write:  Write c, then k. ck ck ck ck ck e Say it as you write:  Across, then curl around. e e e e e e e u Say it as you write:  Down, curve and up. u u u u u u u r Say it as you write:  Down, up and over. r r r r r r r r SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. s o ck d u ck k i ck p i ck n e ck r e d t e n g e t p e n r u n s u n m u d MATCH IT Read each word. Draw a line to its picture. sock duck sun pen WORD CHAIN Read each word. Only one sound changes each time. Which one? duck tuck tack tick kick pick TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. the to no go I READ THE SENTENCES Pink underlined words are tricky words. The duck sat on a rock. A rat ran in the mud. I can run and kick. Get a red sock. READ THE STORY Read it once slowly. Read it again with a happy voice. The Duck and the Rat The duck sat on a rock. A rat ran at the duck. Peck, peck! Run, rat, run! The rat is in the mud. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "ck",
+          "upperLower": "Cck",
+          "keyword": "duck",
+          "soundCue": "ck",
+          "action": "Flap your elbows like wings: ck, ck, ck.",
+          "chant": "The duck goes ck, ck, ck, on the rock, tick-tock.",
+          "writeCue": "Write c, then k."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "e",
+          "upperLower": "Ee",
+          "keyword": "egg",
+          "soundCue": "e",
+          "action": "Tap your head as if you are cracking an egg: e, e, e.",
+          "chant": "E-e-egg, crack it on the edge!",
+          "writeCue": "Across, then curl around."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "u",
+          "upperLower": "Uu",
+          "keyword": "umbrella",
+          "soundCue": "u",
+          "action": "Hold up an umbrella and twirl it: u, u, u.",
+          "chant": "Up, up, umbrella, u-u-up!",
+          "writeCue": "Down, curve and up."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "r",
+          "upperLower": "Rr",
+          "keyword": "rabbit",
+          "soundCue": "r",
+          "action": "Wiggle your nose like a rabbit and growl softly: rrr.",
+          "chant": "Rrr, rrr, the rabbit runs and runs.",
+          "writeCue": "Down, up and over."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "sock",
+          "phonemes": [
+            "s",
+            "o",
+            "ck"
+          ]
+        },
+        {
+          "word": "duck",
+          "phonemes": [
+            "d",
+            "u",
+            "ck"
+          ]
+        },
+        {
+          "word": "kick",
+          "phonemes": [
+            "k",
+            "i",
+            "ck"
+          ]
+        },
+        {
+          "word": "pick",
+          "phonemes": [
+            "p",
+            "i",
+            "ck"
+          ]
+        },
+        {
+          "word": "neck",
+          "phonemes": [
+            "n",
+            "e",
+            "ck"
+          ]
+        },
+        {
+          "word": "red",
+          "phonemes": [
+            "r",
+            "e",
+            "d"
+          ]
+        },
+        {
+          "word": "ten",
+          "phonemes": [
+            "t",
+            "e",
+            "n"
+          ]
+        },
+        {
+          "word": "get",
+          "phonemes": [
+            "g",
+            "e",
+            "t"
+          ]
+        },
+        {
+          "word": "pen",
+          "phonemes": [
+            "p",
+            "e",
+            "n"
+          ]
+        },
+        {
+          "word": "run",
+          "phonemes": [
+            "r",
+            "u",
+            "n"
+          ]
+        },
+        {
+          "word": "sun",
+          "phonemes": [
+            "s",
+            "u",
+            "n"
+          ]
+        },
+        {
+          "word": "mud",
+          "phonemes": [
+            "m",
+            "u",
+            "d"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "sock",
+        "duck",
+        "sun",
+        "pen"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "duck",
+            "tuck",
+            "tack",
+            "tick",
+            "kick",
+            "pick"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "the",
+        "to",
+        "no",
+        "go",
+        "I"
+      ],
+      "sentences": [
+        "The duck sat on a rock.",
+        "A rat ran in the mud.",
+        "I can run and kick.",
+        "Get a red sock."
+      ],
+      "story": {
+        "title": "The Duck and the Rat",
+        "paragraphs": [
+          "The duck sat on a rock. A rat ran at the duck.",
+          "Peck, peck! Run, rat, run! The rat is in the mud."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "sock",
+        "duck",
+        "red",
+        "run",
+        "mud"
+      ],
+      "dictationSentence": "The sun is red.",
+      "iCanStatements": [
+        "I can say the sounds ck, e, u, r.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Whisper and Shout",
+        "description": "Read the words on the Blend page in a tiny whisper voice, then in a big shout voice. Do it again, faster!",
+        "gameType": "popBalloon"
+      }
+    },
+    {
+      "unitNumber": 6,
+      "stageId": 2,
+      "title": "h b f l (ff, ll, ss)",
+      "subtitle": "horse, ball, fish, lemon + FLOSS",
+      "focusLabel": "horse, ball, fish, lemon + FLOSS",
+      "mode": "phonics-meet",
+      "bigIdea": "Meet the new sounds (h, b, f, l), practise pure pronunciation, trace/build words, and blend to read!",
+      "objectives": [],
+      "parentTip": "Double letters (ff, ll, ss) make one sound, not two. Show your child how the double letter sits at the end. Write it in 3 steps. 1) Write the letter in the air with a big arm. 2) Trace it with your finger on the table. 3) Use a pencil and say the sound as you write. h Say it as you write:  Down, up and over. h h h h h h h b Say it as you write:  Down, up and round. b b b b b b b f Say it as you write:  Curl, down and cross. f f f f f f f l Say it as you write:  Straight down. l l l l l l l l SPELL THE PICTURE Say the sounds. Put a counter in each box. Then write the word. SOUND-TALK AND BLEND Say each sound as you touch the dots and lines. Then blend them into a word. h a t h o p b e d b i g b u s f u n l e g l i p b e ll h i ll d o ll k i ss MATCH IT Read each word. Draw a line to its picture. hat bus bell leg WORD CHAIN Read each word. Only one sound changes each time. Which one? hat bat bit big bug hug TRICKY WORDS These words break the usual rules. Say them, find the tricky part, practise every day. the to no go I into READ THE SENTENCES Pink underlined words are tricky words. The bell is on the hill. A big dog hid in a bus. Dad fell off the bed! Bill can hop on a log. READ THE STORY Read it once slowly. Read it again with a happy voice. The Big Bus Bill and Dad got on a big bus. Dad has a bag. Bill has a bell. The bell fell off the bus! Dad did hop off and get the bell. LISTEN AND WRITE A grown-up says each word. Say the sounds, then write it. 1 2 3 4 5 S",
+      "meetCards": [
+        {
+          "id": "card-1",
+          "grapheme": "h",
+          "upperLower": "Hh",
+          "keyword": "horse",
+          "soundCue": "h",
+          "action": "Hold your palm up and breathe out onto it: h, h, h.",
+          "chant": "Ha-ha-h, h, the horse hops by.",
+          "writeCue": "Down, up and over."
+        },
+        {
+          "id": "card-2",
+          "grapheme": "b",
+          "upperLower": "Bb",
+          "keyword": "ball",
+          "soundCue": "b",
+          "action": "Bounce an invisible ball: b, b, b.",
+          "chant": "Bounce the ball, b-b-b, big and blue!",
+          "writeCue": "Down, up and round."
+        },
+        {
+          "id": "card-3",
+          "grapheme": "f",
+          "upperLower": "Ff",
+          "keyword": "fish",
+          "soundCue": "f",
+          "action": "Flap your hand like a fish tail: fff.",
+          "chant": "F-f-fish, flip and flap, f-f-f!",
+          "writeCue": "Curl, down and cross."
+        },
+        {
+          "id": "card-4",
+          "grapheme": "l",
+          "upperLower": "Ll",
+          "keyword": "lemon",
+          "soundCue": "l",
+          "action": "Lick an imaginary lollipop: lll.",
+          "chant": "L-l-lemon, la-la-lick, lovely lemon! Spelling rule: Double Letters at the End. When f, l or s comes at the end of a short word, we often write it twice: puff, bell, kiss.",
+          "writeCue": "Straight down."
+        }
+      ],
+      "wordPatterns": [],
+      "blendWords": [
+        {
+          "word": "hat",
+          "phonemes": [
+            "h",
+            "a",
+            "t"
+          ]
+        },
+        {
+          "word": "hop",
+          "phonemes": [
+            "h",
+            "o",
+            "p"
+          ]
+        },
+        {
+          "word": "bed",
+          "phonemes": [
+            "b",
+            "e",
+            "d"
+          ]
+        },
+        {
+          "word": "big",
+          "phonemes": [
+            "b",
+            "i",
+            "g"
+          ]
+        },
+        {
+          "word": "bus",
+          "phonemes": [
+            "b",
+            "u",
+            "s"
+          ]
+        },
+        {
+          "word": "fun",
+          "phonemes": [
+            "f",
+            "u",
+            "n"
+          ]
+        },
+        {
+          "word": "leg",
+          "phonemes": [
+            "l",
+            "e",
+            "g"
+          ]
+        },
+        {
+          "word": "lip",
+          "phonemes": [
+            "l",
+            "i",
+            "p"
+          ]
+        },
+        {
+          "word": "bell",
+          "phonemes": [
+            "b",
+            "e",
+            "ll"
+          ]
+        },
+        {
+          "word": "hill",
+          "phonemes": [
+            "h",
+            "i",
+            "ll"
+          ]
+        },
+        {
+          "word": "doll",
+          "phonemes": [
+            "d",
+            "o",
+            "ll"
+          ]
+        },
+        {
+          "word": "kiss",
+          "phonemes": [
+            "k",
+            "i",
+            "ss"
+          ]
+        }
+      ],
+      "matchItWords": [
+        "hat",
+        "bus",
+        "bell",
+        "leg"
+      ],
+      "wordChains": [
+        {
+          "label": "Word Chain",
+          "words": [
+            "hat",
+            "bat",
+            "bit",
+            "big",
+            "bug",
+            "hug"
+          ]
+        }
+      ],
+      "trickyWords": [
+        "the",
+        "to",
+        "no",
+        "go",
+        "I",
+        "into"
+      ],
+      "sentences": [
+        "The bell is on the hill.",
+        "A big dog hid in a bus.",
+        "Dad fell off the bed!",
+        "Bill can hop on a log."
+      ],
+      "story": {
+        "title": "The Big Bus",
+        "paragraphs": [
+          "Bill and Dad got on a big bus. Dad has a bag. Bill has a bell.",
+          "The bell fell off the bus! Dad did hop off and get the bell."
+        ]
+      },
+      "secondaryStory": null,
+      "comprehensionQuestions": [],
+      "spellPractice": [],
+      "dictationWords": [
+        "hat",
+        "bed",
+        "bus",
+        "leg",
+        "bell"
+      ],
+      "dictationSentence": "Bill has a bell.",
+      "iCanStatements": [
+        "I can say the sounds h, b, f, l.",
+        "I can blend and read the words.",
+        "I can write the sounds and spell words."
+      ],
+      "playGameIdea": {
+        "title": "Feed the Monster",
+        "description": "Make a monster from a box. Feed it word cards. Read each word aloud before it goes in!",
+        "gameType": "feedMonster"
+      }
+    }
+  ],
+  "assessment": {
+    "stageId": 2,
+    "title": "Stage 2 Revision & End-of-Stage Assessment",
+    "subtitle": "Level 2: First Sounds  |  Cumulative Check-Up (Units 2-6)",
+    "revisionActivities": [
+      "Flash all 20 Stage 2 sound cards (s a t p i n m d g o c k ck e u r h b f l) at brisk pace.",
+      "Play Word Chain: sat -> pat -> pan -> pin -> tin -> tip -> tap.",
+      "Review FLOSS double endings (ff, ll, ss) and tricky words (the, to, I, no, go, into)."
+    ],
+    "wordReadingCheck": [
+      "sat",
+      "pin",
+      "map",
+      "dog",
+      "duck",
+      "sock",
+      "red",
+      "sun",
+      "hat",
+      "bell",
+      "hill",
+      "kiss"
+    ],
+    "sentenceReadingCheck": [
+      "The cat sat on a red mat.",
+      "I can hop to the big bus.",
+      "Dad got a bell and a duck."
+    ],
+    "dictationItems": [
+      {
+        "label": "Word 1 (Unit 2)",
+        "promptWord": "sat",
+        "hint": "s - a - t"
+      },
+      {
+        "label": "Word 2 (Unit 3)",
+        "promptWord": "pin",
+        "hint": "p - i - n"
+      },
+      {
+        "label": "Word 3 (Unit 4)",
+        "promptWord": "dog",
+        "hint": "d - o - g"
+      },
+      {
+        "label": "Word 4 (Unit 5)",
+        "promptWord": "duck",
+        "hint": "d - u - ck"
+      },
+      {
+        "label": "Word 5 (Unit 6)",
+        "promptWord": "bell",
+        "hint": "b - e - ll"
+      }
+    ],
+    "skills": [
+      {
+        "id": "s2-skill-1",
+        "label": "Says pure sounds for all 20 Stage 2 letters + ck, ff, ll, ss",
+        "recommendedUnit": 2
+      },
+      {
+        "id": "s2-skill-2",
+        "label": "Blends CVC words smoothly without pausing",
+        "recommendedUnit": 2
+      },
+      {
+        "id": "s2-skill-3",
+        "label": "Segments CVC words into 3 sounds to spell",
+        "recommendedUnit": 2
+      },
+      {
+        "id": "s2-skill-4",
+        "label": "Reads Stage 2 tricky words on sight",
+        "recommendedUnit": 2
+      }
+    ]
+  }
+}
