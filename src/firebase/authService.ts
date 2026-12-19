@@ -134,6 +134,54 @@ export async function loginWithEmail(email: string, password: string): Promise<U
   return fetchUserProfile(cred.user.uid);
 }
 
+export async function registerTeacherWithGoogle(
+  input: Omit<TeacherSignupInput, 'email' | 'password'>
+): Promise<UserDocument> {
+  const { auth: fbAuth, db: fbDb } = requireFirebase();
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  const cred = await signInWithPopup(fbAuth, provider);
+  const user = cred.user;
+
+  const existing = await fetchUserProfile(user.uid);
+  if (existing) return existing;
+
+  const displayName = input.fullName.trim() || user.displayName || 'EdTechra Teacher';
+  await updateProfile(user, { displayName }).catch(() => {});
+
+  const batch = writeBatch(fbDb);
+  const userDoc: Omit<UserDocument, 'uid'> = {
+    fullName: displayName,
+    email: (user.email || '').toLowerCase(),
+    role: 'teacher',
+    accountStatus: 'pending_approval',
+    country: input.country.trim() || 'Unspecified',
+    ...(input.phoneNumber?.trim() ? { phoneNumber: input.phoneNumber.trim() } : {}),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  batch.set(doc(fbDb, 'users', user.uid), userDoc);
+  batch.set(doc(fbDb, 'teachers', user.uid), {
+    userId: user.uid,
+    institution: input.institution?.trim() || '',
+    experience: input.experience?.trim() || '',
+    subjects: input.subjects,
+    ageGroups: input.ageGroups,
+    intendedUsage: input.intendedUsage,
+    approvalStatus: 'pending_approval',
+    createdAt: serverTimestamp(),
+  });
+  batch.set(doc(fbDb, 'teacherApplications', user.uid), {
+    userId: user.uid,
+    applicationStatus: 'pending_approval',
+    submittedAt: serverTimestamp(),
+  });
+
+  await batch.commit();
+  return { uid: user.uid, ...userDoc };
+}
+
 export async function loginWithGoogle(roleForNewUser: 'parent' | 'teacher' = 'parent'): Promise<UserDocument> {
   const { auth: fbAuth, db: fbDb } = requireFirebase();
   const provider = new GoogleAuthProvider();

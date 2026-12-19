@@ -4,7 +4,7 @@ import {
   loginWithEmail,
   loginWithGoogle,
   registerParent,
-  registerTeacher,
+  registerTeacherWithGoogle,
   sendResetPassword,
 } from '../firebase/authService';
 import { useAuth } from './AuthContext';
@@ -137,8 +137,8 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
     e.preventDefault();
     resetMessages();
     if (teacherStep === 1) {
-      if (!fullName.trim() || !email.trim() || password.length < 6 || password !== confirmPassword) {
-        setError('Please complete all required fields and ensure passwords match (min 6 characters).');
+      if (!fullName.trim()) {
+        setError('Please enter your full name.');
         return;
       }
       setTeacherStep(2);
@@ -154,10 +154,8 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
     }
     setBusy(true);
     try {
-      await registerTeacher({
+      await registerTeacherWithGoogle({
         fullName,
-        email,
-        password,
         country,
         phoneNumber,
         institution,
@@ -169,7 +167,34 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
       await refreshProfile();
       onSuccess();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Teacher registration failed.');
+      setError(err instanceof Error ? err.message : 'Google sign-in failed.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleTeacherGoogleQuickSubmit = async () => {
+    resetMessages();
+    if (!fullName.trim()) {
+      setError('Please enter your full name first.');
+      return;
+    }
+    setBusy(true);
+    try {
+      await registerTeacherWithGoogle({
+        fullName,
+        country,
+        phoneNumber,
+        institution,
+        experience,
+        subjects,
+        ageGroups,
+        intendedUsage,
+      });
+      await refreshProfile();
+      onSuccess();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed.');
     } finally {
       setBusy(false);
     }
@@ -421,32 +446,6 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
                   onChange={(e) => setFullName(e.target.value)}
                   className="w-full rounded-2xl border-2 border-[#EADBC8] bg-[#FFF9EF] px-4 py-3 font-semibold"
                 />
-                <input
-                  type="email"
-                  required
-                  placeholder="Email Address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-2xl border-2 border-[#EADBC8] bg-[#FFF9EF] px-4 py-3 font-semibold"
-                />
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <input
-                    type="password"
-                    required
-                    placeholder="Password (min 6)"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-2xl border-2 border-[#EADBC8] bg-[#FFF9EF] px-4 py-3 font-semibold"
-                  />
-                  <input
-                    type="password"
-                    required
-                    placeholder="Confirm Password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full rounded-2xl border-2 border-[#EADBC8] bg-[#FFF9EF] px-4 py-3 font-semibold"
-                  />
-                </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <input
                     required
@@ -462,6 +461,15 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
                     className="w-full rounded-2xl border-2 border-[#EADBC8] bg-[#FFF9EF] px-4 py-3 font-semibold"
                   />
                 </div>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleTeacherGoogleQuickSubmit}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F28B55] py-3.5 font-display text-lg font-bold text-white disabled:opacity-60"
+                >
+                  {busy && <Loader2 className="h-5 w-5 animate-spin" />}
+                  <span>Continue with Google</span>
+                </button>
               </div>
             )}
 
@@ -564,10 +572,20 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
               <button
                 type="submit"
                 disabled={busy}
-                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F28B55] py-3 font-display text-lg font-bold text-white"
+                className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full py-3 font-display text-lg font-bold disabled:opacity-60 ${
+                  teacherStep === 1
+                    ? 'border-2 border-[#EADBC8] bg-[#FFF9EF] text-[#3B2F2F]'
+                    : 'bg-[#F28B55] text-white'
+                }`}
               >
                 {busy && <Loader2 className="h-5 w-5 animate-spin" />}
-                <span>{teacherStep < 3 ? 'Continue' : 'Submit Application'}</span>
+                <span>
+                  {teacherStep === 1
+                    ? 'Add Teaching Details (Optional)'
+                    : teacherStep < 3
+                      ? 'Continue'
+                      : 'Continue with Google'}
+                </span>
               </button>
             </div>
           </form>
