@@ -45,7 +45,7 @@ function segs(t){const out=[];String(t).split(/(\u2039.\u203A|\u00AB.*?\u00BB)/)
 function tts(t,rate=.78){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-GB';u.rate=Math.min(rate,.82);u.pitch=1.05;const v=s.getVoices().find(v=>v.lang==='en-GB'||v.lang==='en_GB');if(v)u.voice=v;s.speak(u)}catch(e){}}
 async function playSeq(ids,tok,fb){for(let i=0;i<ids.length;i++){if(tok!==spTok)return;
   const id=ids[i];
-  const ok=await new Promise(res=>{const a=new Audio(AUDIO?AUDIO[id]:`${audBase}${id}.mp3${id.startsWith('n_')?'?v=5':''}`);a.preload='auto';try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}a.playbackRate=id.startsWith('p')?0.92:0.96;curAud=a;a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))});
+  const ok=await new Promise(res=>{const a=new Audio(AUDIO?AUDIO[id]:`${audBase}${id}.mp3${id.startsWith('n_')?'?v=6':''}`);a.preload='auto';try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}a.playbackRate=id.startsWith('p')?0.92:0.96;curAud=a;a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))});
   if(!ok){if(i===0&&tok===spTok)fb();return}
   if(i<ids.length-1&&tok===spTok)await wait(180)}}
 function speak(t,rate=.78){if(S.mute||!t)return;const tok=++spTok;
