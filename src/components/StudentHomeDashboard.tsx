@@ -446,7 +446,7 @@ export function StudentHomeDashboard({ onNavigate }: StudentHomeDashboardProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate(prog.target)}
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1261C9] py-2.5 text-sm font-bold text-white transition hover:bg-[#092B67]"
+                  className="btn-liquid-primary mt-4 w-full"
                 >
                   <span>{prog.completed > 0 ? 'Continue Learning' : 'Start Learning'}</span>
                   <ArrowRight className="h-4 w-4 text-[#FFC629]" />
@@ -567,7 +567,7 @@ export function StudentHomeDashboard({ onNavigate }: StudentHomeDashboardProps) 
             <button
               type="button"
               onClick={() => onNavigate('/english/phonics/rewards')}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#FFC629] px-4 py-2 text-xs font-extrabold text-[#092B67]"
+              className="btn-liquid-gold btn-liquid-sm"
             >
               <Award className="h-3.5 w-3.5" />
               <span>View All Rewards</span>

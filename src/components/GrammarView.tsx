@@ -11,31 +11,31 @@ export function GrammarView({ onBackEnglish, onBackHome }: GrammarViewProps) {
   const [selectedTopic, setSelectedTopic] = useState<GrammarTopic | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#FFF9EF] pb-20">
-      <header className="sticky top-0 z-40 border-b border-[#EADBC8] bg-[#FFF9EF]/95 px-4 py-3 backdrop-blur-md sm:px-6">
+    <div className="min-h-screen bg-[#F1F7FF] pb-20">
+      <header className="sticky top-0 z-40 border-b border-[#1261C9]/15 bg-white/95 px-4 py-3 backdrop-blur-md shadow-xs sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onBackEnglish}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#EADBC8] bg-[#FFF4DB] px-3.5 py-1.5 text-sm font-bold text-[#3B2F2F] transition-colors hover:border-[#FFD978]"
+              className="btn-liquid-secondary btn-liquid-sm"
             >
-              <ArrowLeft className="h-4 w-4 text-[#F28B55]" />
+              <ArrowLeft className="h-4 w-4 text-[#1261C9]" />
               <span>English World</span>
             </button>
 
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#EADBC8] bg-[#FFF9EF] px-3 py-1.5 text-sm font-bold text-[#6E5D57] transition-colors hover:bg-[#FFF4DB]"
+              className="btn-liquid-outline btn-liquid-sm"
             >
-              <Home className="h-4 w-4 text-[#76BDB5]" />
+              <Home className="h-4 w-4 text-[#168FE5]" />
               <span className="hidden sm:inline">Homepage</span>
             </button>
           </div>
 
-          <h1 className="font-display text-lg font-bold text-[#3B2F2F] sm:text-xl">
-            Grammar Garden
+          <h1 className="font-display text-lg font-extrabold text-[#092B67] sm:text-xl">
+            Grammar Explorer
           </h1>
 
           <div className="w-16 sm:w-24" />
@@ -44,14 +44,14 @@ export function GrammarView({ onBackEnglish, onBackHome }: GrammarViewProps) {
 
       <main className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9CBEF] bg-[#F5F0FB] px-4 py-1 text-xs font-extrabold tracking-wide text-[#463663] uppercase">
-            <Sparkles className="h-3.5 w-3.5 text-[#F28B55]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1261C9]/10 px-4 py-1 text-xs font-extrabold tracking-wide text-[#1261C9] uppercase">
+            <Sparkles className="h-3.5 w-3.5 text-[#FFC629]" />
             <span>Sentence Building</span>
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold text-[#3B2F2F] sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-extrabold text-[#092B67] sm:text-4xl">
             English Grammar Foundations
           </h2>
-          <p className="mt-2 text-base font-medium text-[#6E5D57]">
+          <p className="mt-2 text-base font-medium text-[#4A6082]">
             Explore the building blocks of clear, joyful English sentences.
           </p>
         </div>
@@ -62,18 +62,18 @@ export function GrammarView({ onBackEnglish, onBackHome }: GrammarViewProps) {
               key={topic.id}
               type="button"
               onClick={() => setSelectedTopic(topic)}
-              className={`storybook-card-shadow flex cursor-pointer flex-col items-start rounded-[26px] border-2 p-6 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${topic.accentBg} ${topic.borderColor}`}
+              className="storybook-card-shadow flex cursor-pointer flex-col items-start rounded-[26px] border border-[#1261C9]/15 bg-white p-6 text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#168FE5]/50 hover:shadow-lg"
             >
-              <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF9EF] font-display text-sm font-bold text-[#3B2F2F] shadow-xs">
+              <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1261C9] font-display text-sm font-extrabold text-white shadow-xs">
                 {index + 1}
               </span>
-              <h3 className="font-display text-2xl font-bold text-[#3B2F2F]">
+              <h3 className="font-display text-2xl font-extrabold text-[#092B67]">
                 {topic.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed font-medium text-[#6E5D57]">
+              <p className="mt-2 text-sm leading-relaxed font-medium text-[#5A6E8C]">
                 {topic.summary}
               </p>
-              <span className="mt-4 inline-block rounded-full bg-[#FFF9EF] px-3 py-1 text-xs font-extrabold text-[#6E5D57]">
+              <span className="mt-4 inline-block rounded-full bg-[#F1F7FF] px-3 py-1 text-xs font-extrabold text-[#1261C9]">
                 Interactive Lesson Coming Soon
               </span>
             </button>
@@ -85,35 +85,35 @@ export function GrammarView({ onBackEnglish, onBackHome }: GrammarViewProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#3B2F2F]/35 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#092B67]/45 p-4 backdrop-blur-xs"
           onClick={() => setSelectedTopic(null)}
         >
           <div
-            className="storybook-shadow relative w-full max-w-md rounded-[28px] border-2 border-[#D9CBEF] bg-[#FFF9EF] p-7 text-center"
+            className="storybook-shadow relative w-full max-w-md rounded-[28px] border border-[#1261C9]/20 bg-white p-7 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedTopic(null)}
               aria-label="Close dialog"
-              className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#FFF4DB] text-[#6E5D57]"
+              className="btn-liquid-icon absolute top-4 right-4 !h-9 !w-9"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
-            <Sparkles className="mx-auto h-10 w-10 text-[#F28B55]" />
-            <h3 className="mt-3 font-display text-2xl font-bold text-[#3B2F2F]">
+            <Sparkles className="mx-auto h-10 w-10 text-[#FFC629]" />
+            <h3 className="mt-3 font-display text-2xl font-extrabold text-[#092B67]">
               {selectedTopic.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed font-medium text-[#6E5D57]">
+            <p className="mt-2 text-sm leading-relaxed font-medium text-[#5A6E8C]">
               {selectedTopic.summary}
             </p>
-            <p className="mt-3 text-xs font-bold text-[#76BDB5] uppercase">
+            <p className="mt-3 text-xs font-bold text-[#168FE5] uppercase">
               Interactive exercises coming in the next stage
             </p>
             <button
               type="button"
               onClick={() => setSelectedTopic(null)}
-              className="mt-6 inline-flex cursor-pointer rounded-full bg-[#F28B55] px-7 py-2.5 font-display text-base font-semibold text-white hover:bg-[#E98779]"
+              className="btn-liquid-primary mt-6"
             >
               Back to Grammar
             </button>

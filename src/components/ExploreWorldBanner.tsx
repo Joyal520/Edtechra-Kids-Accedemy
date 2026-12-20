@@ -47,7 +47,7 @@ export function ExploreWorldBanner({ banner, onExploreClick }: ExploreWorldBanne
                 <button
                   type="button"
                   onClick={onExploreClick}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#FFC629] px-7 py-3 font-display text-base font-extrabold text-[#092B67] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFD24D] focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                  className="btn-liquid-gold"
                 >
                   <span>{banner.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" />

@@ -132,7 +132,7 @@ export function Header({
               aria-label={`Profile menu for ${displayName}`}
               aria-expanded={dropdownOpen}
               aria-haspopup="menu"
-              className="flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] p-1 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFD978]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55] sm:gap-2 sm:pr-2.5"
+              className="flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#FFC629] bg-[#F1F7FF] p-1 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#168FE5] sm:gap-2 sm:pr-2.5"
             >
               <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white bg-white shadow-inner sm:h-9 sm:w-9">
                 {displayAvatar ? (
@@ -142,14 +142,14 @@ export function Header({
                     className={`h-full w-full ${avatarIsPhoto ? 'object-cover' : 'object-contain p-0.5'}`}
                   />
                 ) : (
-                  <User className="h-5 w-5 text-[#6E5D57]" />
+                  <User className="h-5 w-5 text-[#092B67]" />
                 )}
               </div>
-              <span className="hidden max-w-[100px] truncate text-xs font-extrabold text-[#3B2F2F] sm:inline">
+              <span className="hidden max-w-[100px] truncate text-xs font-extrabold text-[#092B67] sm:inline">
                 {displayName.split(' ')[0]}
               </span>
               <ChevronDown
-                className={`hidden h-3.5 w-3.5 text-[#6E5D57] transition-transform duration-200 sm:block ${
+                className={`hidden h-3.5 w-3.5 text-[#092B67] transition-transform duration-200 sm:block ${
                   dropdownOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -158,10 +158,10 @@ export function Header({
             {dropdownOpen && (
               <div
                 role="menu"
-                className="storybook-shadow absolute right-0 mt-2.5 w-60 overflow-hidden rounded-3xl border-2 border-[#EADBC8] bg-white p-2"
+                className="storybook-shadow absolute right-0 mt-2.5 w-60 overflow-hidden rounded-3xl border border-[#1261C9]/15 bg-white p-2"
               >
-                <div className="mb-1.5 flex items-center gap-3 rounded-2xl bg-[#FFF9EF] px-3 py-2.5">
-                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-[#FFD978] bg-white">
+                <div className="mb-1.5 flex items-center gap-3 rounded-2xl bg-[#F1F7FF] px-3 py-2.5">
+                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-[#FFC629] bg-white">
                     <img
                       src={displayAvatar}
                       alt={displayName}
@@ -169,10 +169,10 @@ export function Header({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-bold text-[#3B2F2F]">
+                    <p className="truncate font-display text-sm font-extrabold text-[#092B67]">
                       {displayName}
                     </p>
-                    <p className="truncate text-[11px] font-semibold text-[#76BDB5]">
+                    <p className="truncate text-[11px] font-bold text-[#1261C9]">
                       {firebaseUser ? 'Signed In' : 'Explorer Mode'}
                     </p>
                   </div>
@@ -182,9 +182,9 @@ export function Header({
                   type="button"
                   role="menuitem"
                   onClick={() => handleTabClick('dashboard')}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#3B2F2F] transition-colors hover:bg-[#FFF4DB]"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#092B67] transition-colors hover:bg-[#F1F7FF]"
                 >
-                  <LayoutDashboard className="h-4 w-4 text-[#F28B55]" />
+                  <LayoutDashboard className="h-4 w-4 text-[#1261C9]" />
                   <span>My Dashboard</span>
                 </button>
                 <button
@@ -194,22 +194,22 @@ export function Header({
                     setDropdownOpen(false);
                     onOpenProfile();
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#3B2F2F] transition-colors hover:bg-[#EEF8F4]"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#092B67] transition-colors hover:bg-[#F1F7FF]"
                 >
-                  <User className="h-4 w-4 text-[#4F988F]" />
+                  <User className="h-4 w-4 text-[#168FE5]" />
                   <span>My Profile</span>
                 </button>
                 <button
                   type="button"
                   role="menuitem"
                   onClick={() => handleTabClick('settings')}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#3B2F2F] transition-colors hover:bg-[#EEF7FC]"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#092B67] transition-colors hover:bg-[#F1F7FF]"
                 >
-                  <Settings className="h-4 w-4 text-[#437596]" />
+                  <Settings className="h-4 w-4 text-[#16B9E8]" />
                   <span>Settings</span>
                 </button>
 
-                <div className="my-1.5 border-t border-[#EADBC8]/70" />
+                <div className="my-1.5 border-t border-[#E6EEF8]" />
 
                 {firebaseUser ? (
                   <button
@@ -220,7 +220,7 @@ export function Header({
                       await logout();
                       onNavigateTab('home');
                     }}
-                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#C2410C] transition-colors hover:bg-[#FEF3EC]"
+                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#B91C1C] transition-colors hover:bg-[#FEF2F2]"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Log Out</span>
@@ -233,7 +233,7 @@ export function Header({
                       setDropdownOpen(false);
                       onOpenAccount();
                     }}
-                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#265147] transition-colors hover:bg-[#EEF8F4]"
+                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#1261C9] transition-colors hover:bg-[#F1F7FF]"
                   >
                     <LogIn className="h-4 w-4" />
                     <span>Sign In / Register</span>
@@ -248,7 +248,7 @@ export function Header({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#EADBC8] bg-[#FFF4DB] text-[#3B2F2F] md:hidden"
+            className="btn-liquid-icon md:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -259,7 +259,7 @@ export function Header({
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#EADBC8]/70 bg-[#FFF9EF] px-4 py-3 md:hidden"
+          className="border-t border-[#1261C9]/15 bg-[#F1F7FF] px-4 py-3 md:hidden"
         >
           <div className="grid grid-cols-2 gap-2">
             {NAV_ITEMS.map(({ id, label, Icon }) => {
@@ -270,14 +270,14 @@ export function Header({
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleTabClick(id)}
-                  className={`flex cursor-pointer items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-bold transition-all ${
+                  className={
                     isActive
-                      ? 'bg-[#FFF4DB] text-[#3B2F2F] ring-2 ring-[#FFD978]'
-                      : 'border border-[#EADBC8]/70 bg-white text-[#6E5D57]'
-                  }`}
+                      ? 'btn-liquid-primary btn-liquid-sm justify-start'
+                      : 'btn-liquid-secondary btn-liquid-sm justify-start'
+                  }
                 >
                   <Icon
-                    className={`h-4 w-4 ${isActive ? 'text-[#F28B55]' : 'text-[#8C7B75]'}`}
+                    className={`h-4 w-4 ${isActive ? 'text-[#FFC629]' : 'text-[#1261C9]'}`}
                   />
                   <span>{label}</span>
                 </button>

@@ -42,14 +42,12 @@ export function SettingsView({ onOpenAccount, focusProfile }: SettingsViewProps)
   const [selectedAvatar, setSelectedAvatar] = useState(displayAvatar);
   const [avatarTab, setAvatarTab] = useState<AvatarTabId>('all');
 
-  // Upload & Crop state
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [rawImageSrc, setRawImageSrc] = useState<string | null>(null);
   const [cropZoom, setCropZoom] = useState(1);
   const [cropOffsetX, setCropOffsetX] = useState(0);
   const [cropOffsetY, setCropOffsetY] = useState(0);
 
-  // Feedback state
   const [saving, setSaving] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -132,7 +130,6 @@ export function SettingsView({ onOpenAccount, focusProfile }: SettingsViewProps)
     ctx.fillRect(0, 0, size, size);
     ctx.drawImage(img, dx, dy, drawW, drawH);
 
-    // Export compact JPEG (well under 200 KB Firestore limit)
     const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
     setSelectedAvatar(dataUrl);
     setRawImageSrc(null);
@@ -188,331 +185,334 @@ export function SettingsView({ onOpenAccount, focusProfile }: SettingsViewProps)
   const avatarIsPhoto = isCustomPhotoAvatar(selectedAvatar);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-8">
-        <span className="inline-flex items-center rounded-full bg-[#EEF7FC] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#437596] uppercase">
-          Account & Preferences
-        </span>
-        <h1 className="mt-2 font-display text-3xl font-bold text-[#3B2F2F] sm:text-4xl">
-          Settings
-        </h1>
-        <p className="mt-1 text-sm font-medium text-[#6E5D57]">
-          Personalize your learning identity, avatar, and account settings.
-        </p>
-      </div>
-
-      {/* Dedicated My Profile Section */}
-      <section
-        id="my-profile"
-        ref={profileSectionRef}
-        className="storybook-shadow scroll-mt-24 rounded-[32px] border-2 border-[#EADBC8] bg-white p-6 sm:p-8"
-      >
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#EADBC8]/70 pb-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFF4DB]">
-              <User className="h-5 w-5 text-[#F28B55]" />
-            </div>
-            <div>
-              <h2 className="font-display text-2xl font-bold text-[#3B2F2F]">My Profile</h2>
-              <p className="text-xs font-semibold text-[#6E5D57]">
-                Your name and avatar appear in the navigation bar and dashboard.
-              </p>
-            </div>
-          </div>
-
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF8F4] px-3 py-1 text-xs font-bold text-[#265147]">
-            <Cloud className="h-3.5 w-3.5 text-[#4F988F]" />
-            <span>{firebaseUser ? 'Cloud Sync Active' : 'Saved Locally'}</span>
+    <div className="min-h-screen bg-[#F1F7FF]">
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <span className="inline-flex items-center rounded-full bg-[#1261C9]/10 px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#1261C9] uppercase">
+            Account & Preferences
           </span>
-        </div>
-
-        {errorMsg && (
-          <div className="mb-5 rounded-2xl border border-[#E98779] bg-[#FDF1EF] px-4 py-3 text-sm font-bold text-[#8A3B31]">
-            {errorMsg}
-          </div>
-        )}
-        {successMsg && (
-          <div className="mb-5 flex items-center gap-2 rounded-2xl border border-[#B9DED1] bg-[#EEF8F4] px-4 py-3 text-sm font-bold text-[#265147]">
-            <Check className="h-4 w-4 shrink-0 text-[#4F988F]" />
-            <span>{successMsg}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSave} className="space-y-8">
-          {/* A. Profile Name + Current Preview */}
-          <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
-            <div className="relative mx-auto h-28 w-28 shrink-0 overflow-hidden rounded-full border-4 border-[#FFD978] bg-[#FFF4DB] shadow-md sm:mx-0">
-              <img
-                src={selectedAvatar}
-                alt="Selected profile avatar preview"
-                className={`h-full w-full ${avatarIsPhoto ? 'object-cover' : 'object-contain p-1.5'}`}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label
-                htmlFor="profile-display-name"
-                className="block text-sm font-extrabold text-[#3B2F2F]"
-              >
-                Display Name
-              </label>
-              <input
-                id="profile-display-name"
-                type="text"
-                required
-                maxLength={80}
-                value={nameInput}
-                onChange={(e) => setNameInput(e.target.value)}
-                placeholder="Enter your display name"
-                className="w-full rounded-2xl border-2 border-[#EADBC8] bg-[#FFF9EF] px-4 py-3 font-semibold text-[#3B2F2F] outline-none focus:border-[#76BDB5]"
-              />
-              <p className="text-xs font-medium text-[#8C7B75]">
-                Currently shown as <strong>{displayName}</strong>
-                {activeStudent ? ' (Active Student Profile)' : ''}.
-              </p>
-            </div>
-          </div>
-
-          {/* C. Upload Profile Photograph */}
-          <div className="rounded-3xl border-2 border-dashed border-[#B9DED1] bg-[#EEF8F4]/55 p-5">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
-                  <Camera className="h-5 w-5 text-[#4F988F]" />
-                </div>
-                <div>
-                  <h3 className="font-display text-base font-bold text-[#3B2F2F]">
-                    Upload Personal Photo
-                  </h3>
-                  <p className="text-xs font-semibold text-[#6E5D57]">
-                    JPG, JPEG, PNG, or WEBP (max 2 MB). Crop before saving.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#76BDB5] px-4 py-2 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#5FA89F]"
-                >
-                  <ImagePlus className="h-4 w-4" />
-                  <span>{avatarIsPhoto ? 'Replace Photo' : 'Upload Photo'}</span>
-                </button>
-                {(avatarIsPhoto || rawImageSrc) && (
-                  <button
-                    type="button"
-                    onClick={handleRemovePhoto}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E98779] bg-white px-4 py-2 text-xs font-extrabold text-[#B54B3E] hover:bg-[#FDF1EF]"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                    <span>Remove</span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Interactive Crop & Zoom Editor */}
-            {rawImageSrc && (
-              <div className="mt-5 grid gap-5 rounded-2xl border border-[#EADBC8] bg-white p-4 sm:grid-cols-[auto_1fr] sm:items-center">
-                <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-full border-4 border-[#FFD978] bg-[#FFF9EF] shadow-inner">
-                  <img
-                    src={rawImageSrc}
-                    alt="Crop preview"
-                    style={{
-                      transform: `translate(${cropOffsetX}px, ${cropOffsetY}px) scale(${cropZoom})`,
-                      transformOrigin: 'center center',
-                    }}
-                    className="h-full w-full object-cover select-none"
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <div>
-                    <label className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#3B2F2F]">
-                      <ZoomIn className="h-3.5 w-3.5 text-[#F28B55]" />
-                      Zoom ({cropZoom.toFixed(1)}×)
-                    </label>
-                    <input
-                      type="range"
-                      min={1}
-                      max={3}
-                      step={0.05}
-                      value={cropZoom}
-                      onChange={(e) => setCropZoom(Number(e.target.value))}
-                      className="w-full accent-[#F28B55]"
-                    />
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-1 block text-xs font-bold text-[#6E5D57]">
-                        Horizontal Position
-                      </label>
-                      <input
-                        type="range"
-                        min={-80}
-                        max={80}
-                        step={2}
-                        value={cropOffsetX}
-                        onChange={(e) => setCropOffsetX(Number(e.target.value))}
-                        className="w-full accent-[#76BDB5]"
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-bold text-[#6E5D57]">
-                        Vertical Position
-                      </label>
-                      <input
-                        type="range"
-                        min={-80}
-                        max={80}
-                        step={2}
-                        value={cropOffsetY}
-                        onChange={(e) => setCropOffsetY(Number(e.target.value))}
-                        className="w-full accent-[#76BDB5]"
-                      />
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        applyCroppedPhoto().catch((err) =>
-                          setErrorMsg(err instanceof Error ? err.message : 'Crop failed.')
-                        );
-                      }}
-                      className="cursor-pointer rounded-full bg-[#F28B55] px-5 py-2 text-xs font-extrabold text-white"
-                    >
-                      Use Cropped Photo
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRawImageSrc(null)}
-                      className="cursor-pointer rounded-full border border-[#EADBC8] bg-[#FFF9EF] px-4 py-2 text-xs font-bold text-[#6E5D57]"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* B. Predefined Avatar Collection */}
-          <div>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-display text-lg font-bold text-[#3B2F2F]">
-                Or Choose an Illustrated Avatar
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {AVATAR_TABS.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setAvatarTab(t.id)}
-                    className={`cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors ${
-                      avatarTab === t.id
-                        ? 'bg-[#FFF4DB] text-[#3B2F2F] ring-2 ring-[#FFD978]'
-                        : 'bg-[#FFF9EF] text-[#6E5D57] hover:bg-[#FFF4DB]/60'
-                    }`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
-              {filteredAvatars.map((avatar) => {
-                const active = selectedAvatar === avatar.url;
-                return (
-                  <button
-                    key={avatar.id}
-                    type="button"
-                    onClick={() => {
-                      setRawImageSrc(null);
-                      setSelectedAvatar(avatar.url);
-                      setSuccessMsg(null);
-                    }}
-                    className={`relative flex cursor-pointer flex-col items-center rounded-2xl border-2 p-2.5 transition-all hover:-translate-y-0.5 ${
-                      active
-                        ? 'border-[#F28B55] bg-[#FFF4DB] shadow-md'
-                        : 'border-[#EADBC8]/80 bg-[#FFF9EF] hover:border-[#FFD978]'
-                    }`}
-                  >
-                    {active && (
-                      <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#F28B55] text-white shadow-sm">
-                        <Check className="h-3 w-3" />
-                      </span>
-                    )}
-                    <div className="h-14 w-14 overflow-hidden rounded-full bg-white p-1 shadow-sm">
-                      <img
-                        src={avatar.url}
-                        alt={avatar.label}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                    <span className="mt-1.5 text-[11px] font-bold text-[#3B2F2F]">
-                      {avatar.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#EADBC8]/70 pt-5">
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F28B55] px-7 py-3 font-display text-base font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#E07943] disabled:opacity-60"
-            >
-              {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              <span>{saving ? 'Saving...' : 'Save Changes'}</span>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      {/* Account Management Card */}
-      <section className="storybook-card-shadow mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] border-2 border-[#EADBC8] bg-[#FFF4DB]/60 p-6">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#3B2F2F]">Account & Family Access</h2>
-          <p className="text-sm font-medium text-[#6E5D57]">
-            {firebaseUser
-              ? `Signed in as ${firebaseUser.email || displayName}${profile?.role ? ` (${profile.role})` : ''}.`
-              : 'Sign in with a parent or teacher account to sync profiles across devices.'}
+          <h1 className="mt-2 font-display text-3xl font-extrabold text-[#092B67] sm:text-4xl">
+            Settings
+          </h1>
+          <p className="mt-1 text-sm font-medium text-[#4A6082]">
+            Personalize your learning identity, avatar, and account settings.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
-          <button
-            type="button"
-            onClick={onOpenAccount}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#76BDB5] px-5 py-2.5 text-sm font-bold text-white"
-          >
-            <LogIn className="h-4 w-4" />
-            <span>{firebaseUser ? 'Open Account Portal' : 'Sign In / Register'}</span>
-          </button>
-          {firebaseUser && (
+        {/* Dedicated My Profile Section */}
+        <section
+          id="my-profile"
+          ref={profileSectionRef}
+          className="storybook-shadow scroll-mt-24 rounded-[32px] border border-[#1261C9]/15 bg-white p-6 sm:p-8"
+        >
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EEF8] pb-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F1FF]">
+                <User className="h-5 w-5 text-[#1261C9]" />
+              </div>
+              <div>
+                <h2 className="font-display text-2xl font-extrabold text-[#092B67]">My Profile</h2>
+                <p className="text-xs font-semibold text-[#5A6E8C]">
+                  Your name and avatar appear in the navigation bar and dashboard.
+                </p>
+              </div>
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16B9E8]/15 px-3 py-1 text-xs font-extrabold text-[#092B67]">
+              <Cloud className="h-3.5 w-3.5 text-[#1261C9]" />
+              <span>{firebaseUser ? 'Cloud Sync Active' : 'Saved Locally'}</span>
+            </span>
+          </div>
+
+          {errorMsg && (
+            <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">
+              {errorMsg}
+            </div>
+          )}
+          {successMsg && (
+            <div className="mb-5 flex items-center gap-2 rounded-2xl border border-[#16B9E8]/40 bg-[#E6F7FF] px-4 py-3 text-sm font-bold text-[#092B67]">
+              <Check className="h-4 w-4 shrink-0 text-[#1261C9]" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSave} className="space-y-8">
+            {/* A. Profile Name + Current Preview */}
+            <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
+              <div className="relative mx-auto h-28 w-28 shrink-0 overflow-hidden rounded-full border-4 border-[#FFC629] bg-[#F1F7FF] shadow-md sm:mx-0">
+                <img
+                  src={selectedAvatar}
+                  alt="Selected profile avatar preview"
+                  className={`h-full w-full ${avatarIsPhoto ? 'object-cover' : 'object-contain p-1.5'}`}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="profile-display-name"
+                  className="block text-sm font-extrabold text-[#092B67]"
+                >
+                  Display Name
+                </label>
+                <input
+                  id="profile-display-name"
+                  type="text"
+                  required
+                  maxLength={80}
+                  value={nameInput}
+                  onChange={(e) => setNameInput(e.target.value)}
+                  placeholder="Enter your display name"
+                  className="w-full rounded-2xl border-2 border-[#1261C9]/15 bg-[#F1F7FF] px-4 py-3 font-semibold text-[#092B67] outline-none focus:border-[#168FE5]"
+                />
+                <p className="text-xs font-medium text-[#5A6E8C]">
+                  Currently shown as <strong className="text-[#092B67]">{displayName}</strong>
+                  {activeStudent ? ' (Active Student Profile)' : ''}.
+                </p>
+              </div>
+            </div>
+
+            {/* C. Upload Profile Photograph */}
+            <div className="rounded-3xl border-2 border-dashed border-[#168FE5]/35 bg-[#F1F7FF]/75 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
+                    <Camera className="h-5 w-5 text-[#1261C9]" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-base font-extrabold text-[#092B67]">
+                      Upload Personal Photo
+                    </h3>
+                    <p className="text-xs font-semibold text-[#5A6E8C]">
+                      JPG, JPEG, PNG, or WEBP (max 2 MB). Crop before saving.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="btn-liquid-primary btn-liquid-sm"
+                  >
+                    <ImagePlus className="h-4 w-4" />
+                    <span>{avatarIsPhoto ? 'Replace Photo' : 'Upload Photo'}</span>
+                  </button>
+                  {(avatarIsPhoto || rawImageSrc) && (
+                    <button
+                      type="button"
+                      onClick={handleRemovePhoto}
+                      className="btn-liquid-outline btn-liquid-sm !border-red-200 !text-red-600 hover:!bg-red-50"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>Remove</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {rawImageSrc && (
+                <div className="mt-5 grid gap-5 rounded-2xl border border-[#1261C9]/15 bg-white p-4 sm:grid-cols-[auto_1fr] sm:items-center">
+                  <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-full border-4 border-[#FFC629] bg-[#F1F7FF] shadow-inner">
+                    <img
+                      src={rawImageSrc}
+                      alt="Crop preview"
+                      style={{
+                        transform: `translate(${cropOffsetX}px, ${cropOffsetY}px) scale(${cropZoom})`,
+                        transformOrigin: 'center center',
+                      }}
+                      className="h-full w-full object-cover select-none"
+                    />
+                  </div>
+
+                  <div className="space-y-3">
+                    <div>
+                      <label className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#092B67]">
+                        <ZoomIn className="h-3.5 w-3.5 text-[#1261C9]" />
+                        Zoom ({cropZoom.toFixed(1)}×)
+                      </label>
+                      <input
+                        type="range"
+                        min={1}
+                        max={3}
+                        step={0.05}
+                        value={cropZoom}
+                        onChange={(e) => setCropZoom(Number(e.target.value))}
+                        className="w-full accent-[#1261C9]"
+                      />
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="mb-1 block text-xs font-bold text-[#5A6E8C]">
+                          Horizontal Position
+                        </label>
+                        <input
+                          type="range"
+                          min={-80}
+                          max={80}
+                          step={2}
+                          value={cropOffsetX}
+                          onChange={(e) => setCropOffsetX(Number(e.target.value))}
+                          className="w-full accent-[#168FE5]"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-xs font-bold text-[#5A6E8C]">
+                          Vertical Position
+                        </label>
+                        <input
+                          type="range"
+                          min={-80}
+                          max={80}
+                          step={2}
+                          value={cropOffsetY}
+                          onChange={(e) => setCropOffsetY(Number(e.target.value))}
+                          className="w-full accent-[#168FE5]"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          applyCroppedPhoto().catch((err) =>
+                            setErrorMsg(err instanceof Error ? err.message : 'Crop failed.')
+                          );
+                        }}
+                        className="btn-liquid-primary btn-liquid-sm"
+                      >
+                        Use Cropped Photo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setRawImageSrc(null)}
+                        className="btn-liquid-secondary btn-liquid-sm"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* B. Predefined Avatar Collection */}
+            <div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-display text-lg font-extrabold text-[#092B67]">
+                  Or Choose an Illustrated Avatar
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {AVATAR_TABS.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setAvatarTab(t.id)}
+                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-extrabold transition-colors ${
+                        avatarTab === t.id
+                          ? 'bg-[#1261C9] text-white shadow-xs'
+                          : 'bg-[#F1F7FF] text-[#092B67]/80 hover:bg-[#E6F1FF]'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
+                {filteredAvatars.map((avatar) => {
+                  const active = selectedAvatar === avatar.url;
+                  return (
+                    <button
+                      key={avatar.id}
+                      type="button"
+                      onClick={() => {
+                        setRawImageSrc(null);
+                        setSelectedAvatar(avatar.url);
+                        setSuccessMsg(null);
+                      }}
+                      className={`relative flex cursor-pointer flex-col items-center rounded-2xl border-2 p-2.5 transition-all hover:-translate-y-0.5 ${
+                        active
+                          ? 'border-[#1261C9] bg-[#E6F1FF] shadow-md ring-2 ring-[#FFC629]'
+                          : 'border-[#1261C9]/12 bg-[#F1F7FF]/60 hover:border-[#168FE5]/50'
+                      }`}
+                    >
+                      {active && (
+                        <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#FFC629] text-[#092B67] shadow-sm">
+                          <Check className="h-3 w-3 stroke-[3]" />
+                        </span>
+                      )}
+                      <div className="h-14 w-14 overflow-hidden rounded-full bg-white p-1 shadow-sm">
+                        <img
+                          src={avatar.url}
+                          alt={avatar.label}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <span className="mt-1.5 text-[11px] font-bold text-[#092B67]">
+                        {avatar.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#E6EEF8] pt-5">
+              <button
+                type="submit"
+                disabled={saving}
+                className="btn-liquid-primary px-8 py-3"
+              >
+                {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+                <span>{saving ? 'Saving...' : 'Save Changes'}</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        {/* Account Management Card */}
+        <section className="storybook-card-shadow mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] border border-[#1261C9]/15 bg-white p-6">
+          <div>
+            <h2 className="font-display text-lg font-extrabold text-[#092B67]">
+              Account & Family Access
+            </h2>
+            <p className="text-sm font-medium text-[#5A6E8C]">
+              {firebaseUser
+                ? `Signed in as ${firebaseUser.email || displayName}${profile?.role ? ` (${profile.role})` : ''}.`
+                : 'Sign in with a parent or teacher account to sync profiles across devices.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
-              onClick={logout}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#EADBC8] bg-white px-5 py-2.5 text-sm font-bold text-[#3B2F2F]"
+              onClick={onOpenAccount}
+              className="btn-liquid-primary btn-liquid-sm"
             >
-              <LogOut className="h-4 w-4" />
-              <span>Log Out</span>
+              <LogIn className="h-4 w-4" />
+              <span>{firebaseUser ? 'Open Account Portal' : 'Sign In / Register'}</span>
             </button>
-          )}
-        </div>
-      </section>
+            {firebaseUser && (
+              <button
+                type="button"
+                onClick={logout}
+                className="btn-liquid-secondary btn-liquid-sm"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>Log Out</span>
+              </button>
+            )}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

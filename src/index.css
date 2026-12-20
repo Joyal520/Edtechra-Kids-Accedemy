@@ -101,9 +101,272 @@
 }
 
 .storybook-shadow {
-  box-shadow: 0 12px 32px -8px rgba(105, 82, 66, 0.12), 0 4px 12px -2px rgba(105, 82, 66, 0.06);
+  box-shadow: 0 14px 36px -10px rgba(9, 43, 103, 0.12), 0 4px 12px -2px rgba(9, 43, 103, 0.05);
 }
 
 .storybook-card-shadow {
-  box-shadow: 0 10px 26px -6px rgba(105, 82, 66, 0.1), 0 2px 8px -2px rgba(105, 82, 66, 0.05);
+  box-shadow: 0 10px 26px -8px rgba(9, 43, 103, 0.09), 0 2px 8px -2px rgba(9, 43, 103, 0.04);
+}
+
+/* ==========================================================================
+   EdTechra Liquid Button Design System
+   Soft, glossy, tactile droplet-inspired buttons shared across the app.
+   ========================================================================== */
+@layer components {
+  .btn-liquid-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .btn-liquid-base:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(22, 185, 232, 0.55);
+  }
+
+  .btn-liquid-base:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none !important;
+    filter: saturate(0.4);
+  }
+
+  /* 1. Primary Liquid Button — Royal Blue gradient + subtle top sheen */
+  .btn-liquid-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.7rem 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #FFFFFF;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(180deg, #1E8FFF 0%, #1261C9 60%, #0D4FA8 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -2px 4px rgba(9, 43, 103, 0.22),
+      0 10px 22px -6px rgba(18, 97, 201, 0.45),
+      0 3px 6px -2px rgba(9, 43, 103, 0.12);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms ease;
+  }
+
+  .btn-liquid-primary::before {
+    content: "";
+    position: absolute;
+    inset: 1px 8% 52% 8%;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  .btn-liquid-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -2px 4px rgba(9, 43, 103, 0.2),
+      0 14px 28px -6px rgba(18, 97, 201, 0.52),
+      0 4px 10px -2px rgba(9, 43, 103, 0.16);
+  }
+
+  .btn-liquid-primary:active:not(:disabled) {
+    transform: translateY(0px) scale(0.975);
+    filter: brightness(0.98);
+  }
+
+  .btn-liquid-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(22, 185, 232, 0.5);
+  }
+
+  .btn-liquid-primary:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    filter: grayscale(0.35);
+    transform: none;
+  }
+
+  /* 2. Secondary Liquid Button — Crisp white/ice tint with soft blue border */
+  .btn-liquid-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.65rem 1.35rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #092B67;
+    cursor: pointer;
+    user-select: none;
+    border: 1.5px solid rgba(18, 97, 201, 0.22);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 6px 16px -6px rgba(9, 43, 103, 0.12);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .btn-liquid-secondary:hover:not(:disabled) {
+    border-color: rgba(22, 143, 229, 0.5);
+    background: linear-gradient(180deg, #FFFFFF 0%, #E6F2FF 100%);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 10px 20px -6px rgba(18, 97, 201, 0.2);
+  }
+
+  .btn-liquid-secondary:active:not(:disabled) {
+    transform: translateY(0px) scale(0.975);
+  }
+
+  .btn-liquid-secondary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(22, 185, 232, 0.45);
+  }
+
+  /* 3. Gold Action Button — Warm golden gradient with navy text */
+  .btn-liquid-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 9999px;
+    padding: 0.78rem 1.8rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    color: #092B67;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(180deg, #FFDD66 0%, #FFC629 58%, #F2B10E 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -2px 4px rgba(180, 120, 0, 0.18),
+      0 12px 26px -6px rgba(255, 198, 41, 0.52),
+      0 3px 8px -2px rgba(9, 43, 103, 0.16);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms ease;
+  }
+
+  .btn-liquid-gold::before {
+    content: "";
+    position: absolute;
+    inset: 1px 8% 52% 8%;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  .btn-liquid-gold:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 16px 32px -6px rgba(255, 198, 41, 0.62),
+      0 5px 12px -2px rgba(9, 43, 103, 0.18);
+  }
+
+  .btn-liquid-gold:active:not(:disabled) {
+    transform: translateY(0px) scale(0.975);
+  }
+
+  .btn-liquid-gold:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7);
+  }
+
+  /* 4. Outline Button */
+  .btn-liquid-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    padding: 0.62rem 1.3rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #1261C9;
+    cursor: pointer;
+    border: 1.5px solid rgba(18, 97, 201, 0.35);
+    background: rgba(255, 255, 255, 0.85);
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .btn-liquid-outline:hover:not(:disabled) {
+    border-color: #1261C9;
+    background: #F1F7FF;
+    transform: translateY(-1px);
+  }
+
+  .btn-liquid-outline:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+
+  /* 5. Icon Button */
+  .btn-liquid-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    color: #092B67;
+    cursor: pointer;
+    border: 1.5px solid rgba(18, 97, 201, 0.18);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 100%);
+    box-shadow: 0 4px 12px -4px rgba(9, 43, 103, 0.14);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .btn-liquid-icon:hover:not(:disabled) {
+    border-color: rgba(22, 143, 229, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-liquid-icon:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  /* 6. Small Action Button */
+  .btn-liquid-sm {
+    padding: 0.45rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
 }

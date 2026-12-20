@@ -269,7 +269,7 @@ export const Stage2WordLesson: React.FC<Stage2WordLessonProps> = ({
           <button
             type="button"
             onClick={onBackToGroups}
-            className="shrink-0 cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1261C9] hover:bg-[#092B67] active:scale-95 text-white font-extrabold text-sm shadow-sm transition"
+            className="btn-liquid-primary btn-liquid-sm shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back</span>
@@ -402,7 +402,7 @@ export const Stage2WordLesson: React.FC<Stage2WordLessonProps> = ({
             type="button"
             onClick={handleListenWord}
             aria-label="Listen to full word"
-            className="cursor-pointer inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-[#1261C9]/25 bg-white hover:bg-[#F1F7FF] active:scale-95 text-[#1261C9] font-extrabold text-base transition"
+            className="btn-liquid-outline px-6 py-3.5 text-base"
           >
             <Volume2 className="w-5 h-5" />
             <span>Listen</span>
@@ -413,7 +413,7 @@ export const Stage2WordLesson: React.FC<Stage2WordLessonProps> = ({
               type="button"
               disabled={!allWordsDone}
               onClick={() => setShowGroupSummary(true)}
-              className="cursor-pointer inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1261C9] hover:bg-[#092B67] disabled:bg-slate-200 disabled:text-slate-400 active:scale-95 text-white font-extrabold text-base shadow-md transition"
+              className="btn-liquid-primary px-8 py-3.5 text-base"
             >
               <span>{allWordsDone ? completeButtonLabel : `Blend all ${words.length} words`}</span>
               {allWordsDone && <ArrowRight className="w-5 h-5" />}
@@ -422,7 +422,7 @@ export const Stage2WordLesson: React.FC<Stage2WordLessonProps> = ({
             <button
               type="button"
               onClick={() => setWordIdx((i) => i + 1)}
-              className="cursor-pointer inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1261C9] hover:bg-[#092B67] active:scale-95 text-white font-extrabold text-base shadow-md transition"
+              className="btn-liquid-primary px-8 py-3.5 text-base"
             >
               <span>Next Word</span>
               <ArrowRight className="w-5 h-5" />

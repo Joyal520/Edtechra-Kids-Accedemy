@@ -142,7 +142,7 @@ export function HeroSection({ hero, onExploreClick, onFeatureSelect }: HeroSecti
                 <button
                   type="button"
                   onClick={onExploreClick}
-                  className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#FFC629] px-8 py-4 font-display text-lg font-extrabold text-[#092B67] shadow-[0_12px_28px_-6px_rgba(255,198,41,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFD24D] focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60 sm:px-9 sm:text-xl"
+                  className="btn-liquid-gold group px-8 py-4 text-lg sm:px-9 sm:text-xl"
                 >
                   <Play className="h-5 w-5 fill-[#092B67]" />
                   <span>Start Learning</span>

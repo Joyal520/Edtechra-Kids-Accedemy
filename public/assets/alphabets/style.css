@@ -1,28 +1,28 @@
 /* EdTechra Kids Academy — Alphabet Adventure Visual System
    Warm ivory & cream storybook aesthetic, dark chocolate ink, soft teal & coral accents. */
 :root {
-  --paper: #FFF9EF;
-  --cream: #FFF4DB;
+  --paper: #F1F7FF;
+  --cream: #E6F1FF;
   --card: #FFFFFF;
-  --ink: #3B2F2F;
-  --ink2: #6E5D57;
-  --line: #EADBC8;
-  --line2: #DEC8AF;
-  --blue: #F28B55;
-  --blued: #D46C38;
-  --teal: #76BDB5;
-  --teald: #4F988F;
-  --mint: #EEF8F4;
-  --yellow: #FFD978;
-  --good: #6BA876;
-  --goodd: #4A8254;
-  --goodl: #EEF8F4;
-  --warn: #E0AE3B;
-  --bad: #E06D6D;
+  --ink: #092B67;
+  --ink2: #4A6082;
+  --line: #CFE0F7;
+  --line2: #B3CEF2;
+  --blue: #1261C9;
+  --blued: #092B67;
+  --teal: #168FE5;
+  --teald: #1261C9;
+  --mint: #E6F7FF;
+  --yellow: #FFC629;
+  --good: #1D9E57;
+  --goodd: #147A42;
+  --goodl: #E5F7EC;
+  --warn: #E0A800;
+  --bad: #DC2626;
   --r: 24px;
-  --sh: 0 12px 30px -8px rgba(105, 82, 66, 0.12), 0 4px 10px -2px rgba(105, 82, 66, 0.05);
-  --c: #76BDB5;
-  --cd: #4F988F;
+  --sh: 0 12px 30px -8px rgba(9, 43, 103, 0.12), 0 4px 10px -2px rgba(9, 43, 103, 0.05);
+  --c: #1261C9;
+  --cd: #092B67;
   color-scheme: light;
 }
 
