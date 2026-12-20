@@ -34,6 +34,7 @@ rules_version = '2';
 //     * Immutable for non-admins on update.
 //   - country: string (required, 1..100 chars) - Country name/code
 //   - phoneNumber: string (optional, 0..30 chars) - Contact phone (PII)
+//   - avatar: string (optional, 0..200000 chars) - Avatar URL, empty string, or cropped data URL (<=200 KB)
 //   - createdAt: timestamp (optional, immutable on update)
 //   - updatedAt: timestamp (optional)
 //
@@ -46,7 +47,7 @@ rules_version = '2';
 //   - preferredName: string (optional, 0..60 chars) - Student nickname
 //   - age: int (required, 5..10) - Student age
 //   - ageGroup: string (required, 'level-1' | 'level-2' | 'level-3')
-//   - avatar: string (required, 1..300 chars) - Avatar key/reference
+//   - avatar: string (required, 1..200000 chars) - Avatar key/URL or cropped data URL (<=200 KB)
 //   - preferredLanguage: string (optional, 0..30 chars)
 //   - loginIdentifier: string (required, 1..80 chars) - Child login username/code
 //   - pinHash: string (optional, 0..256 chars) - Salted hash ONLY (plain-text 'pin' FORBIDDEN)
@@ -249,7 +250,7 @@ service cloud.firestore {
     function isValidUser(data, userId) {
       return hasOnlyAllowedFields(data, [
                'uid', 'fullName', 'email', 'role', 'accountStatus',
-               'country', 'phoneNumber', 'createdAt', 'updatedAt'
+               'country', 'phoneNumber', 'avatar', 'createdAt', 'updatedAt'
              ]) &&
              hasRequiredFields(data, [
                'uid', 'fullName', 'email', 'role', 'accountStatus', 'country'
@@ -262,6 +263,7 @@ service cloud.firestore {
              data.accountStatus in ['active', 'pending_approval', 'suspended'] &&
              isValidString(data, 'country', 1, 100) &&
              isValidOptionalString(data, 'phoneNumber', 0, 30) &&
+             isValidOptionalString(data, 'avatar', 0, 200000) &&
              isValidOptionalTimestamp(data, 'createdAt') &&
              isValidOptionalTimestamp(data, 'updatedAt');
     }
@@ -285,7 +287,7 @@ service cloud.firestore {
              data.age >= 5 &&
              data.age <= 10 &&
              data.ageGroup in ['level-1', 'level-2', 'level-3'] &&
-             isValidString(data, 'avatar', 1, 300) &&
+             isValidString(data, 'avatar', 1, 200000) &&
              isValidOptionalString(data, 'preferredLanguage', 0, 30) &&
              isValidString(data, 'loginIdentifier', 1, 80) &&
              isValidOptionalString(data, 'pinHash', 0, 256) &&

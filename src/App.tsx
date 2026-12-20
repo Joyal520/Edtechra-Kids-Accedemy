@@ -5,11 +5,12 @@ import { fetchHomeContent, type HomeContentSource } from './firebase/firestore';
 import type { HomeContentData, LearningCategory } from './types/homepage';
 import type { EnglishCategoryId } from './data/englishData';
 import { useAuth } from './auth/AuthContext';
+import { createProfileForExistingUser } from './firebase/authService';
 import { AuthPortal } from './auth/AuthPortal';
 import { ParentDashboard } from './auth/ParentDashboard';
 import { TeacherDashboard } from './auth/TeacherDashboard';
 import { StudentDashboard } from './auth/StudentDashboard';
-import { Header } from './components/Header';
+import { Header, type NavTabId } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { CategoriesSection } from './components/CategoriesSection';
 import { ExploreWorldBanner } from './components/ExploreWorldBanner';
@@ -19,6 +20,9 @@ import { EnglishDashboard } from './components/EnglishDashboard';
 import { EmbeddedModuleView } from './components/EmbeddedModuleView';
 import { VocabularyView } from './components/VocabularyView';
 import { GrammarView } from './components/GrammarView';
+import { StudentHomeDashboard } from './components/StudentHomeDashboard';
+import { LearningLibraryView } from './components/LearningLibraryView';
+import { SettingsView } from './components/SettingsView';
 
 const PhonicsView = lazy(() =>
   import('./components/PhonicsView').then((mod) => ({ default: mod.PhonicsView }))
@@ -34,6 +38,8 @@ type AppRoute =
   | '/english/grammar'
   | '/english/stories'
   | '/mathematics'
+  | '/library'
+  | '/settings'
   | '/account'
   | '/dashboard';
 
@@ -48,6 +54,8 @@ function normalizeRoute(pathname: string): AppRoute {
     case '/english/grammar':
     case '/english/stories':
     case '/mathematics':
+    case '/library':
+    case '/settings':
     case '/account':
     case '/dashboard':
       return clean;
@@ -72,14 +80,42 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<LearningCategory | null>(null);
   const [profileNoticeOpen, setProfileNoticeOpen] = useState(false);
   const [infoTopic, setInfoTopic] = useState<'about' | 'contact' | 'privacy' | null>(null);
+  const [focusProfile, setFocusProfile] = useState(false);
 
   const navigate = (nextRoute: AppRoute) => {
+    setFocusProfile(false);
     if (nextRoute !== route) {
       window.history.pushState({}, '', nextRoute);
       setRoute(nextRoute);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleNavigateTab = (tab: NavTabId) => {
+    switch (tab) {
+      case 'home':
+        navigate('/');
+        break;
+      case 'dashboard':
+        navigate('/dashboard');
+        break;
+      case 'library':
+        navigate('/library');
+        break;
+      case 'settings':
+        navigate('/settings');
+        break;
+    }
+  };
+
+  const activeTab: NavTabId =
+    route === '/dashboard'
+      ? 'dashboard'
+      : route === '/settings'
+        ? 'settings'
+        : route === '/library' || route === '/english'
+          ? 'library'
+          : 'home';
 
   useEffect(() => {
     const onPopState = () => {
@@ -214,12 +250,6 @@ export function App() {
     );
   }
 
-  const profileLabel = activeStudent
-    ? activeStudent.preferredName || activeStudent.fullName
-    : profile?.fullName
-      ? profile.fullName.split(' ')[0]
-      : undefined;
-
   const renderAccountView = () => {
     if (authLoading) {
       return (
@@ -247,7 +277,7 @@ export function App() {
           onNavigate={navigate}
           onExitStudent={() => {
             setActiveStudent(null);
-            navigate('/dashboard');
+            navigate('/account');
           }}
         />
       );
@@ -310,14 +340,34 @@ export function App() {
             Finishing Account Setup
           </h1>
           <p className="mt-3 text-sm font-medium text-[#6E5D57]">
-            You are signed in as <strong>{firebaseUser.email}</strong>, but we could not load your
-            profile document yet.
+            You are signed in as <strong>{firebaseUser.email}</strong>. Choose your role to finish
+            setting up your profile document.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => refreshProfile()}
+              onClick={async () => {
+                await createProfileForExistingUser(firebaseUser, 'parent');
+                await refreshProfile();
+              }}
+              className="cursor-pointer rounded-full bg-[#F28B55] px-5 py-2.5 text-sm font-bold text-white"
+            >
+              Finish as Parent
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                await createProfileForExistingUser(firebaseUser, 'teacher');
+                await refreshProfile();
+              }}
               className="cursor-pointer rounded-full bg-[#76BDB5] px-5 py-2.5 text-sm font-bold text-white"
+            >
+              Finish as Teacher
+            </button>
+            <button
+              type="button"
+              onClick={() => refreshProfile()}
+              className="cursor-pointer rounded-full border-2 border-[#EADBC8] bg-[#FFF9EF] px-5 py-2.5 text-sm font-bold text-[#3B2F2F]"
             >
               Retry
             </button>
@@ -327,7 +377,7 @@ export function App() {
                 await logout();
                 navigate('/account');
               }}
-              className="cursor-pointer rounded-full border-2 border-[#EADBC8] bg-white px-5 py-2.5 text-sm font-bold text-[#3B2F2F]"
+              className="cursor-pointer rounded-full border-2 border-[#EADBC8] bg-white px-5 py-2.5 text-sm font-bold text-[#6E5D57]"
             >
               Sign Out
             </button>
@@ -345,16 +395,31 @@ export function App() {
       {content.visibility.showHeader && (
         <Header
           appName={content.appName}
-          profileLabel={profileLabel}
-          onHomeClick={() => navigate('/')}
-          onProfileClick={() => navigate('/account')}
-          onInfoLinkClick={(topic) => setInfoTopic(topic)}
+          activeTab={activeTab}
+          onNavigateTab={handleNavigateTab}
+          onOpenProfile={() => {
+            setFocusProfile(true);
+            if (route !== '/settings') {
+              window.history.pushState({}, '', '/settings');
+              setRoute('/settings');
+            }
+          }}
+          onOpenAccount={() => navigate('/account')}
         />
       )}
 
       <main className="flex-1">
-        {route === '/account' || route === '/dashboard' ? (
+        {route === '/account' ? (
           renderAccountView()
+        ) : route === '/dashboard' ? (
+          <StudentHomeDashboard onNavigate={navigate} />
+        ) : route === '/library' ? (
+          <LearningLibraryView onNavigate={navigate} />
+        ) : route === '/settings' ? (
+          <SettingsView
+            focusProfile={focusProfile}
+            onOpenAccount={() => navigate('/account')}
+          />
         ) : route === '/english' ? (
           <EnglishDashboard
             onBackHome={() => navigate('/')}

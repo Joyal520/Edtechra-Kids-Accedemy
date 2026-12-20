@@ -46,6 +46,7 @@ export interface UserDocument {
   accountStatus: AccountStatus;
   country: string;
   phoneNumber?: string;
+  avatar?: string;
   createdAt?: unknown;
   updatedAt?: unknown;
 }

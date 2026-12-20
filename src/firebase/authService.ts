@@ -15,6 +15,7 @@ import {
   getDoc,
   serverTimestamp,
   setDoc,
+  updateDoc,
   writeBatch,
 } from 'firebase/firestore';
 import { auth, db } from './config';
@@ -62,7 +63,8 @@ export async function registerParent(input: ParentSignupInput): Promise<UserDocu
 
   try {
     await updateProfile(user, { displayName: input.fullName.trim() });
-    const userDoc: Omit<UserDocument, 'uid'> = {
+    const userDoc: UserDocument = {
+      uid: user.uid,
       fullName: input.fullName.trim(),
       email: input.email.trim().toLowerCase(),
       role: 'parent',
@@ -74,7 +76,7 @@ export async function registerParent(input: ParentSignupInput): Promise<UserDocu
     };
     await setDoc(doc(fbDb, 'users', user.uid), userDoc);
     await sendEmailVerification(user).catch(() => {});
-    return { uid: user.uid, ...userDoc };
+    return userDoc;
   } catch (err) {
     // Cleanup auth account so failed Firestore write never leaves orphan state
     await deleteUser(user).catch(() => {});
@@ -91,7 +93,8 @@ export async function registerTeacher(input: TeacherSignupInput): Promise<UserDo
     await updateProfile(user, { displayName: input.fullName.trim() });
     const batch = writeBatch(fbDb);
 
-    const userDoc: Omit<UserDocument, 'uid'> = {
+    const userDoc: UserDocument = {
+      uid: user.uid,
       fullName: input.fullName.trim(),
       email: input.email.trim().toLowerCase(),
       role: 'teacher',
@@ -115,13 +118,15 @@ export async function registerTeacher(input: TeacherSignupInput): Promise<UserDo
     });
     batch.set(doc(fbDb, 'teacherApplications', user.uid), {
       userId: user.uid,
+      fullName: input.fullName.trim(),
+      email: input.email.trim().toLowerCase(),
       applicationStatus: 'pending_approval',
-      submittedAt: serverTimestamp(),
+      createdAt: serverTimestamp(),
     });
 
     await batch.commit();
     await sendEmailVerification(user).catch(() => {});
-    return { uid: user.uid, ...userDoc };
+    return userDoc;
   } catch (err) {
     await deleteUser(user).catch(() => {});
     throw err;
@@ -150,7 +155,8 @@ export async function registerTeacherWithGoogle(
   await updateProfile(user, { displayName }).catch(() => {});
 
   const batch = writeBatch(fbDb);
-  const userDoc: Omit<UserDocument, 'uid'> = {
+  const userDoc: UserDocument = {
+    uid: user.uid,
     fullName: displayName,
     email: (user.email || '').toLowerCase(),
     role: 'teacher',
@@ -174,12 +180,14 @@ export async function registerTeacherWithGoogle(
   });
   batch.set(doc(fbDb, 'teacherApplications', user.uid), {
     userId: user.uid,
+    fullName: displayName,
+    email: (user.email || '').toLowerCase(),
     applicationStatus: 'pending_approval',
-    submittedAt: serverTimestamp(),
+    createdAt: serverTimestamp(),
   });
 
   await batch.commit();
-  return { uid: user.uid, ...userDoc };
+  return userDoc;
 }
 
 export async function loginWithGoogle(roleForNewUser: 'parent' | 'teacher' = 'parent'): Promise<UserDocument> {
@@ -192,7 +200,8 @@ export async function loginWithGoogle(roleForNewUser: 'parent' | 'teacher' = 'pa
   const existing = await fetchUserProfile(user.uid);
   if (existing) return existing;
 
-  const userDoc: Omit<UserDocument, 'uid'> = {
+  const userDoc: UserDocument = {
+    uid: user.uid,
     fullName: user.displayName || 'EdTechra Member',
     email: (user.email || '').toLowerCase(),
     role: roleForNewUser,
@@ -203,7 +212,7 @@ export async function loginWithGoogle(roleForNewUser: 'parent' | 'teacher' = 'pa
   };
 
   await setDoc(doc(fbDb, 'users', user.uid), userDoc);
-  return { uid: user.uid, ...userDoc };
+  return userDoc;
 }
 
 export async function sendResetPassword(email: string): Promise<void> {
@@ -218,4 +227,89 @@ export async function resendVerificationEmail(user: User): Promise<void> {
 export async function signOutCurrentUser(): Promise<void> {
   if (!auth) return;
   await signOut(auth);
+}
+
+export async function updateUserProfileFields(
+  uid: string,
+  updates: { fullName?: string; avatar?: string }
+): Promise<void> {
+  const { auth: fbAuth, db: fbDb } = requireFirebase();
+  const payload: Record<string, unknown> = { updatedAt: serverTimestamp() };
+  if (typeof updates.fullName === 'string' && updates.fullName.trim()) {
+    payload.fullName = updates.fullName.trim().slice(0, 120);
+  }
+  if (typeof updates.avatar === 'string') {
+    payload.avatar = updates.avatar;
+  }
+  await updateDoc(doc(fbDb, 'users', uid), payload);
+  if (fbAuth.currentUser && typeof updates.fullName === 'string' && updates.fullName.trim()) {
+    await updateProfile(fbAuth.currentUser, { displayName: updates.fullName.trim() }).catch(() => {});
+  }
+}
+
+export async function updateStudentProfileFields(
+  studentId: string,
+  updates: { fullName?: string; preferredName?: string; avatar?: string }
+): Promise<void> {
+  const { db: fbDb } = requireFirebase();
+  const payload: Record<string, unknown> = { updatedAt: serverTimestamp() };
+  if (typeof updates.fullName === 'string' && updates.fullName.trim()) {
+    payload.fullName = updates.fullName.trim().slice(0, 100);
+  }
+  if (typeof updates.preferredName === 'string') {
+    payload.preferredName = updates.preferredName.trim().slice(0, 60);
+  }
+  if (typeof updates.avatar === 'string') {
+    payload.avatar = updates.avatar;
+  }
+  await updateDoc(doc(fbDb, 'students', studentId), payload);
+}
+
+export async function createProfileForExistingUser(
+  user: User,
+  role: 'parent' | 'teacher'
+): Promise<UserDocument> {
+  const { db: fbDb } = requireFirebase();
+  const existing = await fetchUserProfile(user.uid);
+  if (existing) return existing;
+
+  const displayName = user.displayName?.trim() || (user.email?.split('@')[0] ?? 'EdTechra Member');
+  const email = (user.email || '').toLowerCase();
+  const userDoc: UserDocument = {
+    uid: user.uid,
+    fullName: displayName,
+    email,
+    role,
+    accountStatus: role === 'teacher' ? 'pending_approval' : 'active',
+    country: 'Unspecified',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  if (role === 'teacher') {
+    const batch = writeBatch(fbDb);
+    batch.set(doc(fbDb, 'users', user.uid), userDoc);
+    batch.set(doc(fbDb, 'teachers', user.uid), {
+      userId: user.uid,
+      institution: '',
+      experience: '',
+      subjects: ['English'],
+      ageGroups: ['5–6'],
+      intendedUsage: 'School Classroom',
+      approvalStatus: 'pending_approval',
+      createdAt: serverTimestamp(),
+    });
+    batch.set(doc(fbDb, 'teacherApplications', user.uid), {
+      userId: user.uid,
+      fullName: displayName,
+      email,
+      applicationStatus: 'pending_approval',
+      createdAt: serverTimestamp(),
+    });
+    await batch.commit();
+  } else {
+    await setDoc(doc(fbDb, 'users', user.uid), userDoc);
+  }
+
+  return userDoc;
 }
