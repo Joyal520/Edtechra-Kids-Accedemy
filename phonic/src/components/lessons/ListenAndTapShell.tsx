@@ -41,7 +41,7 @@ const CARD_ACCENTS = [
 export const ListenAndTapBackground: React.FC = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none fixed inset-y-0 right-0 left-0 md:left-64 z-0 overflow-hidden"
+    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
   >
     <img
       src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/assets/listen-and-tap-bg.webp"
