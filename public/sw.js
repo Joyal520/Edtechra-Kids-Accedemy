@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edtechra-kids-academy-v6';
+const CACHE_NAME = 'edtechra-kids-academy-v7';
 const PRECACHE_URLS = [
   '/manifest.json',
   '/assets/icons/icon-192.png',

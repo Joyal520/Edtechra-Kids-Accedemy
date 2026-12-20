@@ -409,7 +409,7 @@ export function App() {
 
   return (
     <div
-      className="flex min-h-screen flex-col bg-[#FFF9EF] text-[#3B2F2F]"
+      className="flex min-h-screen flex-col bg-[#F1F7FF] text-[#092B67]"
       data-content-source={contentSource}
     >
       {content.visibility.showHeader && !hideGlobalChrome && (
@@ -481,7 +481,16 @@ export function App() {
         ) : (
           <>
             {content.visibility.showHero && content.hero.visible && (
-              <HeroSection hero={content.hero} onExploreClick={scrollToCategories} />
+              <HeroSection
+                hero={content.hero}
+                onExploreClick={scrollToCategories}
+                onFeatureSelect={(feature) => {
+                  if (feature === 'read') navigate('/english/stories');
+                  else if (feature === 'play') navigate('/english/phonics/games');
+                  else if (feature === 'explore') navigate('/library');
+                  else navigate('/dashboard');
+                }}
+              />
             )}
 
             {content.visibility.showCategories && (

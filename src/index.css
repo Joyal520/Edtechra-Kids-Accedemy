@@ -2,8 +2,15 @@
 @source "../phonic/src";
 
 @theme {
-  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
-  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #092B67;
+  --color-royal: #1261C9;
+  --color-bright: #168FE5;
+  --color-cyan-brand: #16B9E8;
+  --color-gold-brand: #FFC629;
+  --color-ice: #F1F7FF;
 
   --color-ivory: #FFF9EF;
   --color-cream: #FFF4DB;
@@ -22,14 +29,14 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FFF9EF;
-    color: #3B2F2F;
+    background-color: #F1F7FF;
+    color: #092B67;
     overflow-x: hidden;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #FFF9EF;
+    background-color: #F1F7FF;
   }
 
   h1, h2, h3, h4 {
