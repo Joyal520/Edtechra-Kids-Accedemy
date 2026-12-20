@@ -196,6 +196,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
   const isAdventureLesson = adventureLessonMeta !== null;
   const isTopLevel = TOP_LEVEL_ROUTES.has(route.name);
+  const isInLevel = !isTopLevel;
 
   const handleBack = () => {
     if (isTopLevel && onExitToAcademy) {
@@ -206,6 +207,10 @@ export const AppShell: React.FC<AppShellProps> = ({
       onNavigate({ name: 'journey' });
     }
   };
+
+  // Show the AppShell top bar on top-level views and adventure lessons (which don't render an inner Roadmap button).
+  // Inside standard activity levels (which already render their own ← Roadmap bar), render only a compact floating audio toggle so there is never a duplicate back button or wasted top space.
+  const showTopBar = isTopLevel || isAdventureLesson;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F1F7FF] text-[#092B67]">
@@ -225,127 +230,149 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      {/* Minimal focused top bar (NO duplicate sidebar or nav links) */}
-      <div
-        className={`relative z-20 no-print ${
-          isAdventureLesson
-            ? 'bg-transparent'
-            : 'border-b border-[#1261C9]/15 bg-white/95 backdrop-blur-md'
-        }`}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-            <button
-              type="button"
-              onClick={handleBack}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#1261C9]/20 bg-white px-3.5 py-2 text-xs font-extrabold text-[#092B67] shadow-sm transition hover:border-[#168FE5] hover:bg-[#F1F7FF]"
-            >
-              <ArrowLeft className="h-4 w-4 text-[#1261C9]" />
-              <span>{isTopLevel ? backLabel : 'Phonics Roadmap'}</span>
-            </button>
+      {showTopBar ? (
+        <div
+          className={`relative z-20 no-print ${
+            isAdventureLesson
+              ? 'bg-transparent'
+              : 'border-b border-[#1261C9]/15 bg-white/95 backdrop-blur-md'
+          }`}
+        >
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={handleBack}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#1261C9]/20 bg-white/95 px-3.5 py-2 text-xs font-extrabold text-[#092B67] shadow-sm transition hover:border-[#168FE5] hover:bg-[#F1F7FF]"
+              >
+                <ArrowLeft className="h-4 w-4 text-[#1261C9]" />
+                <span>{isTopLevel ? backLabel : 'Phonics Roadmap'}</span>
+              </button>
 
-            <div className="min-w-0">
-              <div className="truncate font-display text-sm font-extrabold text-[#092B67] sm:text-base">
-                {adventureLessonMeta ? adventureLessonMeta.label : getRouteHeading(route)}
+              <div className="min-w-0">
+                <div className="truncate font-display text-sm font-extrabold text-[#092B67] sm:text-base">
+                  {adventureLessonMeta ? adventureLessonMeta.label : getRouteHeading(route)}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right: Audio toggle & Sound settings only */}
-          <div className="relative flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => toggleSetting('soundEnabled')}
-              className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border transition ${
-                settings.soundEnabled
-                  ? 'border-[#16B9E8]/40 bg-[#F1F7FF] text-[#1261C9]'
-                  : 'border-slate-200 bg-white text-slate-400'
-              }`}
-              title={settings.soundEnabled ? 'Mute voice audio' : 'Unmute voice audio'}
-              aria-label="Toggle voice audio"
-            >
-              {settings.soundEnabled ? (
-                <Volume2 className="h-4 w-4" />
-              ) : (
-                <VolumeX className="h-4 w-4" />
-              )}
-            </button>
+            {/* Right: Audio toggle & Sound settings only */}
+            <div className="relative flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => toggleSetting('soundEnabled')}
+                className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border transition ${
+                  settings.soundEnabled
+                    ? 'border-[#16B9E8]/40 bg-[#F1F7FF] text-[#1261C9]'
+                    : 'border-slate-200 bg-white text-slate-400'
+                }`}
+                title={settings.soundEnabled ? 'Mute voice audio' : 'Unmute voice audio'}
+                aria-label="Toggle voice audio"
+              >
+                {settings.soundEnabled ? (
+                  <Volume2 className="h-4 w-4" />
+                ) : (
+                  <VolumeX className="h-4 w-4" />
+                )}
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setShowAudioMenu((v) => !v)}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#1261C9]/20 bg-white text-[#092B67] transition hover:border-[#168FE5]"
-              title="Sound and Motion settings"
-              aria-label="Sound and Motion settings"
-              aria-expanded={showAudioMenu}
-            >
-              <SlidersHorizontal className="h-4 w-4" />
-            </button>
+              <button
+                type="button"
+                onClick={() => setShowAudioMenu((v) => !v)}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#1261C9]/20 bg-white text-[#092B67] transition hover:border-[#168FE5]"
+                title="Sound and Motion settings"
+                aria-label="Sound and Motion settings"
+                aria-expanded={showAudioMenu}
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+              </button>
 
-            {showAudioMenu && (
-              <div className="absolute right-0 top-11 z-50 w-64 space-y-3 rounded-2xl border border-[#1261C9]/15 bg-white p-4 shadow-xl">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span className="font-display text-sm font-bold text-[#092B67]">
-                    Sound &amp; Motion
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowAudioMenu(false)}
-                    className="cursor-pointer text-xs font-bold text-[#1261C9] hover:underline"
-                  >
-                    Done
-                  </button>
-                </div>
-
-                <div>
-                  <div className="mb-1 flex justify-between text-xs font-semibold text-slate-500">
-                    <span>Volume</span>
-                    <span>{Math.round(settings.volume * 100)}%</span>
+              {showAudioMenu && (
+                <div className="absolute right-0 top-11 z-50 w-64 space-y-3 rounded-2xl border border-[#1261C9]/15 bg-white p-4 shadow-xl">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                    <span className="font-display text-sm font-bold text-[#092B67]">
+                      Sound &amp; Motion
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowAudioMenu(false)}
+                      className="cursor-pointer text-xs font-bold text-[#1261C9] hover:underline"
+                    >
+                      Done
+                    </button>
                   </div>
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={Math.round(settings.volume * 100)}
-                    onChange={(e) => setVolume(Number(e.target.value) / 100)}
-                    className="w-full accent-[#1261C9]"
-                    aria-label="Audio Volume"
-                  />
+
+                  <div>
+                    <div className="mb-1 flex justify-between text-xs font-semibold text-slate-500">
+                      <span>Volume</span>
+                      <span>{Math.round(settings.volume * 100)}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={Math.round(settings.volume * 100)}
+                      onChange={(e) => setVolume(Number(e.target.value) / 100)}
+                      className="w-full accent-[#1261C9]"
+                      aria-label="Audio Volume"
+                    />
+                  </div>
+
+                  <label className="flex cursor-pointer items-center justify-between text-xs font-semibold text-[#092B67]">
+                    <span>Sound Effects</span>
+                    <input
+                      type="checkbox"
+                      checked={settings.sfxEnabled}
+                      onChange={() => toggleSetting('sfxEnabled')}
+                      className="h-4 w-4 accent-[#1261C9]"
+                    />
+                  </label>
+
+                  <label className="flex cursor-pointer items-center justify-between text-xs font-semibold text-[#092B67]">
+                    <span>Reduced Motion</span>
+                    <input
+                      type="checkbox"
+                      checked={settings.reducedMotion}
+                      onChange={() => toggleSetting('reducedMotion')}
+                      className="h-4 w-4 accent-[#1261C9]"
+                    />
+                  </label>
                 </div>
-
-                <label className="flex cursor-pointer items-center justify-between text-xs font-semibold text-[#092B67]">
-                  <span>Sound Effects</span>
-                  <input
-                    type="checkbox"
-                    checked={settings.sfxEnabled}
-                    onChange={() => toggleSetting('sfxEnabled')}
-                    className="h-4 w-4 accent-[#1261C9]"
-                  />
-                </label>
-
-                <label className="flex cursor-pointer items-center justify-between text-xs font-semibold text-[#092B67]">
-                  <span>Reduced Motion</span>
-                  <input
-                    type="checkbox"
-                    checked={settings.reducedMotion}
-                    onChange={() => toggleSetting('reducedMotion')}
-                    className="h-4 w-4 accent-[#1261C9]"
-                  />
-                </label>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        /* Distraction-free focus mode: floating audio toggle only, zero duplicate back button */
+        <div className="fixed right-3 top-3 z-30 flex items-center gap-1.5 no-print sm:right-5 sm:top-4">
+          <button
+            type="button"
+            onClick={() => toggleSetting('soundEnabled')}
+            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition ${
+              settings.soundEnabled
+                ? 'border-[#16B9E8]/40 bg-white/90 text-[#1261C9]'
+                : 'border-slate-200 bg-white/90 text-slate-400'
+            }`}
+            title={settings.soundEnabled ? 'Mute voice audio' : 'Unmute voice audio'}
+            aria-label="Toggle voice audio"
+          >
+            {settings.soundEnabled ? (
+              <Volume2 className="h-4 w-4" />
+            ) : (
+              <VolumeX className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Main Content */}
-      <main
+      <div
         className={`relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 ${
-          isAdventureLesson ? 'py-3 sm:py-4' : 'py-6 sm:py-8'
+          isInLevel ? 'py-3 sm:py-4' : 'py-6 sm:py-8'
         }`}
       >
         {children}
-      </main>
+      </div>
     </div>
   );
 };

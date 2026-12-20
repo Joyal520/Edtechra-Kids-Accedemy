@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppProvider, useApp, type LinkedStudentAccount } from './store/AppContext';
 import { AppShell, AppRoute } from './components/layout/AppShell';
 import { OnboardingView } from './views/OnboardingView';
@@ -38,16 +38,30 @@ export interface PhonicsAppProps {
   studentAccount?: LinkedStudentAccount | null;
   initialRoute?: AppRoute;
   backLabel?: string;
+  onFocusModeChange?: (inLevel: boolean) => void;
 }
+
+const NON_LEVEL_ROUTES = new Set<AppRoute['name']>([
+  'home',
+  'journey',
+  'songs',
+  'reading-adventures',
+  'games',
+  'rewards',
+  'profile',
+  'parent',
+]);
 
 function AppContent({
   onExitToAcademy,
   initialRoute,
   backLabel,
+  onFocusModeChange,
 }: {
   onExitToAcademy?: () => void;
   initialRoute?: AppRoute;
   backLabel?: string;
+  onFocusModeChange?: (inLevel: boolean) => void;
 }) {
   const {
     activeProfile,
@@ -57,6 +71,16 @@ function AppContent({
     dismissCelebration,
   } = useApp();
   const [route, setRoute] = useState<AppRoute>(initialRoute ?? { name: 'home' });
+
+  useEffect(() => {
+    onFocusModeChange?.(Boolean(activeProfile) && !NON_LEVEL_ROUTES.has(route.name));
+  }, [activeProfile, route.name, onFocusModeChange]);
+
+  useEffect(() => {
+    return () => {
+      onFocusModeChange?.(false);
+    };
+  }, [onFocusModeChange]);
   const roadmapStateRef = useRef<{
     scrollY: number;
     selectedStageId?: StageId;
@@ -231,6 +255,7 @@ export default function App({
   studentAccount,
   initialRoute,
   backLabel,
+  onFocusModeChange,
 }: PhonicsAppProps = {}) {
   return (
     <AppProvider studentAccount={studentAccount}>
@@ -238,6 +263,7 @@ export default function App({
         onExitToAcademy={onExitToAcademy}
         initialRoute={initialRoute}
         backLabel={backLabel}
+        onFocusModeChange={onFocusModeChange}
       />
     </AppProvider>
   );

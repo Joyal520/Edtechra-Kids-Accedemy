@@ -91,9 +91,11 @@ export function App() {
   const [profileNoticeOpen, setProfileNoticeOpen] = useState(false);
   const [infoTopic, setInfoTopic] = useState<'about' | 'contact' | 'privacy' | null>(null);
   const [focusProfile, setFocusProfile] = useState(false);
+  const [phonicsFocusMode, setPhonicsFocusMode] = useState(false);
 
   const navigate = (nextRoute: AppRoute) => {
     setFocusProfile(false);
+    setPhonicsFocusMode(false);
     if (nextRoute !== route) {
       window.history.pushState({}, '', nextRoute);
       setRoute(nextRoute);
@@ -403,12 +405,14 @@ export function App() {
     );
   };
 
+  const hideGlobalChrome = isPhonicsRoute && phonicsFocusMode;
+
   return (
     <div
       className="flex min-h-screen flex-col bg-[#FFF9EF] text-[#3B2F2F]"
       data-content-source={contentSource}
     >
-      {content.visibility.showHeader && (
+      {content.visibility.showHeader && !hideGlobalChrome && (
         <Header
           appName={content.appName}
           activeTab={activeTab}
@@ -443,6 +447,7 @@ export function App() {
               initialRoute={phonicsInitialRoute}
               backLabel={phonicsBackLabel}
               onBackEnglish={() => navigate(phonicsBackTarget)}
+              onFocusModeChange={setPhonicsFocusMode}
               studentAccount={
                 firebaseUser
                   ? {
@@ -498,7 +503,7 @@ export function App() {
         )}
       </main>
 
-      {content.visibility.showFooter && (
+      {content.visibility.showFooter && !hideGlobalChrome && (
         <Footer
           appName={content.appName}
           onInfoLinkClick={(topic) => setInfoTopic(topic)}

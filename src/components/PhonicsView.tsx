@@ -10,6 +10,7 @@ interface PhonicsViewProps {
   studentAccount?: LinkedStudentAccount | null;
   initialRoute?: AppRoute;
   backLabel?: string;
+  onFocusModeChange?: (inLevel: boolean) => void;
 }
 
 export function PhonicsView({
@@ -17,12 +18,14 @@ export function PhonicsView({
   studentAccount,
   initialRoute,
   backLabel = 'Back to Library',
+  onFocusModeChange,
 }: PhonicsViewProps) {
   useEffect(() => {
     const prevTitle = document.title;
     document.title = 'EdTechra Phonics Adventures — EdTechra Kids Academy';
     return () => {
       document.title = prevTitle;
+      onFocusModeChange?.(false);
       try {
         audioEngine.stopSpeech();
         audioEngine.stopTraceBrushSound();
@@ -30,7 +33,7 @@ export function PhonicsView({
         // Ignore audio cleanup issues when leaving route
       }
     };
-  }, []);
+  }, [onFocusModeChange]);
 
   return (
     <div className="edtechra-phonics-root w-full">
@@ -39,6 +42,7 @@ export function PhonicsView({
         studentAccount={studentAccount}
         initialRoute={initialRoute}
         backLabel={backLabel}
+        onFocusModeChange={onFocusModeChange}
       />
     </div>
   );
