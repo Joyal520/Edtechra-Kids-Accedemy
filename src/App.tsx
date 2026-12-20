@@ -34,6 +34,11 @@ type AppRoute =
   | '/english/alphabets'
   | '/english/phonics'
   | '/phonics'
+  | '/english/phonics/songs'
+  | '/english/phonics/reading'
+  | '/english/phonics/games'
+  | '/english/phonics/rewards'
+  | '/english/phonics/journey'
   | '/english/vocabulary'
   | '/english/grammar'
   | '/english/stories'
@@ -50,6 +55,11 @@ function normalizeRoute(pathname: string): AppRoute {
     case '/english/alphabets':
     case '/english/phonics':
     case '/phonics':
+    case '/english/phonics/songs':
+    case '/english/phonics/reading':
+    case '/english/phonics/games':
+    case '/english/phonics/rewards':
+    case '/english/phonics/journey':
     case '/english/vocabulary':
     case '/english/grammar':
     case '/english/stories':
@@ -108,12 +118,48 @@ export function App() {
     }
   };
 
+  const isPhonicsRoute =
+    route === '/english/phonics' ||
+    route === '/phonics' ||
+    route === '/english/phonics/songs' ||
+    route === '/english/phonics/reading' ||
+    route === '/english/phonics/games' ||
+    route === '/english/phonics/rewards' ||
+    route === '/english/phonics/journey';
+
+  const phonicsInitialRoute =
+    route === '/english/phonics/songs'
+      ? ({ name: 'songs' } as const)
+      : route === '/english/phonics/reading'
+        ? ({ name: 'reading-adventures' } as const)
+        : route === '/english/phonics/games'
+          ? ({ name: 'games' } as const)
+          : route === '/english/phonics/rewards'
+            ? ({ name: 'rewards' } as const)
+            : route === '/english/phonics/journey'
+              ? ({ name: 'journey' } as const)
+              : ({ name: 'home' } as const);
+
+  const phonicsBackTarget: AppRoute =
+    route === '/english/phonics/songs' || route === '/english/phonics/reading'
+      ? '/library'
+      : route === '/english/phonics/games' ||
+          route === '/english/phonics/rewards' ||
+          route === '/english/phonics/journey'
+        ? '/dashboard'
+        : '/library';
+
+  const phonicsBackLabel = phonicsBackTarget === '/dashboard' ? 'Back to Dashboard' : 'Back to Library';
+
   const activeTab: NavTabId =
-    route === '/dashboard'
+    route === '/dashboard' ||
+    route === '/english/phonics/games' ||
+    route === '/english/phonics/rewards' ||
+    route === '/english/phonics/journey'
       ? 'dashboard'
       : route === '/settings'
         ? 'settings'
-        : route === '/library' || route === '/english'
+        : route === '/library' || route === '/english' || isPhonicsRoute
           ? 'library'
           : 'home';
 
@@ -173,36 +219,6 @@ export function App() {
         onBack={() => navigate('/english')}
         onBackHome={() => navigate('/')}
       />
-    );
-  }
-
-  if (route === '/english/phonics' || route === '/phonics') {
-    return (
-      <Suspense
-        fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] text-[#14213D]">
-            <div className="text-center">
-              <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-[#0F766E]/25 border-t-[#0F766E]" />
-              <p className="text-sm font-semibold text-[#475569]">
-                Loading EdTechra Phonics Adventures...
-              </p>
-            </div>
-          </div>
-        }
-      >
-        <PhonicsView
-          onBackEnglish={() => navigate('/english')}
-          studentAccount={
-            firebaseUser
-              ? {
-                  uid: firebaseUser.uid,
-                  displayName: activeStudent?.preferredName || activeStudent?.fullName || firebaseUser.displayName,
-                  email: firebaseUser.email,
-                }
-              : null
-          }
-        />
-      </Suspense>
     );
   }
 
@@ -409,7 +425,39 @@ export function App() {
       )}
 
       <main className="flex-1">
-        {route === '/account' ? (
+        {isPhonicsRoute ? (
+          <Suspense
+            fallback={
+              <div className="flex min-h-[60vh] items-center justify-center bg-[#F1F7FF] text-[#092B67]">
+                <div className="text-center">
+                  <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-[#168FE5]/25 border-t-[#1261C9]" />
+                  <p className="text-sm font-semibold text-[#092B67]/75">
+                    Loading Phonics Adventure...
+                  </p>
+                </div>
+              </div>
+            }
+          >
+            <PhonicsView
+              key={route}
+              initialRoute={phonicsInitialRoute}
+              backLabel={phonicsBackLabel}
+              onBackEnglish={() => navigate(phonicsBackTarget)}
+              studentAccount={
+                firebaseUser
+                  ? {
+                      uid: firebaseUser.uid,
+                      displayName:
+                        activeStudent?.preferredName ||
+                        activeStudent?.fullName ||
+                        firebaseUser.displayName,
+                      email: firebaseUser.email,
+                    }
+                  : null
+              }
+            />
+          </Suspense>
+        ) : route === '/account' ? (
           renderAccountView()
         ) : route === '/dashboard' ? (
           <StudentHomeDashboard onNavigate={navigate} />

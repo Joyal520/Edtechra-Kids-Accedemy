@@ -36,9 +36,19 @@ import type { StageId } from './curriculum/types';
 export interface PhonicsAppProps {
   onExitToAcademy?: () => void;
   studentAccount?: LinkedStudentAccount | null;
+  initialRoute?: AppRoute;
+  backLabel?: string;
 }
 
-function AppContent({ onExitToAcademy }: { onExitToAcademy?: () => void }) {
+function AppContent({
+  onExitToAcademy,
+  initialRoute,
+  backLabel,
+}: {
+  onExitToAcademy?: () => void;
+  initialRoute?: AppRoute;
+  backLabel?: string;
+}) {
   const {
     activeProfile,
     setCurrentUnit,
@@ -46,7 +56,7 @@ function AppContent({ onExitToAcademy }: { onExitToAcademy?: () => void }) {
     activeCelebration,
     dismissCelebration,
   } = useApp();
-  const [route, setRoute] = useState<AppRoute>({ name: 'home' });
+  const [route, setRoute] = useState<AppRoute>(initialRoute ?? { name: 'home' });
   const roadmapStateRef = useRef<{
     scrollY: number;
     selectedStageId?: StageId;
@@ -84,7 +94,12 @@ function AppContent({ onExitToAcademy }: { onExitToAcademy?: () => void }) {
   return (
     <>
     <div aria-hidden={Boolean(activeCelebration)} className={activeCelebration ? 'pointer-events-none select-none' : undefined}>
-    <AppShell route={route} onNavigate={handleNavigate} onExitToAcademy={onExitToAcademy}>
+    <AppShell
+      route={route}
+      onNavigate={handleNavigate}
+      onExitToAcademy={onExitToAcademy}
+      backLabel={backLabel}
+    >
       {route.name === 'home' && <HomeView onNavigate={handleNavigate} />}
       {route.name === 'journey' && (
         <JourneyMapView
@@ -211,10 +226,19 @@ function AppContent({ onExitToAcademy }: { onExitToAcademy?: () => void }) {
   );
 }
 
-export default function App({ onExitToAcademy, studentAccount }: PhonicsAppProps = {}) {
+export default function App({
+  onExitToAcademy,
+  studentAccount,
+  initialRoute,
+  backLabel,
+}: PhonicsAppProps = {}) {
   return (
     <AppProvider studentAccount={studentAccount}>
-      <AppContent onExitToAcademy={onExitToAcademy} />
+      <AppContent
+        onExitToAcademy={onExitToAcademy}
+        initialRoute={initialRoute}
+        backLabel={backLabel}
+      />
     </AppProvider>
   );
 }

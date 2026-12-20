@@ -70,29 +70,15 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EADBC8]/80 bg-[#FFF9EF]/95 backdrop-blur-md">
-      {/* Subtle botanical corner accents */}
-      <img
-        src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/leaves.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-3 left-2 hidden h-14 w-14 object-contain opacity-30 sm:block"
-      />
-      <img
-        src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/decorations/flowers.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-2 right-2 hidden h-12 w-12 object-contain opacity-30 sm:block"
-      />
-
+    <header className="sticky top-0 z-40 border-b border-[#1261C9]/15 bg-white/95 backdrop-blur-md shadow-xs">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <button
           type="button"
           onClick={() => handleTabClick('home')}
-          className="group flex min-w-0 cursor-pointer items-center gap-2 rounded-2xl pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55] sm:gap-3 sm:pr-2"
+          className="group flex min-w-0 cursor-pointer items-center gap-2 rounded-2xl pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#168FE5] sm:gap-3 sm:pr-2"
         >
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FFD978] bg-[#FFF4DB] shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FFC629] bg-[#F1F7FF] shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
             <img
               src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png"
               alt="EdTechra Kids Academy mascot"
@@ -100,11 +86,11 @@ export function Header({
             />
           </div>
           <div className="flex min-w-0 flex-col">
-            <span className="truncate font-display text-base font-bold tracking-tight text-[#3B2F2F] sm:text-xl">
+            <span className="truncate font-display text-base font-bold tracking-tight text-[#092B67] sm:text-xl">
               {appName}
             </span>
-            <span className="hidden text-[11px] font-semibold tracking-wider text-[#76BDB5] uppercase sm:block">
-              Storybook Learning
+            <span className="hidden text-[11px] font-bold tracking-wider text-[#168FE5] uppercase sm:block">
+              Learn • Explore • Play
             </span>
           </div>
         </button>
@@ -112,7 +98,7 @@ export function Header({
         {/* Desktop Primary Navigation: HOME | DASHBOARD | LIBRARY | SETTINGS */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1.5 rounded-full border border-[#EADBC8]/80 bg-white/80 p-1.5 shadow-sm md:flex"
+          className="hidden items-center gap-1.5 rounded-full border border-[#1261C9]/15 bg-[#F1F7FF] p-1.5 md:flex"
         >
           {NAV_ITEMS.map(({ id, label, Icon }) => {
             const isActive = activeTab === id;
@@ -122,14 +108,14 @@ export function Header({
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleTabClick(id)}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55] ${
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#168FE5] ${
                   isActive
-                    ? 'bg-[#FFF4DB] text-[#3B2F2F] shadow-sm ring-2 ring-[#FFD978]'
-                    : 'text-[#6E5D57] hover:bg-[#FFF9EF] hover:text-[#3B2F2F]'
+                    ? 'bg-[#1261C9] text-white shadow-sm'
+                    : 'text-[#092B67]/80 hover:bg-white hover:text-[#092B67]'
                 }`}
               >
                 <Icon
-                  className={`h-4 w-4 ${isActive ? 'text-[#F28B55]' : 'text-[#8C7B75]'}`}
+                  className={`h-4 w-4 ${isActive ? 'text-[#FFC629]' : 'text-[#1261C9]'}`}
                 />
                 <span>{label}</span>
               </button>
