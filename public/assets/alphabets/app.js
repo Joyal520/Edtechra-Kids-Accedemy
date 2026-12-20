@@ -68,7 +68,7 @@ const NI={learn:'<svg viewBox="0 0 24 24"><path d="M12 3l9 7.2V20a1 1 0 01-1 1h-
  mute:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let lastSheet=0;
-function sheet(msg,kind='ok'){const now=Date.now();if(kind==='no'&&now-lastSheet<1500)return;lastSheet=now;$('.sheet').forEach(e=>e.remove());
+function sheet(msg,kind='ok'){const now=Date.now();if(kind==='no'&&now-lastSheet<1500)return;lastSheet=now;$$('.sheet').forEach(e=>e.remove());
  const e=el(`<div class="sheet ${kind}">${mascot(48,kind==='ok'?'cheer':'oops')}<span>${msg}</span></div>`);document.body.appendChild(e);setTimeout(()=>e.classList.add('out'),kind==='ok'?900:800);setTimeout(()=>e.remove(),1250)}
 const ic={back:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#56628A" stroke-width="3.5" stroke-linecap="round"/></svg>',
  spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#2C8CE8"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#2C8CE8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -446,19 +446,10 @@ const nextLesson=()=>ALL.find(l=>!S.done[l.id]&&isOpen(l));
    ===================================================================== */
 const cur={fn:null};
 function focus(inner){app.className='focus';app.innerHTML=`<div class="lw">${inner}</div>`;window.scrollTo(0,0)}
-function shell(active,inner,rail=''){app.className='shell';app.style.removeProperty('--c');app.style.removeProperty('--cd');
- const items=[['home','Learn','learn'],['practice','Practice','practice'],['cards','Stickers','stickers'],['parent','Grown-ups','parent']];
- const nav=items.map(([k,l,i])=>`<button class="nv ${active===k?'on':''}" data-a="${k}"><span class="ni">${NI[i]}</span><span class="nl">${l}</span></button>`).join('');
- app.innerHTML=`<nav class="side" aria-label="Main menu"><div class="brand"><img src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png" alt=""><div><small>Storybook English</small>Alphabet<br>Adventure</div></div>${nav}<div style="flex:1"></div><button class="nv" data-a="mute"><span class="ni">${S.mute?NI.mute:NI.sound}</span><span class="nl">Sound ${S.mute?'off':'on'}</span></button></nav>
-  <div class="main">${inner}</div><aside class="rail">${rail}</aside><nav class="tabs" aria-label="Main menu">${nav}</nav>`;
+function shell(active,inner){app.className='shell';app.style.removeProperty('--c');app.style.removeProperty('--cd');
+ app.innerHTML=`<main class="main">${inner}</main>`;
  window.scrollTo(0,0)}
-const chips=()=>`<div class="chip" title="Stars">${ic.star}${total()}</div><div class="chip" title="Day streak">${ic.flame}${S.streak||0}</div>`;
 const lcol=l=>l.letter!==undefined?lc(l.letter):UC[l.unit.n];
-
-function railHtml(){const pct=Math.round(doneCount()/ALL.length*100);const have=S.cards.slice(-3);const ph=['apple','ant','alligator'];
- return `<div class="rcard"><h3>Your day</h3><div class="rstat"><div><b>${S.streak||0}</b><span>day streak</span></div><div><b>${total()}</b><span>stars</span></div></div></div>
- <div class="rcard"><h3>Course progress</h3><div class="note" style="text-align:left">${doneCount()} of ${ALL.length} lessons</div><div class="rbar"><i style="width:${pct}%"></i></div><div class="note" style="text-align:left">${pct}% complete</div></div>
- <div class="rcard"><h3>Sticker book</h3><div class="minis">${(have.length?have:ph).map(s=>`<img src="${wordImg(s)}" alt="" class="${have.length?'':'lk'}">`).join('')}</div><div class="note" style="text-align:left;margin-top:8px">${S.cards.length} of 78 stickers</div></div>`}
 
 function home(){cur.fn=home;const nx=nextLesson();const nm=S.name?esc(S.name):'';
  const say=!doneCount()?`Hello${nm?', '+nm:''}! I am Penny. Let us learn the alphabet together!`:nx?`Welcome back${nm?', '+nm:''}! Ready for <b>${esc(nx.title)}</b>?`:'You finished the whole course! Amazing!';
@@ -466,11 +457,11 @@ function home(){cur.fn=home;const nx=nextLesson();const nm=S.name?esc(S.name):''
  let cont='';if(nx){const c=lcol(nx);cont=`<button class="cont" style="--c:${c[0]};--cd:${c[1]}" data-a="lesson" data-i="${nx.id}"><div class="cl">${nx.letter!==undefined?LET[nx.letter]+Lw(LET[nx.letter]):nx.unit.n}</div><div><small>${doneCount()?'Continue':'Start here'} · Unit ${nx.unit.n}</small><h2>${esc(nx.title)}</h2><span class="go2">${doneCount()?'Continue':'Start'}</span></div></button>`}
  const units=UNITS.map(u=>{const [c,cd]=UC[u.n];const dn=u.lessons.filter(l=>S.done[l.id]).length;
   const nodes=u.lessons.map((l,i)=>{const d=S.done[l.id];const open=isOpen({...l,unit:u,idx:i});const isNext=nx&&nx.id===l.id;const off=Math.round(Math.sin(i*1.15)*62);const lcl=l.letter!==undefined?lc(l.letter):[c,cd];
-   return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?'<span class="go">START</span>':''}</button>${isNext?`<div class="mp" style="${off>20?'left:auto;right:112px':''}">${mascot(70,'cheer')}</div>`:''}<div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
+   return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?'<span class="go">START</span>':''}</button><div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
   return `<section class="us" style="--c:${c};--cd:${cd}"><div class="unit"><img src="${wordImg(u.img)}" alt=""><div style="min-width:0"><small>Unit ${u.n} · ${dn} of ${u.lessons.length} done</small><h2>${esc(u.title)}</h2><div class="upb"><i style="width:${Math.round(dn/u.lessons.length*100)}%"></i></div></div></div><div class="map">${nodes}</div></section>`}).join('');
- shell('home',`<div class="mtop"><img class="mlogo" src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png" alt="Alphabet Adventure"><div class="sp"></div>${chips()}<button class="icon" data-a="mute" aria-label="Sound">${S.mute?NI.mute:NI.sound}</button></div>
+ shell('home',`<div class="top-actions"><button class="icon sound-btn" data-a="mute" aria-label="${S.mute?'Unmute sound':'Mute sound'}" title="${S.mute?'Sound off':'Sound on'}">${S.mute?NI.mute:NI.sound}</button></div>
   <div class="hero">${mascot(104,doneCount()?'happy':'cheer')}<div class="bubble">${say}</div></div>${cont}
-  ${doneCount()>=2?`<button class="prac" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#F2A104')}</span><span><b>Quick practice</b><span>${weak?'Polish the letters you found tricky':'A mix of everything you know'}</span></span></button>`:''}${units}`,railHtml());
+  ${doneCount()>=2?`<button class="prac" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#F2A104')}</span><span><b>Quick practice</b><span>${weak?'Polish the letters you found tricky':'A mix of everything you know'}</span></span></button>`:''}${units}`);
  requestAnimationFrame(()=>{drawPaths();const n=$('.node.next');if(n&&doneCount())try{n.scrollIntoView({block:'center'})}catch(e){}});setTimeout(drawPaths,400)}
 
 function drawPaths(){$$('.map').forEach(m=>{const old=$('svg.path',m);if(old)old.remove();const nb=$$('.node',m);if(nb.length<2)return;const mr=m.getBoundingClientRect();
@@ -528,13 +519,13 @@ function certificate(){const c=S.cert||{scores:[3,3,3,3,3,3,3]};const names=['Ca
  $('#nm').oninput=e=>{S.name=e.target.value;save()};speak('Congratulations! You are an alphabet champion!')}
 
 function cards(){cur.fn=cards;
- shell('cards',`<div class="mtop"><img class="mlogo" src="${wordImg('edtechra_logo')}" alt="EdTechra"><div class="sp"></div>${chips()}</div>
+ shell('cards',`<div class="top-actions"><button class="btn ghost" data-a="home" style="padding:10px 18px;font-size:15px">Back to lessons</button></div>
  <div class="sec-t"><h1>My Sticker Book</h1></div><div class="note" style="margin:0 0 14px;text-align:left">${S.cards.length} of 78 stickers. Finish a letter lesson to win its three stickers.</div>
  <div class="sgrid">${LET.flatMap(L=>VOC[L]).map(([w,s])=>{const have=S.cards.includes(s);return `<div class="card ${have?'':'lk'}"><img src="${wordImg(s)}" alt="">${have?w:'?'}</div>`}).join('')}</div>
- <h2 style="margin:24px 0 4px;font-size:24px">My Gallery</h2>${S.art.length?`<div class="art">${S.art.map(a=>`<img src="${a}" alt="My colouring">`).join('')}</div>`:'<div class="note" style="text-align:left">Your coloured pictures will appear here.</div>'}`,railHtml())}
+ <h2 style="margin:24px 0 4px;font-size:24px">My Gallery</h2>${S.art.length?`<div class="art">${S.art.map(a=>`<img src="${a}" alt="My colouring">`).join('')}</div>`:'<div class="note" style="text-align:left">Your coloured pictures will appear here.</div>'}`)}
 function parent(){cur.fn=parent;
  const w=Object.entries(S.weak).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
- shell('parent',`<div class="mtop"><img class="mlogo" src="${wordImg('edtechra_logo')}" alt="EdTechra"><div class="sp"></div>${chips()}</div>
+ shell('parent',`<div class="top-actions"><button class="btn ghost" data-a="home" style="padding:10px 18px;font-size:15px">Back to lessons</button></div>
  <div class="sec-t"><h1>Parent and Teacher</h1></div><p class="note" style="margin:0 0 14px;text-align:left">Progress is saved on this device only. No accounts, no ads, no chat.</p>
  <table class="tbl"><tr><th>Unit</th><th>Lessons</th><th>Stars</th></tr>${UNITS.map(u=>{const d=u.lessons.filter(l=>S.done[l.id]);return `<tr><td>${u.n}. ${esc(u.title)}</td><td>${d.length}/${u.lessons.length}</td><td style="color:#F2A104">${d.reduce((a,l)=>a+S.done[l.id].stars,0)}/${u.lessons.length*3}</td></tr>`}).join('')}</table>
  <h2 style="margin:22px 0 8px;font-size:22px">Letters needing practice</h2>
@@ -542,7 +533,7 @@ function parent(){cur.fn=parent;
  <h2 style="margin:22px 0 8px;font-size:22px">Settings</h2>
  <label style="display:block;margin-bottom:12px"><span class="note" style="display:block;text-align:left;margin-bottom:6px">Child's name</span><input id="pn" class="fld" maxlength="20" value="${esc(S.name||'')}" placeholder="Type a name"></label>
  <label class="tg2"><input type="checkbox" id="ua" ${S.unlockAll?'checked':''}> Teacher mode: unlock every lesson and unit</label>
- <div id="rz" style="margin-top:16px"><button class="btn ghost" data-a="reset1">Reset progress</button></div>`,railHtml());
+ <div id="rz" style="margin-top:16px"><button class="btn ghost" data-a="reset1">Reset progress</button></div>`);
  $('#ua').onchange=e=>{S.unlockAll=e.target.checked;save()};$('#pn').oninput=e=>{S.name=e.target.value;save()}}
 function welcome(){app.className='focus';setCol(UC[4]);
  app.innerHTML=`<div class="welcome-wrap">

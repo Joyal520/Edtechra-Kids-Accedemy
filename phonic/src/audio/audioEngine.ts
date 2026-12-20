@@ -177,7 +177,7 @@ class AudioEngine {
     if (this.manifestPromise) return this.manifestPromise;
     if (typeof window === 'undefined' || typeof fetch !== 'function') return null;
 
-    this.manifestPromise = fetch(phonicsAssetUrl('https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/phonics/audio/phonics/manifest.json'))
+    this.manifestPromise = fetch('/assets/phonics/audio/phonics/manifest.json')
       .then((res) => (res.ok ? (res.json() as Promise<PhonicsAudioManifest>) : null))
       .then((data) => {
         if (data?.items) {

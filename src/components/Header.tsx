@@ -85,22 +85,22 @@ export function Header({
         className="pointer-events-none absolute -top-2 right-2 hidden h-12 w-12 object-contain opacity-30 sm:block"
       />
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <button
           type="button"
           onClick={() => handleTabClick('home')}
-          className="group flex shrink-0 cursor-pointer items-center gap-3 rounded-2xl pr-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55]"
+          className="group flex min-w-0 cursor-pointer items-center gap-2 rounded-2xl pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55] sm:gap-3 sm:pr-2"
         >
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FFD978] bg-[#FFF4DB] shadow-sm transition-transform duration-300 group-hover:scale-105">
+          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FFD978] bg-[#FFF4DB] shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
             <img
               src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png"
               alt="EdTechra Kids Academy mascot"
-              className="h-10 w-10 object-contain"
+              className="h-9 w-9 object-contain sm:h-10 sm:w-10"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-display text-lg font-bold tracking-tight text-[#3B2F2F] sm:text-xl">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-display text-base font-bold tracking-tight text-[#3B2F2F] sm:text-xl">
               {appName}
             </span>
             <span className="hidden text-[11px] font-semibold tracking-wider text-[#76BDB5] uppercase sm:block">
@@ -138,7 +138,7 @@ export function Header({
         </nav>
 
         {/* Right Actions: Profile Avatar Dropdown + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -146,9 +146,9 @@ export function Header({
               aria-label={`Profile menu for ${displayName}`}
               aria-expanded={dropdownOpen}
               aria-haspopup="menu"
-              className="flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] py-1 pr-2.5 pl-1 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFD978]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55]"
+              className="flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] p-1 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFD978]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28B55] sm:gap-2 sm:pr-2.5"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white bg-white shadow-inner">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white bg-white shadow-inner sm:h-9 sm:w-9">
                 {displayAvatar ? (
                   <img
                     src={displayAvatar}
@@ -163,7 +163,7 @@ export function Header({
                 {displayName.split(' ')[0]}
               </span>
               <ChevronDown
-                className={`h-3.5 w-3.5 text-[#6E5D57] transition-transform duration-200 ${
+                className={`hidden h-3.5 w-3.5 text-[#6E5D57] transition-transform duration-200 sm:block ${
                   dropdownOpen ? 'rotate-180' : ''
                 }`}
               />

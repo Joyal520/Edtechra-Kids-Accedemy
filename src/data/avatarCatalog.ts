@@ -83,7 +83,7 @@ export const AVATAR_CATALOG: AvatarOption[] = [
     id: 'learn-math',
     label: 'Blocks',
     category: 'learning',
-    url: `${R2_BASE}/subjects/math.png`,
+    url: `${R2_BASE}/subjects/mathematics.png`,
   },
   {
     id: 'learn-science',

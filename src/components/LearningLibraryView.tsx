@@ -103,7 +103,7 @@ const LIBRARY_ITEMS: LibraryItem[] = [
     category: 'mathematics',
     badge: 'Interactive',
     description: 'Counting, addition, subtraction & playful garden number challenges.',
-    image: `${R2_BASE}/subjects/math.png`,
+    image: `${R2_BASE}/subjects/mathematics.png`,
     bg: 'bg-[#EEF7FC]',
     border: 'border-[#B9DDF0]',
     route: '/mathematics',
