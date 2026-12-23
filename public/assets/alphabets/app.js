@@ -142,10 +142,10 @@ function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
 function match(box,ctx,{pairs,say}){
  if(say)ctx.say(say);
  const right=shuffle(pairs.map(p=>p[1]));
- box.append(el(`<div class="cols" id="m"><div>${pairs.map(p=>`<div class="tl" data-l="${p[0]}">${p[0]}</div>`).join('')}</div><div>${right.map(c=>`<div class="tl slot" data-l="${c}">${c}</div>`).join('')}</div></div>`));
+ box.append(el(`<div class="cols" id="m"><div>${pairs.map(p=>`<div class="tl match-source" data-l="${p[0]}">${p[0]}</div>`).join('')}</div><div>${right.map(c=>`<div class="tl slot match-slot" data-l="${c}">${c}</div>`).join('')}</div></div>`));
  box.append(el('<div class="note">Drag a big letter to its small letter, or tap one and then the other.</div>'));
  let n=0;dragTiles($('#m',box),'.tl:not(.slot)','.slot',(t,s)=>{
-  if(Lw(t.dataset.l)===Lw(s.dataset.l)){s.classList.add('filled');s.style.color='';s.style.fontSize='30px';s.textContent=t.dataset.l+' '+s.dataset.l;t.classList.add('gone');sfx.ok();buzz(10);if(++n===pairs.length)ctx.done()}
+  if(Lw(t.dataset.l)===Lw(s.dataset.l)){s.classList.add('filled');s.style.color='';s.style.fontSize='';s.textContent=t.dataset.l+' '+s.dataset.l;t.classList.add('gone');sfx.ok();buzz(10);if(++n===pairs.length)ctx.done()}
   else{wob(s);ctx.miss(U(t.dataset.l))}})}
 
 /* tour: tap tiles to hear them. */

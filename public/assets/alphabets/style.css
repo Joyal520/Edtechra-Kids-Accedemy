@@ -247,12 +247,12 @@ input:focus-visible {
   color: #ffffff;
   font: 600 19px "Fredoka", sans-serif;
   letter-spacing: 0.01em;
-  box-shadow: 0 8px 20px -6px rgba(242, 139, 85, 0.55);
+  box-shadow: 0 8px 20px -6px rgba(18, 97, 201, 0.45);
   transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .btn:hover {
-  background: #e98779;
+  background: var(--blued);
   transform: translateY(-1px);
 }
 
@@ -740,9 +740,9 @@ input:focus-visible {
 
 /* ---------- Lesson & Activity Screens ---------- */
 .lw {
-  max-width: 720px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 18px max(16px, env(safe-area-inset-right, 0px)) 44px max(16px, env(safe-area-inset-left, 0px));
+  padding: 14px max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px));
 }
 
 .ltop {
@@ -774,22 +774,23 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 14px 0 16px;
+  margin: 10px 0 12px;
 }
 
 .mrow .bubble {
-  font-size: 18px;
+  font-size: 17px;
+  padding: 11px 16px;
 }
 
 .stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   background: var(--card);
   border: 2px solid var(--line);
   border-radius: 28px;
-  padding: 24px 18px 26px;
+  padding: 20px 18px 22px;
   box-shadow: var(--sh);
   animation: in 0.3s ease;
 }
@@ -1000,15 +1001,49 @@ input:focus-visible {
   box-shadow: none;
 }
 
+/* Column B drop targets in Matching activities must keep their letters clearly visible */
+.cols .tl.slot,
+.tl.slot.match-slot {
+  color: var(--ink);
+  border: 2.5px dashed var(--teal);
+  background: var(--mint);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--teal) 20%, transparent);
+  opacity: 1;
+  visibility: visible;
+}
+
+.cols .tl.slot:hover,
+.tl.slot.match-slot:hover {
+  background: #dcf2ff;
+  border-color: var(--blue);
+}
+
 .tl.slot.hot {
   background: #d7efe6;
   transform: scale(1.04);
 }
 
-.tl.slot.filled {
+.cols .tl.slot.hot,
+.tl.slot.match-slot.hot {
+  color: var(--ink);
+  background: #cceeff;
+  border-color: var(--blue);
+}
+
+.tl.slot.filled,
+.cols .tl.slot.filled,
+.tl.slot.match-slot.filled {
   border: 2px solid var(--good);
   background: var(--goodl);
   color: var(--goodd);
+  box-shadow: 0 3px 0 #bfe5cc;
+}
+
+.cols .tl.slot.filled,
+.tl.slot.match-slot.filled {
+  font-size: clamp(22px, 5vw, 30px);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .tl.fix {
@@ -1060,17 +1095,32 @@ input:focus-visible {
 }
 
 .cols {
-  display: flex;
-  gap: 44px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px clamp(20px, 6vw, 56px);
   justify-content: center;
   width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
 }
 
 .cols > div {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: 34%;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.cols .tl {
+  aspect-ratio: auto;
+  width: 100%;
+  height: clamp(56px, 13vw, 66px);
+  font: 700 clamp(26px, 6.5vw, 34px) / 1 "Andika", sans-serif;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  position: relative;
 }
 
 .train {
@@ -1786,16 +1836,65 @@ canvas.cf {
 
 @media (min-width: 700px) {
   .pc {
-    font-size: 20px;
+    font-size: 19px;
   }
   .bubble {
-    font-size: 18px;
+    font-size: 17px;
   }
   .stage {
-    padding: 28px 28px 30px;
+    padding: 20px 26px 22px;
   }
   .grid,
   .qo {
-    gap: 16px;
+    gap: 12px;
+  }
+  .mrow .mas-img {
+    width: 68px;
+    height: 68px;
+  }
+  .cols .tl {
+    height: clamp(58px, 8.2vh, 68px);
+    font-size: clamp(28px, 4vh, 34px);
+  }
+  .grid .tl,
+  .qo .tl {
+    aspect-ratio: auto;
+    height: clamp(64px, 11vh, 92px);
+    font-size: clamp(30px, 5vh, 42px);
+  }
+  .tg .tl,
+  .maze .tl {
+    aspect-ratio: auto;
+    height: clamp(48px, 7.6vh, 62px);
+    font-size: clamp(22px, 3.2vh, 28px);
+  }
+  .train .tl {
+    aspect-ratio: auto;
+    height: clamp(56px, 8.5vh, 72px);
+    font-size: clamp(26px, 4vh, 36px);
+  }
+  .train.sm .tl {
+    height: clamp(48px, 7.2vh, 60px);
+    font-size: clamp(20px, 3vh, 26px);
+  }
+  .bigl {
+    padding: 8px 0 12px;
+    font-size: clamp(84px, 15vh, 124px);
+  }
+  .cards .pc img {
+    max-height: 140px;
+    margin: 0 auto 4px;
+  }
+  .bigprompt {
+    font-size: clamp(68px, 13vh, 108px);
+  }
+  .pq {
+    width: min(190px, 28dvh);
+  }
+  .cv {
+    max-width: min(360px, 46dvh);
+  }
+  .hero-img.big {
+    max-width: min(260px, 36dvh);
   }
 }

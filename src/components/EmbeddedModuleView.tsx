@@ -19,7 +19,7 @@ export function EmbeddedModuleView({
 }: EmbeddedModuleViewProps) {
   return (
     <div className="flex min-h-screen flex-col bg-[#F1F7FF]">
-      <header className="sticky top-0 z-40 border-b border-[#1261C9]/15 bg-white/95 px-4 py-3 backdrop-blur-md shadow-xs sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#1261C9]/15 bg-white/95 px-4 py-2.5 backdrop-blur-md shadow-xs sm:px-6 sm:py-3">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3">
             <button
@@ -70,7 +70,7 @@ export function EmbeddedModuleView({
           src={src}
           title={title}
           className="w-full flex-1 border-0 bg-[#F1F7FF]"
-          style={{ minHeight: 'calc(100vh - 68px)' }}
+          style={{ minHeight: 'calc(100dvh - 64px)' }}
           allow="autoplay"
         />
       </main>
