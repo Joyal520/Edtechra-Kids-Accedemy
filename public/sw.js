@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edtechra-kids-academy-v8';
+const CACHE_NAME = 'edtechra-kids-academy-v9';
 const PRECACHE_URLS = [
   '/manifest.json',
   '/assets/icons/icon-192.png',
@@ -29,7 +29,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+  if (
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('/sw.js') ||
+    url.pathname.startsWith('/assets/alphabets/') ||
+    url.pathname.startsWith('/assets/stories/')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
