@@ -1,19 +1,19 @@
 :root {
-  --bg: #fff9ef;
-  --cream: #fff4db;
-  --card: #ffffff;
-  --ink: #3b2f2f;
-  --muted: #6e5d57;
-  --coral: #f28b55;
-  --coral-hover: #e98779;
-  --butter: #ffd978;
-  --mint: #b9ded1;
-  --mint-bg: #eef8f4;
-  --sky: #b9ddf0;
-  --sky-bg: #eef7fc;
-  --turquoise: #76bdb5;
-  --border: #eadbc8;
-  --shadow: 0 10px 28px -8px rgba(105, 82, 66, 0.12), 0 2px 8px -2px rgba(105, 82, 66, 0.05);
+  --bg: #F1F7FF;
+  --cream: #E6F1FF;
+  --card: #FFFFFF;
+  --ink: #092B67;
+  --muted: #4A6082;
+  --coral: #1261C9;
+  --coral-hover: #092B67;
+  --butter: #FFC629;
+  --mint: #B9E5F9;
+  --mint-bg: #E6F7FF;
+  --sky: #B3CEF2;
+  --sky-bg: #EAF3FF;
+  --turquoise: #168FE5;
+  --border: #CFE0F7;
+  --shadow: 0 12px 30px -8px rgba(9, 43, 103, 0.12), 0 4px 10px -2px rgba(9, 43, 103, 0.05);
   font-family: "Nunito", system-ui, sans-serif;
 }
 

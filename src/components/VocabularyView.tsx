@@ -42,7 +42,7 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
   // Full-screen Activity Runners
   if (selectedLevel === 1 && activeL1Unit && activeL1Activity) {
     return (
-      <div className="min-h-screen bg-[#FFF9EF]">
+      <div className="min-h-screen bg-[#F1F7FF]">
         <ActivityRunner
           unit={activeL1Unit}
           activityId={activeL1Activity.activityId}
@@ -65,7 +65,7 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
 
   if (selectedLevel === 2 && activeL2Unit && activeL2Activity) {
     return (
-      <div className="min-h-screen bg-[#FFF9EF]">
+      <div className="min-h-screen bg-[#F1F7FF]">
         <Level2ActivityRunner
           unit={activeL2Unit}
           activityId={activeL2Activity.activityId}
@@ -97,9 +97,9 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
       : 'Vocabulary World';
 
   return (
-    <div className="min-h-screen bg-[#FFF9EF] pb-16">
+    <div className="min-h-screen bg-[#F1F7FF] pb-16">
       {/* Shared Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#EADBC8] bg-[#FFF9EF]/95 px-4 py-3 backdrop-blur-md sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#1261C9]/15 bg-white/95 px-4 py-2.5 backdrop-blur-md shadow-xs sm:px-6 sm:py-3">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
@@ -109,36 +109,36 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
                 else if (selectedLevel === 2 && activeL2Unit) setActiveL2Unit(null);
                 else onBackEnglish();
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#EADBC8] bg-[#FFF4DB] px-3.5 py-1.5 text-sm font-bold text-[#3B2F2F] transition-colors hover:border-[#FFD978]"
+              className="btn-liquid-secondary btn-liquid-sm"
             >
-              <ArrowLeft className="h-4 w-4 text-[#F28B55]" />
+              <ArrowLeft className="h-4 w-4 text-[#1261C9]" />
               <span>{hasActiveUnit ? `Level ${selectedLevel}` : 'English World'}</span>
             </button>
 
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#EADBC8] bg-[#FFF9EF] px-3 py-1.5 text-sm font-bold text-[#6E5D57] transition-colors hover:bg-[#FFF4DB]"
+              className="btn-liquid-outline btn-liquid-sm"
             >
-              <Home className="h-4 w-4 text-[#76BDB5]" />
+              <Home className="h-4 w-4 text-[#168FE5]" />
               <span className="hidden sm:inline">Homepage</span>
             </button>
           </div>
 
-          <h1 className="font-display text-lg font-bold text-[#3B2F2F] sm:text-xl">
+          <h1 className="font-display text-lg font-extrabold text-[#092B67] sm:text-xl">
             {headerTitle}
           </h1>
 
           {/* Level Switcher */}
           {!hasActiveUnit ? (
-            <div className="inline-flex items-center gap-1 rounded-full border border-[#EADBC8] bg-[#FFF4DB] p-1">
+            <div className="inline-flex items-center gap-1 rounded-full border border-[#1261C9]/15 bg-[#F1F7FF] p-1">
               <button
                 type="button"
                 onClick={() => setSelectedLevel(1)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-extrabold transition-all ${
+                className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-extrabold transition-all ${
                   selectedLevel === 1
-                    ? 'bg-[#F28B55] text-white'
-                    : 'text-[#6E5D57] hover:text-[#3B2F2F]'
+                    ? 'bg-[#1261C9] text-white shadow-xs'
+                    : 'text-[#4A6082] hover:text-[#092B67]'
                 }`}
               >
                 Level 1
@@ -146,10 +146,10 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
               <button
                 type="button"
                 onClick={() => setSelectedLevel(2)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-extrabold transition-all ${
+                className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-extrabold transition-all ${
                   selectedLevel === 2
-                    ? 'bg-[#76BDB5] text-white'
-                    : 'text-[#6E5D57] hover:text-[#3B2F2F]'
+                    ? 'bg-[#1261C9] text-white shadow-xs'
+                    : 'text-[#4A6082] hover:text-[#092B67]'
                 }`}
               >
                 Level 2
@@ -157,10 +157,10 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
               <button
                 type="button"
                 onClick={() => setSelectedLevel(3)}
-                className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold transition-all ${
+                className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-1 text-xs font-extrabold transition-all ${
                   selectedLevel === 3
-                    ? 'bg-[#76BDB5] text-white'
-                    : 'text-[#6E5D57] hover:text-[#3B2F2F]'
+                    ? 'bg-[#1261C9] text-white shadow-xs'
+                    : 'text-[#4A6082] hover:text-[#092B67]'
                 }`}
               >
                 <Lock className="h-3 w-3" />
@@ -206,18 +206,18 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
         )
       ) : (
         <div className="mx-auto mt-16 max-w-lg px-4 text-center">
-          <div className="rounded-[28px] border-2 border-[#B9DED1] bg-[#EEF8F4] p-8">
-            <Sparkles className="mx-auto h-10 w-10 text-[#76BDB5]" />
-            <h2 className="mt-3 font-display text-2xl font-bold text-[#3B2F2F]">
+          <div className="storybook-shadow rounded-[28px] border border-[#1261C9]/15 bg-white p-8">
+            <Sparkles className="mx-auto h-10 w-10 text-[#FFC629]" />
+            <h2 className="mt-3 font-display text-2xl font-extrabold text-[#092B67]">
               Level 3 Coming Soon
             </h2>
-            <p className="mt-2 text-sm font-medium text-[#6E5D57]">
+            <p className="mt-2 text-sm font-medium text-[#4A6082]">
               Level 3 vocabulary is being prepared. Explore Level 1 and Level 2 right now!
             </p>
             <button
               type="button"
               onClick={() => setSelectedLevel(2)}
-              className="mt-5 cursor-pointer rounded-full bg-[#76BDB5] px-6 py-2.5 font-display text-base font-semibold text-white"
+              className="btn-liquid-primary mt-5"
             >
               Go to Level 2
             </button>

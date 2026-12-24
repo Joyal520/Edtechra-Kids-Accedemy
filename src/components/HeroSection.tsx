@@ -4,6 +4,8 @@ import type { HeroContent } from '../types/homepage';
 interface HeroSectionProps {
   hero: HeroContent;
   onExploreClick: () => void;
+  ctaLabel?: string;
+  ctaSubtitle?: string;
   onFeatureSelect?: (feature: 'read' | 'play' | 'explore' | 'grow') => void;
 }
 
@@ -42,7 +44,13 @@ const FEATURES = [
   },
 ];
 
-export function HeroSection({ hero, onExploreClick, onFeatureSelect }: HeroSectionProps) {
+export function HeroSection({
+  hero,
+  onExploreClick,
+  ctaLabel = 'Start Learning',
+  ctaSubtitle,
+  onFeatureSelect,
+}: HeroSectionProps) {
   return (
     <section id="top" className="relative bg-[#F1F7FF]">
       {/* Blue Atmospheric Hero Environment */}
@@ -138,16 +146,21 @@ export function HeroSection({ hero, onExploreClick, onFeatureSelect }: HeroSecti
                 technology crafted especially for curious young minds.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <div className="mt-8 flex flex-col items-center gap-2 lg:items-start">
                 <button
                   type="button"
                   onClick={onExploreClick}
                   className="btn-liquid-gold group px-8 py-4 text-lg sm:px-9 sm:text-xl"
                 >
                   <Play className="h-5 w-5 fill-[#092B67]" />
-                  <span>Start Learning</span>
+                  <span>{ctaLabel}</span>
                   <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
+                {ctaSubtitle && (
+                  <p className="text-xs font-bold tracking-wide text-[#9FE8FF]">
+                    {ctaSubtitle}
+                  </p>
+                )}
               </div>
             </div>
 

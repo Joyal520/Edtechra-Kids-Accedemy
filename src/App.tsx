@@ -23,6 +23,15 @@ import { GrammarView } from './components/GrammarView';
 import { StudentHomeDashboard } from './components/StudentHomeDashboard';
 import { LearningLibraryView } from './components/LearningLibraryView';
 import { SettingsView } from './components/SettingsView';
+import {
+  describeRouteForResume,
+  fetchResumeStateFromCloud,
+  getResumeScope,
+  loadLocalResumeState,
+  saveLocalResumeState,
+  syncResumeStateToCloud,
+  type LearningResumeState,
+} from './services/learningResumeService';
 
 const PhonicsView = lazy(() =>
   import('./components/PhonicsView').then((mod) => ({ default: mod.PhonicsView }))
@@ -92,6 +101,90 @@ export function App() {
   const [infoTopic, setInfoTopic] = useState<'about' | 'contact' | 'privacy' | null>(null);
   const [focusProfile, setFocusProfile] = useState(false);
   const [phonicsFocusMode, setPhonicsFocusMode] = useState(false);
+  const resumeScope = getResumeScope(firebaseUser?.uid, activeStudent?.id);
+  const [resumeState, setResumeState] = useState<LearningResumeState | null>(() =>
+    loadLocalResumeState('guest')
+  );
+
+  // Sync resume state when account/student changes (local first, cloud if newer)
+  useEffect(() => {
+    let active = true;
+    const local = loadLocalResumeState(resumeScope);
+    setResumeState(local);
+
+    if (firebaseUser?.uid) {
+      fetchResumeStateFromCloud(firebaseUser.uid, activeStudent?.id).then((cloud) => {
+        if (!active || !cloud) return;
+        if (!local || new Date(cloud.updatedAt).getTime() > new Date(local.updatedAt).getTime()) {
+          saveLocalResumeState(
+            {
+              route: cloud.route,
+              sectionLabel: cloud.sectionLabel,
+              activityLabel: cloud.activityLabel,
+              itemId: cloud.itemId,
+            },
+            resumeScope
+          );
+          setResumeState(cloud);
+        }
+      });
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [resumeScope, firebaseUser?.uid, activeStudent?.id]);
+
+  // Persist last visited learning route automatically
+  useEffect(() => {
+    const info = describeRouteForResume(route);
+    if (!info) return;
+    const saved = saveLocalResumeState(info, resumeScope);
+    setResumeState(saved);
+    if (firebaseUser?.uid) {
+      syncResumeStateToCloud(saved, firebaseUser.uid, activeStudent?.id);
+    }
+  }, [route, resumeScope, firebaseUser?.uid, activeStudent?.id]);
+
+  // Listen for fine-grained lesson/activity resume messages from embedded modules
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data as
+        | {
+            type?: string;
+            route?: string;
+            sectionLabel?: string;
+            activityLabel?: string;
+            itemId?: string;
+          }
+        | undefined;
+      if (!data || data.type !== 'EDTECHRA_RESUME' || !data.route || !data.sectionLabel) return;
+      const saved = saveLocalResumeState(
+        {
+          route: data.route,
+          sectionLabel: data.sectionLabel,
+          activityLabel: data.activityLabel,
+          itemId: data.itemId,
+        },
+        resumeScope
+      );
+      setResumeState(saved);
+      if (firebaseUser?.uid) {
+        syncResumeStateToCloud(saved, firebaseUser.uid, activeStudent?.id);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [resumeScope, firebaseUser?.uid, activeStudent?.id]);
+
+  const handleSmartStartLearning = () => {
+    if (resumeState && resumeState.route) {
+      navigate(normalizeRoute(resumeState.route));
+      return;
+    }
+    navigate('/dashboard');
+  };
 
   const navigate = (nextRoute: AppRoute) => {
     setFocusProfile(false);
@@ -216,7 +309,7 @@ export function App() {
       <EmbeddedModuleView
         title="Alphabets Adventure"
         subtitle="Learn A–Z, letter tracing & picture recognition"
-        src="/assets/alphabets/index.html?v=9"
+        src="/assets/alphabets/index.html?v=10"
         backLabel="English World"
         onBack={() => navigate('/english')}
         onBackHome={() => navigate('/')}
@@ -483,7 +576,15 @@ export function App() {
             {content.visibility.showHero && content.hero.visible && (
               <HeroSection
                 hero={content.hero}
-                onExploreClick={scrollToCategories}
+                onExploreClick={handleSmartStartLearning}
+                ctaLabel={resumeState ? `Continue ${resumeState.sectionLabel}` : 'Start Learning'}
+                ctaSubtitle={
+                  resumeState?.activityLabel
+                    ? `Resume: ${resumeState.activityLabel}`
+                    : resumeState
+                      ? 'Pick up right where you left off'
+                      : undefined
+                }
                 onFeatureSelect={(feature) => {
                   if (feature === 'read') navigate('/english/stories');
                   else if (feature === 'play') navigate('/english/phonics/games');

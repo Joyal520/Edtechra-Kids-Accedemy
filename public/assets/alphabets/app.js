@@ -456,15 +456,35 @@ const lcol=l=>l.letter!==undefined?lc(l.letter):UC[l.unit.n];
 function home(){cur.fn=home;const nx=nextLesson();const nm=S.name?esc(S.name):'';
  const say=!doneCount()?`Hello${nm?', '+nm:''}! I am Penny. Let us learn the alphabet together!`:nx?`Welcome back${nm?', '+nm:''}! Ready for <b>${esc(nx.title)}</b>?`:'You finished the whole course! Amazing!';
  const weak=Object.values(S.weak).some(v=>v>0);
- let cont='';if(nx){const c=lcol(nx);cont=`<button class="cont" style="--c:${c[0]};--cd:${c[1]}" data-a="lesson" data-i="${nx.id}"><div class="cl">${nx.letter!==undefined?LET[nx.letter]+Lw(LET[nx.letter]):nx.unit.n}</div><div><small>${doneCount()?'Continue':'Start here'} · Unit ${nx.unit.n}</small><h2>${esc(nx.title)}</h2><span class="go2">${doneCount()?'Continue':'Start'}</span></div></button>`}
+ const doneN=doneCount(),totalLessons=ALL.length,starN=total(),cardN=S.cards.length;
+ let cont='';if(nx){const c=lcol(nx);cont=`<button class="cont" style="--c:${c[0]};--cd:${c[1]}" data-a="lesson" data-i="${nx.id}"><div class="cl">${nx.letter!==undefined?LET[nx.letter]+Lw(LET[nx.letter]):nx.unit.n}</div><div><small>${doneN?'Continue Learning':'Start Here'} · Unit ${nx.unit.n}</small><h2>${esc(nx.title)}</h2><span class="go2">${doneN?'Continue Lesson →':'Start Lesson →'}</span></div></button>`}
+ const pracBtn=doneN>=2?`<button class="prac" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#1261C9')}</span><span><b>Quick practice</b><span>${weak?'Polish tricky letters':'Mix of what you know'}</span></span></button>`:'';
  const units=UNITS.map(u=>{const [c,cd]=UC[u.n];const dn=u.lessons.filter(l=>S.done[l.id]).length;
   const nodes=u.lessons.map((l,i)=>{const d=S.done[l.id];const open=isOpen({...l,unit:u,idx:i});const isNext=nx&&nx.id===l.id;const off=Math.round(Math.sin(i*1.15)*62);const lcl=l.letter!==undefined?lc(l.letter):[c,cd];
    return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?'<span class="go">START</span>':''}</button><div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
   return `<section class="us" style="--c:${c};--cd:${cd}"><div class="unit"><img src="${wordImg(u.img)}" alt=""><div style="min-width:0"><small>Unit ${u.n} · ${dn} of ${u.lessons.length} done</small><h2>${esc(u.title)}</h2><div class="upb"><i style="width:${Math.round(dn/u.lessons.length*100)}%"></i></div></div></div><div class="map">${nodes}</div></section>`}).join('');
- shell('home',`<div class="top-actions"><button class="icon sound-btn" data-a="mute" aria-label="${S.mute?'Unmute sound':'Mute sound'}" title="${S.mute?'Sound off':'Sound on'}">${S.mute?NI.mute:NI.sound}</button></div>
-  <div class="hero">${mascot(104,doneCount()?'happy':'cheer')}<div class="bubble">${say}</div></div>${cont}
-  ${doneCount()>=2?`<button class="prac" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#F2A104')}</span><span><b>Quick practice</b><span>${weak?'Polish the letters you found tricky':'A mix of everything you know'}</span></span></button>`:''}${units}`);
- requestAnimationFrame(()=>{drawPaths();const n=$('.node.next');if(n&&doneCount())try{n.scrollIntoView({block:'center'})}catch(e){}});setTimeout(drawPaths,400)}
+ shell('home',`<section class="aa-hero">
+   <div class="aa-hero-top">
+    ${mascot(78,doneN?'happy':'cheer')}
+    <div class="aa-hero-copy">
+     <span class="aa-pill">Storybook Letters • A–Z</span>
+     <h1>Alphabet Adventure</h1>
+     <p>${say}</p>
+    </div>
+    <div class="aa-hero-actions">
+     <button class="icon sound-btn" data-a="cards" aria-label="Sticker book" title="Sticker book">${NI.stickers}</button>
+     <button class="icon sound-btn" data-a="parent" aria-label="Parent and teacher" title="Parent & teacher">${NI.parent}</button>
+     <button class="icon sound-btn" data-a="mute" aria-label="${S.mute?'Unmute sound':'Mute sound'}" title="${S.mute?'Sound off':'Sound on'}">${S.mute?NI.mute:NI.sound}</button>
+    </div>
+   </div>
+   <div class="aa-stats">
+    <div class="aa-stat"><b>${doneN}/${totalLessons}</b><span>Lessons Done</span></div>
+    <div class="aa-stat"><b>${starN}</b><span>Stars Earned</span></div>
+    <div class="aa-stat"><b>${cardN}/78</b><span>Stickers Won</span></div>
+   </div>
+  </section>
+  <div class="aa-quick-grid ${pracBtn?'':'single'}">${cont}${pracBtn}</div>${units}`);
+ requestAnimationFrame(()=>{drawPaths();const n=$('.node.next');if(n&&doneN)try{n.scrollIntoView({block:'center'})}catch(e){}});setTimeout(drawPaths,400)}
 
 function drawPaths(){$$('.map').forEach(m=>{const old=$('svg.path',m);if(old)old.remove();const nb=$$('.node',m);if(nb.length<2)return;const mr=m.getBoundingClientRect();
  const pts=nb.map(n=>{const b=$('.nb',n).getBoundingClientRect();return[b.left+b.width/2-mr.left,b.top+b.height/2-mr.top,n.classList.contains('done')]});
@@ -475,6 +495,7 @@ addEventListener('resize',()=>{if(cur.fn===home)drawPaths()});
 
 /* ---------- lessons ---------- */
 function runLesson(l,opts={}){
+ try{window.parent&&window.parent!==window&&window.parent.postMessage({type:'EDTECHRA_RESUME',route:'/english/alphabets',sectionLabel:'Alphabet Adventure',activityLabel:l.title||'Lesson',itemId:l.id},window.location.origin)}catch(e){}
  const col=opts.col||lcol(l);setCol(col);
  const steps=opts.steps||l.steps();const miss={};let total_=0,step=0,locked=false,ctx=null,partMiss=[];
  focus(`<div class="ltop"><button class="icon" data-a="home" aria-label="Close lesson">${ic.back}</button><div class="bar"><i></i></div><button class="icon" data-a="say" aria-label="Hear it again">${ic.spk}</button></div>
@@ -549,7 +570,7 @@ function welcome(){app.className='focus';setCol(UC[4]);
     <label class="w-label" for="nm0">What is your name?</label>
     <input id="nm0" class="fld w-input" maxlength="20" placeholder="Enter your name" aria-label="Your name" value="${esc(S.name||'')}">
     <div class="w-actions">
-     <button class="btn w-start" id="st0">Start Learning</button>
+     <button class="btn gold w-start" id="st0">Start Learning</button>
      <button class="btn ghost w-skip" id="sk0">Skip for now</button>
     </div>
    </div>

@@ -1,24 +1,24 @@
 ﻿/* Scoped styles generated from phonic/src/index.css to preserve Phonics visual identity without leaking globally */
 @layer base {
   .edtechra-phonics-root {
-    --bg-canvas: #FAF8F5;
+    --bg-canvas: #F1F7FF;
     --bg-surface: #FFFFFF;
-    --bg-muted: #F3EFE9;
-    --border-subtle: #E2DDD5;
-    --border-strong: #CBD5E1;
-    --text-primary: #14213D;
-    --text-secondary: #475569;
-    --accent-primary: #0F766E;
-    --accent-primary-hover: #115E59;
-    --accent-soft: #F0FDFA;
-    --accent-secondary: #2B5B84;
-    --success: #15803D;
-    --error: #B91C1C;
-    --warning: #B45309;
+    --bg-muted: #E6F1FF;
+    --border-subtle: #CFE0F7;
+    --border-strong: #B3CEF2;
+    --text-primary: #092B67;
+    --text-secondary: #4A6082;
+    --accent-primary: #1261C9;
+    --accent-primary-hover: #092B67;
+    --accent-soft: #E6F7FF;
+    --accent-secondary: #168FE5;
+    --success: #1D9E57;
+    --error: #DC2626;
+    --warning: #D99B00;
 
     --font-phonics: 'Andika', system-ui, -apple-system, sans-serif;
-    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Nunito', 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
   }
 
   .edtechra-phonics-root {
