@@ -30,6 +30,29 @@ const save=()=>{try{localStorage.setItem('eak3',JSON.stringify(S))}catch(e){try{
 let AC;
 function tone(f,t=.12,d=0,type='sine',v=.14){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+d;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+t+.02)}catch(e){}}
 const sfx={ok(){tone(660,.1);tone(880,.14,.09)},no(){tone(240,.2,0,'triangle',.1)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,i*.11))},tick(){tone(760,.06,0,'sine',.07)}};
+
+/* ---------- AnswerAudioManager (preloaded user-supplied audio) ---------- */
+const AnswerAudioManager=(()=>{
+ const files={correct:new Audio('audio/correct.mp3'),wrong:new Audio('audio/wrong.mp3')};
+ Object.values(files).forEach(a=>{a.preload='auto';try{a.load()}catch(e){}});
+ let active=null,lastAt=0,lastKey='';
+ function stop(){if(active){try{active.pause();active.currentTime=0}catch(e){}active=null}}
+ function play(key){
+  if(S.mute)return;
+  const now=Date.now();
+  if(key===lastKey&&now-lastAt<220)return;
+  lastAt=now;lastKey=key;
+  stop();
+  const a=files[key];
+  if(!a)return;
+  try{
+   a.currentTime=0;
+   active=a;
+   a.play().catch(()=>{active=null;if(key==='correct')sfx.ok();else sfx.no()});
+  }catch(e){active=null;if(key==='correct')sfx.ok();else sfx.no()}
+ }
+ return{correct:()=>play('correct'),wrong:()=>play('wrong'),stop};
+})();
 const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const N=c=>'\u2039'+U(c)+'\u203A';
 const W=w=>'\u00AB'+w+'\u00BB';
@@ -111,20 +134,127 @@ const tl=(c,ok,x={})=>({h:c,cls:'tl',ok,say:N(c),l:U(c),...x});
 const numTile=(n,ok)=>({h:String(n),cls:'tl',ok,say:NUMW[n]});
 const picOpt=(stem,word,ok,l)=>({h:`<img src="${wordImg(stem)}" alt=""><span class="lab">&nbsp;</span>`,cls:'pc pcq',ok,word,say:W(word),l});
 
-/* multi-round quiz: gen(k) -> {say, prompt(html), items:[{h,cls,ok,say,l,word}], cols} ; round ends when every ok item is tapped */
+/* Reusable Tap the Letter / Quiz UI Helpers */
+const formatQuestionHtml=t=>{
+ const raw=plain(t);
+ return esc(raw).replace(/\b([A-Za-z])(\.?)$/,'<span class="tl-target-ch">$1</span>$2');
+};
+const LearningProgressBar=pct=>`<div class="tl-pbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(4,Math.min(100,pct))}%"></i></div>`;
+const StarRewardCounter=(earned,total)=>`<div class="tl-star-badge" aria-label="${earned} of ${total} stars"><img src="celebration/star.png" alt=""><span>${earned} / ${total}</span></div>`;
+const QuestionSpeechBubble=html=>`<div class="tl-bubble-wrap"><div class="tl-bubble">${html}</div><span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
+const MascotFeedback=()=>`<div class="tl-mascot-wrap" id="tl-mascot"><img src="tap-game/mascot-point.png" alt="EdTechra mascot" class="tl-mascot-img"><span class="tl-float-msg" id="tl-float-msg" aria-live="polite"></span></div>`;
+function spawnStarBurst(btn){
+ const wrap=document.createElement('span');wrap.className='tl-burst';wrap.setAttribute('aria-hidden','true');
+ for(let i=0;i<6;i++){
+  const s=document.createElement('img');s.src='celebration/star.png';s.className='tl-burst-star';
+  const ang=(i*60)*(Math.PI/180);
+  s.style.setProperty('--bx',Math.round(Math.cos(ang)*56)+'px');
+  s.style.setProperty('--by',Math.round(Math.sin(ang)*52-10)+'px');
+  s.style.animationDelay=(i*0.03)+'s';
+  wrap.appendChild(s);
+ }
+ btn.appendChild(wrap);
+ setTimeout(()=>wrap.remove(),760);
+}
+const GOOD_MSGS=['Amazing!','Brilliant!','Well done!','Fantastic!'];
+
+/* multi-round quiz: upgraded sky-blue Tap the Letter game experience across ALL Alphabet lessons */
 function quiz(box,ctx,{rounds,gen}){
- let k=0;const wrap=el('<div class="qc"><div class="rd"></div><div class="qp"></div><div class="qo"></div></div>');box.append(wrap);
- function show(){const r=gen(k);ctx.say(r.say);
-  $('.rd',wrap).innerHTML=Array.from({length:rounds},(_,j)=>`<i class="${j<k?'on':j===k?'cur':''}"></i>`).join('');
+ let k=0;let earned=0;let msgTimer=0;
+ app.classList.add('tl-quiz-mode');
+ const oldClean=ctx.cleanup;
+ ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
+ const stageEl=box.closest('.stage')||box;
+ const lwEl=box.closest('.lw');
+ if(lwEl){lwEl.classList.add('tl-lw-game')}
+ const wrap=el(`<div class="tl-game">
+  <img src="tap-game/cloud-small.png" class="tl-bg-cloud" alt="" aria-hidden="true">
+  <div class="tl-top-row">
+   ${LearningProgressBar(8)}
+   ${StarRewardCounter(0,rounds)}
+  </div>
+  <div class="tl-q-area">
+   ${MascotFeedback()}
+   <div class="tl-q-col">
+    <div id="tl-bubble-slot"></div>
+    <div class="qp tl-qp"></div>
+   </div>
+  </div>
+  <div class="tl-tray">
+   <div class="qo tl-qo"></div>
+  </div>
+  <div class="rd tl-rd"></div>
+  <div class="tl-scenery" aria-hidden="true">
+   <img src="tap-game/books-flowers.png" class="tl-sc-books" alt="">
+   <img src="tap-game/bird-rock.png" class="tl-sc-bird" alt="">
+   <img src="tap-game/grass-strip.png" class="tl-sc-grass" alt="">
+  </div>
+ </div>`);
+ box.append(wrap);
+ const mascotEl=$('#tl-mascot',wrap);
+ const msgEl=$('#tl-float-msg',wrap);
+ const starBadgeSpan=$('.tl-star-badge span',wrap);
+ const pbarFill=$('.tl-pbar i',wrap);
+ function flashFeedback(kind,text){
+  clearTimeout(msgTimer);
+  mascotEl.classList.remove('is-happy','is-encourage');
+  void mascotEl.offsetWidth;
+  mascotEl.classList.add(kind==='ok'?'is-happy':'is-encourage');
+  msgEl.textContent=text;
+  msgEl.className='tl-float-msg show '+kind;
+  msgTimer=setTimeout(()=>{msgEl.classList.remove('show');mascotEl.classList.remove('is-happy','is-encourage')},kind==='ok'?1100:1050);
+ }
+ function show(){
+  const r=gen(k);
+  const bubbleSlot=$('#tl-bubble-slot',wrap);
+  bubbleSlot.innerHTML=QuestionSpeechBubble(formatQuestionHtml(r.say));
+  ctx.say(r.say);
+  pbarFill.style.width=Math.max(6,Math.round((k/Math.max(1,rounds))*100))+'%';
+  starBadgeSpan.textContent=`${earned} / ${rounds}`;
+  $('.rd',wrap).innerHTML=Array.from({length:rounds},(_,j)=>`<i class="${j<k?'on':j===k?'cur':''}">${j<k?'✓':''}</i>`).join('');
   $('.qp',wrap).innerHTML=r.prompt||'';
-  const qo=$('.qo',wrap);qo.style.gridTemplateColumns=`repeat(${r.cols||3},1fr)`;qo.className='qo'+(r.cls?' '+r.cls:'');
-  qo.innerHTML=r.items.map((it,i)=>`<button class="opt ${it.cls||'tl'}" data-i="${i}" data-ok="${it.ok?1:0}" ${it.l?`data-l="${it.l}"`:''}>${it.h}</button>`).join('');
-  const need=r.items.filter(i=>i.ok).length;let found=0;let lock=false;
-  qo.onclick=async e=>{const b=e.target.closest('.opt');if(!b||lock||b.classList.contains('found')||b.classList.contains('dim'))return;const it=r.items[+b.dataset.i];
-   if(it.ok){b.classList.add('found','ok');sfx.ok();buzz(10);if(it.word){$('.lab',b).textContent=it.word}speak(it.say);found++;
-    if(found>=need){lock=true;await wait(850);k++;if(k>=rounds)ctx.done();else show()}}
-   else{b.classList.add('dim');wob(b);if(it.word)$('.lab',b).textContent=it.word;speak(it.say);ctx.miss(it.l||r.l)}}}
- show()}
+  const cols=r.cols||3;
+  const qo=$('.qo',wrap);
+  qo.className=`qo tl-qo cols-${cols}`+(r.cls?' '+r.cls:'');
+  qo.innerHTML=r.items.map((it,i)=>`<button class="opt tl-ans ${it.cls||'tl'}" data-i="${i}" data-ok="${it.ok?1:0}" ${it.l?`data-l="${it.l}"`:''}>${it.h}</button>`).join('');
+  const need=r.items.filter(i=>i.ok).length;let found=0;let lock=false;let roundMissed=false;
+  qo.onclick=async e=>{
+   const b=e.target.closest('.opt');
+   if(!b||lock||b.classList.contains('found')||b.classList.contains('dim'))return;
+   const it=r.items[+b.dataset.i];
+   if(it.ok){
+    b.classList.remove('wrong-soft');
+    b.classList.add('found','ok','is-correct');
+    spawnStarBurst(b);
+    AnswerAudioManager.correct();
+    buzz(10);
+    if(it.word){const lb=$('.lab',b);if(lb)lb.textContent=it.word}
+    flashFeedback('ok',GOOD_MSGS[(k+found)%GOOD_MSGS.length]);
+    found++;
+    if(found>=need){
+     lock=true;
+     if(!roundMissed)earned++;
+     starBadgeSpan.textContent=`${earned} / ${rounds}`;
+     pbarFill.style.width=Math.round(((k+1)/Math.max(1,rounds))*100)+'%';
+     await wait(950);
+     k++;
+     if(k>=rounds){ctx.done()}else{show()}
+    }
+   }else{
+    roundMissed=true;
+    b.classList.remove('wrong-soft');
+    void b.offsetWidth;
+    b.classList.add('wrong-soft','dim');
+    wob(b);
+    AnswerAudioManager.wrong();
+    if(it.word){const lb=$('.lab',b);if(lb)lb.textContent=it.word}
+    flashFeedback('no','Try again!');
+    ctx.miss(it.l||r.l);
+   }
+  };
+ }
+ show();
+}
 
 /* slots: fill gaps with tiles (drag or tap). seq=[{c,blank}] , tiles=[c] */
 function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
@@ -501,11 +631,11 @@ function runLesson(l,opts={}){
  focus(`<div class="ltop"><button class="icon" data-a="home" aria-label="Close lesson">${ic.back}</button><div class="bar"><i></i></div><button class="icon" data-a="say" aria-label="Hear it again">${ic.spk}</button></div>
   <div class="mrow">${mascot(86)}<div class="bubble" id="say"></div></div><div class="stage" id="stage"></div>`);setCol(col);
  let lastSay='';window.__say=()=>speak(lastSay);
- function run(){const s=steps[step];locked=false;let stepMiss=0;$('.bar i').style.width=Math.max(4,step/steps.length*100)+'%';
+ function run(){const s=steps[step];locked=false;let stepMiss=0;app.classList.remove('tl-quiz-mode');const lwEl=$('.lw');if(lwEl)lwEl.classList.remove('tl-lw-game');$('.bar i').style.width=Math.max(4,step/steps.length*100)+'%';
   const old=$('#stage');const stage=old.cloneNode(false);old.replaceWith(stage);
   ctx={col:col[0],say:t=>{lastSay=t;$('#say').textContent=plain(t);speak(t)},
    done:async()=>{if(locked)return;locked=true;if(ctx.cleanup)ctx.cleanup();partMiss.push(stepMiss);sfx.win();{const pr=['Great!','Super!','Brilliant!','Well done!'][step%4];sheet(pr,'ok');speak(pr)}await wait(950);step++;if(step>=steps.length)finish();else run()},
-   miss:(letter)=>{stepMiss++;miss[s.id]=(miss[s.id]||0)+1;total_++;if(letter)S.weak[letter]=(S.weak[letter]||0)+1;sfx.no();buzz(30);sheet(['Nearly! Try again.','Have another go!','Oops! Try again.'][total_%3],'no')}};
+   miss:(letter)=>{stepMiss++;miss[s.id]=(miss[s.id]||0)+1;total_++;if(letter)S.weak[letter]=(S.weak[letter]||0)+1;buzz(30);if(!app.classList.contains('tl-quiz-mode')){sfx.no();sheet(['Nearly! Try again.','Have another go!','Oops! Try again.'][total_%3],'no')}}};
   ctx.say(s.say);s.run(stage,ctx)}
  function finish(){const stars=total_<=2?3:total_<=6?2:1;
   if(opts.practice){for(const k in S.weak)if(S.weak[k]>0&&total_<=2)S.weak[k]=Math.max(0,S.weak[k]-1);streak();save();return practiceDone(stars)}
