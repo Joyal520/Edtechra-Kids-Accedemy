@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { ArrowLeft, Home } from 'lucide-react';
 
 interface EmbeddedModuleViewProps {
@@ -5,6 +6,7 @@ interface EmbeddedModuleViewProps {
   subtitle: string;
   src: string;
   backLabel: string;
+  iframeRef?: RefObject<HTMLIFrameElement | null>;
   onBack: () => void;
   onBackHome: () => void;
 }
@@ -14,6 +16,7 @@ export function EmbeddedModuleView({
   subtitle,
   src,
   backLabel,
+  iframeRef,
   onBack,
   onBackHome,
 }: EmbeddedModuleViewProps) {
@@ -65,6 +68,7 @@ export function EmbeddedModuleView({
 
       <main className="min-h-0 flex-1 overflow-hidden bg-[#0E84E8]">
         <iframe
+          ref={iframeRef}
           src={src}
           title={title}
           className="block h-full w-full border-0 bg-[#F1F7FF]"

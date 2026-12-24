@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { DEFAULT_HOME_CONTENT } from './data/fallbackHomeContent';
 import { fetchHomeContent, type HomeContentSource } from './firebase/firestore';
@@ -101,6 +101,7 @@ export function App() {
   const [infoTopic, setInfoTopic] = useState<'about' | 'contact' | 'privacy' | null>(null);
   const [focusProfile, setFocusProfile] = useState(false);
   const [phonicsFocusMode, setPhonicsFocusMode] = useState(false);
+  const alphabetsIframeRef = useRef<HTMLIFrameElement | null>(null);
   const resumeScope = getResumeScope(firebaseUser?.uid, activeStudent?.id);
   const [resumeState, setResumeState] = useState<LearningResumeState | null>(() =>
     loadLocalResumeState('guest')
@@ -146,7 +147,7 @@ export function App() {
     }
   }, [route, resumeScope, firebaseUser?.uid, activeStudent?.id]);
 
-  // Listen for fine-grained lesson/activity resume messages from embedded modules
+  // Listen for fine-grained lesson/activity resume messages & roadmap navigation from embedded modules
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
@@ -159,7 +160,12 @@ export function App() {
             itemId?: string;
           }
         | undefined;
-      if (!data || data.type !== 'EDTECHRA_RESUME' || !data.route || !data.sectionLabel) return;
+      if (!data) return;
+      if (data.type === 'EDTECHRA_AT_HOME') {
+        navigate('/english');
+        return;
+      }
+      if (data.type !== 'EDTECHRA_RESUME' || !data.route || !data.sectionLabel) return;
       const saved = saveLocalResumeState(
         {
           route: data.route,
@@ -309,9 +315,17 @@ export function App() {
       <EmbeddedModuleView
         title="Alphabets Adventure"
         subtitle="Learn A–Z, letter tracing & picture recognition"
-        src="/assets/alphabets/index.html?v=18"
-        backLabel="English World"
-        onBack={() => navigate('/english')}
+        src="/assets/alphabets/index.html?v=19"
+        backLabel="Back"
+        iframeRef={alphabetsIframeRef}
+        onBack={() => {
+          const win = alphabetsIframeRef.current?.contentWindow;
+          if (win) {
+            win.postMessage({ type: 'EDTECHRA_NAV_HOME' }, window.location.origin);
+          } else {
+            navigate('/english');
+          }
+        }}
         onBackHome={() => navigate('/')}
       />
     );

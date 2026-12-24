@@ -2552,6 +2552,148 @@ canvas.cf {
 }
 
 /* ==========================================================================
+   Interactive 3D Cartoon Train — Missing Letters & Sequence Carriages
+   ========================================================================== */
+.tr-stage {
+  position: relative;
+  z-index: 3;
+  width: min(940px, 100%);
+  margin: 8px auto 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tr-train {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.tr-train.multi-row {
+  flex-wrap: wrap;
+  gap: 8px 2px;
+  justify-content: center;
+}
+
+.tr-loco {
+  width: clamp(92px, 14vw, 152px);
+  height: auto;
+  object-fit: contain;
+  flex: none;
+  margin-right: -6px;
+  filter: drop-shadow(0 8px 14px rgba(9, 43, 103, 0.25));
+  animation: trChug 2.8s ease-in-out infinite;
+}
+
+@keyframes trChug {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.tr-car {
+  position: relative;
+  width: clamp(72px, 12.2vw, 128px);
+  aspect-ratio: 262 / 303;
+  background: var(--car-bg) center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin: 0 -2px;
+  filter: drop-shadow(0 8px 12px rgba(9, 43, 103, 0.22));
+}
+
+.tr-car.sm {
+  width: clamp(56px, 8.6vw, 90px);
+}
+
+.tr-fixed,
+.tr-slot {
+  position: relative !important;
+  top: -3% !important;
+  width: 68% !important;
+  height: 44% !important;
+  min-width: 0 !important;
+  aspect-ratio: auto !important;
+  border-radius: 14px !important;
+  display: grid !important;
+  place-items: center !important;
+  font: 700 clamp(22px, 3.6vw, 40px) / 1 "Andika", "Fredoka", sans-serif !important;
+  box-shadow: none !important;
+}
+
+.tr-car.sm .tr-fixed,
+.tr-car.sm .tr-slot {
+  font-size: clamp(16px, 2.4vw, 28px) !important;
+  border-radius: 10px !important;
+}
+
+.tr-fixed {
+  background: transparent !important;
+  border: 0 !important;
+  color: #092B67 !important;
+}
+
+.tr-slot {
+  background: rgba(212, 238, 255, 0.92) !important;
+  border: 2.5px dashed #1678DB !important;
+  color: #1678DB !important;
+  transition: transform 150ms ease, background 150ms ease !important;
+}
+
+.tr-slot.hot {
+  background: #FFF6CC !important;
+  border-color: #FFC629 !important;
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(255, 214, 70, 0.9) !important;
+}
+
+.tr-slot.filled,
+.tr-slot.tr-ok {
+  background: linear-gradient(180deg, #6CE844 0%, #2CB81C 100%) !important;
+  border: 2.5px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+  animation: tlCorrectBounce 0.5s cubic-bezier(0.2, 1.45, 0.38, 1);
+}
+
+.tr-track {
+  width: 96%;
+  height: clamp(22px, 3.4vw, 34px);
+  margin-top: -8px;
+  background: url("train-game/track.png") left center / auto 100% repeat-x;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 4px 6px rgba(9, 43, 103, 0.2));
+}
+
+.tr-train.multi-row + .tr-track {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .tr-train.single-row {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 4px 6px;
+  }
+  .tr-loco {
+    width: 76px;
+  }
+  .tr-car {
+    width: 64px;
+  }
+  .tr-car.sm {
+    width: 52px;
+  }
+}
+
+/* ==========================================================================
    Meet the Letter (A–Z) Redesign — Synced Capital/Small Highlight & Vocab Cards
    ========================================================================== */
 .mt-game {

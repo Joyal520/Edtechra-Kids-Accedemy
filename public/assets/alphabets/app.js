@@ -268,20 +268,28 @@ function quiz(box,ctx,{rounds,gen}){
  show();
 }
 
-/* slots: Missing Letter & Sequence Completion — wooden cream board + dedicated bottom choice tray */
+/* slots: Interactive 3D Cartoon Train — dynamic carriages + separate bottom letter choice tray */
 function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
  if(say)ctx.say(say);
- app.classList.add('tl-quiz-mode','ml-mode');
+ app.classList.add('tl-quiz-mode','ml-mode','tr-mode');
  const oldClean=ctx.cleanup;
- ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','ml-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
+ ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','ml-mode','tr-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
  const lwEl=box.closest('.lw');
  if(lwEl)lwEl.classList.add('tl-lw-game');
  const n=seq.length;
- const gc=cols||Math.min(n,n<=5?n:n<=8?4:n<=10?5:7);
  const totalGaps=seq.filter(s=>s.blank).length;
  let placed=0;
  let msgTimer=0;
- const wrap=el(`<div class="ml-game">
+ const isShort=n<=6;
+ const cars=['carriage-yellow.png','carriage-purple.png','carriage-blue.png'];
+ const carriagesHtml=seq.map((s,idx)=>{
+  const carImg=cars[s.blank?(idx%2===0?1:0):(idx%cars.length)];
+  const inner=s.blank
+   ?`<div class="tl slot tr-slot" data-l="${s.c}" aria-label="Missing letter slot">?</div>`
+   :`<div class="tl fix tr-fixed" data-fixed="1">${s.c}</div>`;
+  return `<div class="tr-car ${sm?'sm':''}" style="--car-bg:url('train-game/${carImg}')">${inner}</div>`;
+ }).join('');
+ const wrap=el(`<div class="ml-game tr-game">
   <img src="missing-game/leaf-branch.png" class="ml-branch" alt="" aria-hidden="true">
   <div class="ml-top-row">
    <div class="tl-pbar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"><i id="ml-bar" style="width:${Math.max(5,Math.round(1/Math.max(1,totalGaps)*100))}%"></i></div>
@@ -293,17 +301,19 @@ function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
     <span class="tl-float-msg" id="ml-float-msg" aria-live="polite"></span>
    </div>
    <div class="tl-bubble-wrap ml-bubble-wrap">
-    <div class="tl-bubble ml-bubble">${esc(plain(say||'Fill the missing letters!'))}</div>
+    <div class="tl-bubble ml-bubble">${esc(plain(say||'Put the missing letters on the train.'))}</div>
     <span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span>
    </div>
   </div>
-  <div class="ml-board">
-   <div class="ml-seq ${sm?'sm':''}" id="tr" style="grid-template-columns:repeat(${gc},minmax(0,1fr))">
-    ${seq.map(s=>s.blank?`<div class="tl slot ml-slot" data-l="${s.c}" aria-label="Missing letter slot">?</div>`:`<div class="tl fix ml-fixed" data-fixed="1">${s.c}</div>`).join('')}
+  <div class="tr-stage">
+   <div class="tr-train ${isShort?'single-row':'multi-row'}" id="tr">
+    ${isShort?'<img src="train-game/locomotive.png" class="tr-loco" alt="Train engine">':''}
+    ${carriagesHtml}
    </div>
+   <div class="tr-track" aria-hidden="true"></div>
   </div>
   <div class="ml-tray-wrap">
-   <div class="ml-tray-label">Drag or tap a letter to fill the gap</div>
+   <div class="ml-tray-label">Drag or tap a letter to fill the gap.</div>
    <div class="ml-tray ${sm?'sm':''}" id="op">
     ${tiles.map(c=>`<div class="tl ml-tile" data-l="${c}">${c}</div>`).join('')}
    </div>
@@ -330,7 +340,7 @@ function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
  }
  dragTiles(wrap,'#op .tl','#tr .slot',(t,s)=>{
   if(t.dataset.l===s.dataset.l){
-   s.classList.add('filled','ml-ok');
+   s.classList.add('filled','tr-ok');
    s.textContent=s.dataset.l;
    t.classList.add('gone');
    placed++;
@@ -1138,6 +1148,16 @@ app.addEventListener('click',e=>{const a=e.target.closest('[data-a]');const n=e.
  if(k==='mute'){S.mute=!S.mute;save();try{speechSynthesis.cancel()}catch(e){}if(curAud)try{curAud.pause()}catch(e){}return(cur.fn||home)()}
  if(k==='reset1'){$('#rz').innerHTML='<p class="note" style="text-align:left">Delete all progress, stickers and pictures?</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn bad" data-a="reset2">Yes, delete</button><button class="btn ghost" data-a="parent">Keep</button></div>';return}
  if(k==='reset2'){S={done:{},weak:{},streak:0,last:'',cards:[],art:[],mute:S.mute,unlockAll:false,name:'',cert:null,welcomed:false};save();return welcome()}});
+window.addEventListener('message',e=>{
+ if(e.origin!==window.location.origin)return;
+ if(e.data&&e.data.type==='EDTECHRA_NAV_HOME'){
+  if(app.className!=='shell'||cur.fn!==home){
+   home();
+  }else{
+   try{window.parent&&window.parent.postMessage({type:'EDTECHRA_AT_HOME'},window.location.origin)}catch(err){}
+  }
+ }
+});
 try{if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.__app={ALL,UNITS,S};
 if(S.welcomed||doneCount())home();else welcome();
