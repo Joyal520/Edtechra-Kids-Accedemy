@@ -8,9 +8,9 @@ const wordImg=(s,d='img')=>IMGS?IMGS[d+'/'+s]:`https://pub-5b308f0d53ca4cf3bf3ad
 /* ---------- constants ---------- */
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const LN={A:'ay',B:'bee',C:'see',D:'dee',E:'ee',F:'ef',G:'jee',H:'aitch',I:'eye',J:'jay',K:'kay',L:'el',M:'em',N:'en',O:'oh',P:'pee',Q:'cue',R:'ar',S:'ess',T:'tee',U:'you',V:'vee',W:'double you',X:'ex',Y:'why',Z:'zed'};
-const UC={1:['#E58052','#B85B30'],2:['#DBA634','#A17415'],3:['#6BA3C7','#437596'],4:['#6BA876','#457D4F'],5:['#9B85C9','#6B559B'],6:['#D97D7D','#A64D4D']};
-const LCOL=[['#EF4F5C','#B3283A'],['#2C8CE8','#1457A8'],['#F2A104','#965F00'],['#3AB26B','#1B7544'],['#8A5CF5','#5A32C2'],['#E0409A','#A3226E']];
-const PAL=['#EF4F5C','#F2A104','#FFD23F','#3AB26B','#2C8CE8','#8A5CF5','#E0409A','#8B5E3C'];
+const UC={1:['#1261C9','#092B67'],2:['#168FE5','#0D5FA8'],3:['#16B9E8','#0D86B8'],4:['#1D9E57','#147A42'],5:['#2563EB','#1E3A8A'],6:['#E6A800','#B37F00']};
+const LCOL=[['#1261C9','#092B67'],['#168FE5','#0D5FA8'],['#16B9E8','#0D86B8'],['#1D9E57','#147A42'],['#3B82F6','#1D4ED8'],['#E6A800','#B37F00']];
+const PAL=['#1261C9','#168FE5','#FFC629','#1D9E57','#16B9E8','#6D4AFF','#3B82F6','#092B67'];
 const U=c=>c.toUpperCase(),Lw=c=>c.toLowerCase();
 
 /* ---------- helpers ---------- */
@@ -749,43 +749,77 @@ function shell(active,inner){app.className='shell';app.style.removeProperty('--c
 const lcol=l=>l.letter!==undefined?lc(l.letter):UC[l.unit.n];
 
 function home(){cur.fn=home;const nx=nextLesson();const nm=S.name?esc(S.name):'';
- const say=!doneCount()?`Hello${nm?', '+nm:''}! I am Penny. Let us learn the alphabet together!`:nx?`Welcome back${nm?', '+nm:''}! Ready for <b>${esc(nx.title)}</b>?`:'You finished the whole course! Amazing!';
  const weak=Object.values(S.weak).some(v=>v>0);
  const doneN=doneCount(),totalLessons=ALL.length,starN=total(),cardN=S.cards.length;
- let cont='';if(nx){const c=lcol(nx);cont=`<button class="cont" style="--c:${c[0]};--cd:${c[1]}" data-a="lesson" data-i="${nx.id}"><div class="cl">${nx.letter!==undefined?LET[nx.letter]+Lw(LET[nx.letter]):nx.unit.n}</div><div><small>${doneN?'Continue Learning':'Start Here'} · Unit ${nx.unit.n}</small><h2>${esc(nx.title)}</h2><span class="go2">${doneN?'Continue Lesson →':'Start Lesson →'}</span></div></button>`}
- const pracBtn=doneN>=2?`<button class="prac" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#1261C9')}</span><span><b>Quick practice</b><span>${weak?'Polish tricky letters':'Mix of what you know'}</span></span></button>`:'';
+ const unitDoneCount=nx?nx.unit.lessons.filter(l=>S.done[l.id]).length:0;
+ const unitTotal=nx?nx.unit.lessons.length:1;
+ const unitPct=Math.round((unitDoneCount/Math.max(1,unitTotal))*100);
+ let cont='';
+ if(nx){
+  cont=`<button class="aa-cont-card" data-a="lesson" data-i="${nx.id}">
+   <div class="aa-cont-icon" aria-hidden="true">${nx.letter!==undefined?LET[nx.letter]+Lw(LET[nx.letter]):'🧩'}</div>
+   <div class="aa-cont-info">
+    <span class="aa-cont-pill">${doneN?'Continue Learning':'Start Learning'} • Unit ${nx.unit.n}</span>
+    <h2>${esc(nx.title)}</h2>
+    <div class="aa-cont-prog"><div class="aa-cont-track"><i style="width:${Math.max(6,unitPct)}%"></i></div><span>${unitDoneCount} of ${unitTotal}</span></div>
+   </div>
+   <span class="aa-cont-btn"><span aria-hidden="true">▶</span><span>${doneN?'Continue Lesson':'Start Lesson'}</span></span>
+  </button>`;
+ }
+ const pracBtn=doneN>=2?`<button class="aa-prac-card" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#1261C9')}</span><span><b>Quick Practice</b><span>${weak?'Polish tricky letters':'Mix of what you know'}</span></span><span class="aa-prac-go">Play →</span></button>`:'';
  const units=UNITS.map(u=>{const [c,cd]=UC[u.n];const dn=u.lessons.filter(l=>S.done[l.id]).length;
   const nodes=u.lessons.map((l,i)=>{const d=S.done[l.id];const open=isOpen({...l,unit:u,idx:i});const isNext=nx&&nx.id===l.id;const off=Math.round(Math.sin(i*1.15)*62);const lcl=l.letter!==undefined?lc(l.letter):[c,cd];
-   return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?'<span class="go">START</span>':''}</button><div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
-  return `<section class="us" style="--c:${c};--cd:${cd}"><div class="unit"><img src="${wordImg(u.img)}" alt=""><div style="min-width:0"><small>Unit ${u.n} · ${dn} of ${u.lessons.length} done</small><h2>${esc(u.title)}</h2><div class="upb"><i style="width:${Math.round(dn/u.lessons.length*100)}%"></i></div></div></div><div class="map">${nodes}</div></section>`}).join('');
- shell('home',`<section class="aa-hero">
-   <div class="aa-hero-top">
-    ${mascot(78,doneN?'happy':'cheer')}
-    <div class="aa-hero-copy">
-     <span class="aa-pill">Storybook Letters • A–Z</span>
-     <h1>Alphabet Adventure</h1>
-     <p>${say}</p>
-    </div>
-    <div class="aa-hero-actions">
-     <button class="icon sound-btn" data-a="cards" aria-label="Sticker book" title="Sticker book">${NI.stickers}</button>
-     <button class="icon sound-btn" data-a="parent" aria-label="Parent and teacher" title="Parent & teacher">${NI.parent}</button>
-     <button class="icon sound-btn" data-a="mute" aria-label="${S.mute?'Unmute sound':'Mute sound'}" title="${S.mute?'Sound off':'Sound on'}">${S.mute?NI.mute:NI.sound}</button>
+   return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?'<span class="go">▶ START</span>':''}</button><div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
+  return `<section class="us" style="--c:${c};--cd:${cd}"><div class="unit"><img src="${wordImg(u.img)}" alt=""><div style="min-width:0;flex:1"><small>Unit ${u.n} • ${dn} of ${u.lessons.length} done</small><h2>${esc(u.title)}</h2><div class="upb"><i style="width:${Math.round(dn/u.lessons.length*100)}%"></i></div></div></div><div class="map">${nodes}</div></section>`}).join('');
+ shell('home',`<section class="aa-dash-hero">
+   <img src="celebration/butterfly-left.png" class="aa-deco-bf1" alt="" aria-hidden="true">
+   <img src="celebration/butterfly-right.png" class="aa-deco-bf2" alt="" aria-hidden="true">
+   <img src="tap-game/cloud-small.png" class="aa-deco-cloud" alt="" aria-hidden="true">
+   <div class="aa-dash-topbar">
+    <div class="aa-dash-greeting">${nm?`Hi, ${nm}!`:'Welcome Explorer!'}</div>
+    <div class="aa-dash-tools">
+     <button class="aa-tool-btn" data-a="cards" aria-label="Sticker book" title="Sticker book">${NI.stickers}<span>Stickers</span></button>
+     <button class="aa-tool-btn" data-a="parent" aria-label="Parent and teacher" title="Parent & teacher">${NI.parent}<span>Grown-ups</span></button>
+     <button class="aa-tool-btn aa-tool-icon" data-a="mute" aria-label="${S.mute?'Unmute sound':'Mute sound'}" title="${S.mute?'Sound off':'Sound on'}">${S.mute?NI.mute:NI.sound}</button>
     </div>
    </div>
-   <div class="aa-stats">
-    <div class="aa-stat"><b>${doneN}/${totalLessons}</b><span>Lessons Done</span></div>
-    <div class="aa-stat"><b>${starN}</b><span>Stars Earned</span></div>
-    <div class="aa-stat"><b>${cardN}/78</b><span>Stickers Won</span></div>
+   <div class="aa-dash-grid">
+    <div class="aa-dash-mascot">
+     <img src="mascot-full.png" alt="EdTechra mascot">
+    </div>
+    <div class="aa-dash-center">
+     <div class="aa-title-row">
+      <div class="aa-title-cloud">
+       <h1>Alphabet <span>Adventure</span></h1>
+       <span class="aa-subtitle-ribbon">Let's Explore the Letters!</span>
+      </div>
+      <div class="aa-glass-stats">
+       <div class="aa-gstat"><span class="aa-gs-ic">📖</span><b>${doneN}/${totalLessons}</b><small>Lessons</small></div>
+       <div class="aa-gstat"><span class="aa-gs-ic">⭐</span><b>${starN}</b><small>Stars</small></div>
+       <div class="aa-gstat"><span class="aa-gs-ic">🏅</span><b>${cardN}/78</b><small>Stickers</small></div>
+      </div>
+     </div>
+     ${cont}
+     ${pracBtn}
+    </div>
+   </div>
+   <div class="aa-dash-meadow" aria-hidden="true">
+    <img src="tap-game/books-flowers.png" class="aa-m-books" alt="">
+    <img src="tap-game/bird-rock.png" class="aa-m-bird" alt="">
    </div>
   </section>
-  <div class="aa-quick-grid ${pracBtn?'':'single'}">${cont}${pracBtn}</div>${units}`);
+  <div class="aa-journey-head">
+   <h2>Your Learning Journey</h2>
+   <span>Complete each step to unlock the next adventure!</span>
+  </div>
+  ${units}`);
  requestAnimationFrame(()=>{drawPaths();const n=$('.node.next');if(n&&doneN)try{n.scrollIntoView({block:'center'})}catch(e){}});setTimeout(drawPaths,400)}
 
 function drawPaths(){$$('.map').forEach(m=>{const old=$('svg.path',m);if(old)old.remove();const nb=$$('.node',m);if(nb.length<2)return;const mr=m.getBoundingClientRect();
  const pts=nb.map(n=>{const b=$('.nb',n).getBoundingClientRect();return[b.left+b.width/2-mr.left,b.top+b.height/2-mr.top,n.classList.contains('done')]});
  let all='',dn='';pts.slice(1).forEach((p,i)=>{const q=pts[i],my=(q[1]+p[1])/2,seg=` M${q[0]} ${q[1]} C${q[0]} ${my} ${p[0]} ${my} ${p[0]} ${p[1]}`;all+=seg;if(q[2])dn+=seg});
  const s=document.createElementNS(NS,'svg');s.setAttribute('class','path');s.setAttribute('viewBox',`0 0 ${mr.width} ${mr.height}`);s.style.color='var(--c)';
- s.innerHTML=`<path d="${all}" fill="none" stroke="#DDD2BA" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 20"/><path d="${dn}" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" opacity=".55"/>`;m.prepend(s)})}
+ s.innerHTML=`<path d="${all}" fill="none" stroke="#B7D7F6" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/><path d="${dn}" fill="none" stroke="#168FE5" stroke-width="12" stroke-linecap="round" opacity=".7"/>`;m.prepend(s)})}
 addEventListener('resize',()=>{if(cur.fn===home)drawPaths()});
 
 /* ---------- lessons ---------- */

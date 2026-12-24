@@ -1,4 +1,4 @@
-/* EdTechra Kids Academy — Alphabet Adventure Visual System
+﻿/* EdTechra Kids Academy â€” Alphabet Adventure Visual System
    Warm ivory & cream storybook aesthetic, dark chocolate ink, soft teal & coral accents. */
 :root {
   --paper: #F1F7FF;
@@ -36,6 +36,7 @@ body {
   margin: 0;
   min-height: 100%;
   overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body {
@@ -801,6 +802,13 @@ input:focus-visible {
   height: 40px;
 }
 
+.node.locked .nb {
+  background: linear-gradient(180deg, #DDE9F7 0%, #C3D4EA 100%);
+  color: #6B82A3;
+  box-shadow: 0 6px 0 #9FB5D2;
+  pointer-events: none;
+}
+
 .node.done .nb:after {
   content: "";
   position: absolute;
@@ -809,15 +817,8 @@ input:focus-visible {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' stroke='%233B2F2F' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;
-  border: 3px solid var(--paper);
-}
-
-.node.locked .nb {
-  background: #e2d8c9;
-  color: #9e8f86;
-  box-shadow: 0 6px 0 #cbbda9;
-  pointer-events: none;
+  background: #1D9E57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' stroke='%23FFFFFF' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;
+  border: 3px solid #FFFFFF;
 }
 
 .node.next .nb {
@@ -2550,6 +2551,453 @@ canvas.cf {
   }
 }
 
+/* ==========================================================================
+   Redesigned Alphabet Adventure Starting Dashboard (Blue / Sky / Gold Theme)
+   ========================================================================== */
+.aa-dash-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  padding: 18px 24px 66px;
+  margin: 0 0 26px;
+  background: linear-gradient(180deg, #0E7BE0 0%, #31A2F5 54%, #7AD0FF 100%);
+  box-shadow: 0 20px 44px -16px rgba(9, 43, 103, 0.32);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.aa-deco-bf1 {
+  position: absolute;
+  left: 16%;
+  top: 22%;
+  width: 48px;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 1;
+  animation: celFloat 5s ease-in-out infinite;
+}
+
+.aa-deco-bf2 {
+  position: absolute;
+  left: 22%;
+  bottom: 22%;
+  width: 42px;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 1;
+  animation: celFloat 5.6s ease-in-out 0.8s infinite reverse;
+}
+
+.aa-deco-cloud {
+  position: absolute;
+  right: 4%;
+  top: 28%;
+  width: 120px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aa-dash-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.aa-dash-greeting {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font: 800 13px "Nunito", sans-serif;
+  backdrop-filter: blur(4px);
+}
+
+.aa-dash-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aa-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #092B67;
+  font: 700 13px "Nunito", sans-serif;
+  box-shadow: 0 6px 14px -4px rgba(9, 43, 103, 0.22);
+  transition: transform 150ms ease;
+}
+
+.aa-tool-btn:hover {
+  transform: translateY(-1px);
+}
+
+.aa-tool-btn svg {
+  width: 18px;
+  height: 18px;
+  color: #1261C9;
+}
+
+.aa-tool-icon {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+.aa-dash-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.aa-dash-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.aa-dash-mascot img {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 14px 24px rgba(9, 43, 103, 0.26));
+  animation: tlMascotIdle 4.8s ease-in-out infinite;
+}
+
+.aa-dash-center {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.aa-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.aa-title-cloud {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 28px 18px;
+  border-radius: 42px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF7FF 100%);
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 24px -8px rgba(9, 43, 103, 0.25);
+}
+
+.aa-title-cloud h1 {
+  font: 700 clamp(24px, 3vw, 34px) / 1.05 "Fredoka", sans-serif;
+  color: #092B67;
+  text-align: center;
+}
+
+.aa-title-cloud h1 span {
+  display: block;
+  color: #E6A800;
+  text-shadow: 0 2px 0 rgba(9, 43, 103, 0.14);
+}
+
+.aa-subtitle-ribbon {
+  margin-top: 8px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7C3AED 0%, #5B5BFF 100%);
+  color: #FFFFFF;
+  font: 700 12px "Nunito", sans-serif;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 10px rgba(91, 91, 255, 0.35);
+}
+
+.aa-glass-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 26px;
+  background: rgba(9, 43, 103, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  flex: 1 1 260px;
+}
+
+.aa-gstat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.aa-gs-ic {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.aa-gstat b {
+  font: 700 20px/1.1 "Fredoka", sans-serif;
+  color: #FFFFFF;
+}
+
+.aa-gstat small {
+  font: 700 11px "Nunito", sans-serif;
+  color: #DCEEFF;
+}
+
+/* Prominent Continue Learning Card */
+.aa-cont-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFF 100%);
+  border: 3.5px solid #FFE484;
+  box-shadow: 0 14px 28px -10px rgba(9, 43, 103, 0.28);
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.aa-cont-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -10px rgba(9, 43, 103, 0.34);
+}
+
+.aa-cont-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1261C9 0%, #092B67 100%);
+  color: #FFC629;
+  font: 700 26px/1 "Fredoka", sans-serif;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: 0 6px 14px rgba(9, 43, 103, 0.28);
+}
+
+.aa-cont-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.aa-cont-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1261C9, #168FE5);
+  color: #FFFFFF;
+  font: 800 11px "Nunito", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.aa-cont-info h2 {
+  font: 700 clamp(18px, 2.4vw, 22px) / 1.15 "Fredoka", sans-serif;
+  color: #092B67;
+  margin: 0;
+}
+
+.aa-cont-prog {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font: 700 12px "Nunito", sans-serif;
+  color: #4A6082;
+}
+
+.aa-cont-track {
+  flex: 1;
+  max-width: 210px;
+  height: 11px;
+  border-radius: 999px;
+  background: #DCEBFA;
+  overflow: hidden;
+}
+
+.aa-cont-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #32D274, #1D9E57);
+}
+
+.aa-cont-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #52E03A 0%, #24B81D 60%, #179112 100%);
+  color: #FFFFFF;
+  font: 700 16px "Fredoka", sans-serif;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 18px -4px rgba(29, 158, 87, 0.55);
+  white-space: nowrap;
+  flex: none;
+}
+
+.aa-prac-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  color: #092B67;
+  text-align: left;
+  box-shadow: 0 8px 18px -6px rgba(9, 43, 103, 0.18);
+}
+
+.aa-prac-card .pi {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #E6F1FF;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.aa-prac-card .pi svg {
+  width: 20px;
+  height: 20px;
+}
+
+.aa-prac-card b {
+  display: block;
+  font: 700 15px "Fredoka", sans-serif;
+}
+
+.aa-prac-card span {
+  font: 700 12px "Nunito", sans-serif;
+  color: #4A6082;
+}
+
+.aa-prac-go {
+  margin-left: auto;
+  font: 800 13px "Fredoka", sans-serif;
+  color: #1261C9 !important;
+}
+
+.aa-dash-meadow {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -18px;
+  height: 70px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(180deg, #98E43A 0%, #58B823 75%, #3E8E16 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.aa-m-books {
+  position: absolute;
+  left: 5%;
+  bottom: 14px;
+  width: 108px;
+}
+
+.aa-m-bird {
+  position: absolute;
+  right: 5%;
+  bottom: 16px;
+  width: 82px;
+}
+
+.aa-journey-head {
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.aa-journey-head h2 {
+  font: 700 clamp(22px, 3vw, 28px) "Fredoka", sans-serif;
+  color: #092B67;
+}
+
+.aa-journey-head span {
+  font: 700 14px "Nunito", sans-serif;
+  color: #4A6082;
+}
+
+@media (max-width: 780px) {
+  .aa-dash-hero {
+    padding: 14px 14px 58px;
+    border-radius: 24px;
+  }
+  .aa-dash-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .aa-dash-mascot img {
+    max-width: 132px;
+  }
+  .aa-title-row {
+    justify-content: center;
+  }
+  .aa-cont-card {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+  .aa-cont-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .aa-tool-btn span {
+    display: none;
+  }
+  .aa-tool-btn {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .aa-deco-bf1,
+  .aa-deco-bf2,
+  .aa-deco-cloud {
+    display: none;
+  }
+  .aa-m-books {
+    width: 78px;
+  }
+  .aa-m-bird {
+    width: 62px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cel-rays,
   .cel-mascot,
@@ -2573,7 +3021,7 @@ canvas.cf {
 }
 
 /* ==========================================================================
-   Say the Capital Letters — One Letter at a Time Interactive Experience
+   Say the Capital Letters â€” One Letter at a Time Interactive Experience
    ========================================================================== */
 .sl-game {
   position: relative;
@@ -2789,7 +3237,7 @@ canvas.cf {
 }
 
 /* ==========================================================================
-   Missing Letter Activities — Wooden Cream Board & Bottom Choice Tray
+   Missing Letter Activities â€” Wooden Cream Board & Bottom Choice Tray
    ========================================================================== */
 .ml-game {
   position: relative;
@@ -2951,7 +3399,7 @@ canvas.cf {
 }
 
 .ml-slot.ml-ok::after {
-  content: "✓";
+  content: "âœ“";
   position: absolute;
   top: -8px;
   right: -8px;
@@ -3077,7 +3525,7 @@ canvas.cf {
 }
 
 /* ==========================================================================
-   Tap the Letter — Complete Sky-Blue UI & ASMR Animation System
+   Tap the Letter â€” Complete Sky-Blue UI & ASMR Animation System
    ========================================================================== */
 #app.tl-quiz-mode {
   background: linear-gradient(180deg, #0E84E8 0%, #39A8F6 52%, #6AC8FF 100%);
@@ -3463,7 +3911,7 @@ canvas.cf {
 
 .tl-ans.is-correct::after,
 .tl-ans.found.ok::after {
-  content: "✓";
+  content: "âœ“";
   position: absolute;
   top: -10px;
   right: -10px;

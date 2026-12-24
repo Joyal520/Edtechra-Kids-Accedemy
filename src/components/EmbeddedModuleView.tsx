@@ -1,4 +1,4 @@
-import { ArrowLeft, Home, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
 
 interface EmbeddedModuleViewProps {
   title: string;
@@ -18,14 +18,20 @@ export function EmbeddedModuleView({
   onBackHome,
 }: EmbeddedModuleViewProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F1F7FF]">
-      <header className="sticky top-0 z-40 border-b border-[#1261C9]/15 bg-white/95 px-4 py-2.5 backdrop-blur-md shadow-xs sm:px-6 sm:py-3">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 sm:gap-3">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[#F1F7FF]">
+      <header
+        className="z-40 shrink-0 border-b border-white/20 px-3 py-2 shadow-md sm:px-6 sm:py-2.5"
+        style={{
+          background:
+            'linear-gradient(90deg, #092B67 0%, #0E4A9E 45%, #1261C9 75%, #168FE5 100%)',
+        }}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={onBack}
-              className="btn-liquid-secondary btn-liquid-sm"
+              className="btn-liquid-secondary btn-liquid-sm !border-white/70 !bg-white/95"
             >
               <ArrowLeft className="h-4 w-4 text-[#1261C9]" />
               <span>{backLabel}</span>
@@ -36,7 +42,7 @@ export function EmbeddedModuleView({
                 type="button"
                 onClick={onBackHome}
                 title="Return to Homepage"
-                className="btn-liquid-outline btn-liquid-sm"
+                className="btn-liquid-secondary btn-liquid-sm !border-white/50 !bg-white/90"
               >
                 <Home className="h-4 w-4 text-[#168FE5]" />
                 <span className="hidden sm:inline">Homepage</span>
@@ -44,33 +50,24 @@ export function EmbeddedModuleView({
             )}
           </div>
 
-          <div className="text-center">
-            <h1 className="font-display text-lg font-extrabold text-[#092B67] sm:text-xl">
+          <div className="min-w-0 text-center">
+            <h1 className="truncate font-display text-base font-extrabold text-white drop-shadow-xs sm:text-xl">
               {title}
             </h1>
-            <p className="hidden text-xs font-semibold text-[#5A6E8C] sm:block">
+            <p className="hidden text-[11px] font-semibold text-[#C8ECFF] sm:block">
               {subtitle}
             </p>
           </div>
 
-          <a
-            href={src}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-liquid-secondary btn-liquid-sm"
-          >
-            <span className="hidden sm:inline">Full Screen</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#1261C9]" />
-          </a>
+          <div className="w-8 shrink-0 sm:w-28" aria-hidden="true" />
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col">
+      <main className="min-h-0 flex-1 overflow-hidden bg-[#0E84E8]">
         <iframe
           src={src}
           title={title}
-          className="w-full flex-1 border-0 bg-[#F1F7FF]"
-          style={{ minHeight: 'calc(100dvh - 64px)' }}
+          className="block h-full w-full border-0 bg-[#F1F7FF]"
           allow="autoplay"
         />
       </main>
