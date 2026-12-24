@@ -1560,6 +1560,11 @@ svg.trace {
   transform: scale(1.12);
 }
 
+.sw.sw-erase {
+  background: repeating-linear-gradient(45deg, #ffffff 0 6px, #e2e8f0 6px 12px);
+  box-shadow: 0 0 0 2px #94a3b8;
+}
+
 .thumbs {
   display: flex;
   gap: 12px;

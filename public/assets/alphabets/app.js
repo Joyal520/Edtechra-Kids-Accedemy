@@ -539,33 +539,102 @@ function trace(box,ctx,{ch,stage}){
  box.appendChild(svg);const tools=el('<div class="tools"><button class="btn ghost" id="show">Show me</button></div>');box.appendChild(tools);$('#show',tools).onclick=demo;
  setTimeout(demo,600);rearm();const old=ctx.cleanup;ctx.cleanup=()=>{cancelAnimationFrame(raf);clearTimeout(idle);old&&old()}}
 
-/* ---------- colouring ---------- */
+/* ---------- colouring (interactive crayon brush + full picture-friendly palette, CORS-safe) ---------- */
+const CRAYON_PAL=[
+ ['#EF4444','Red'],
+ ['#F97316','Orange'],
+ ['#FACC15','Yellow'],
+ ['#22C55E','Green'],
+ ['#15803D','Dark green'],
+ ['#38BDF8','Sky blue'],
+ ['#2563EB','Blue'],
+ ['#8B5CF6','Purple'],
+ ['#EC4899','Pink'],
+ ['#92400E','Brown'],
+ ['#94A3B8','Grey'],
+ ['#FFFFFF','Eraser']
+];
 function colour(box,ctx,{words}){
- const W=560;let idx=0,fills=0,cc=PAL[0];const states={};
+ const W=560;let idx=0,strokes=0,cc=CRAYON_PAL[0][0],drawing=false,lastPt=null;const states={};
  box.innerHTML=`<div class="thumbs">${words.map(([w,s],k)=>`<button data-k="${k}" aria-label="${w}"><img src="${wordImg(s,'line')}" alt=""></button>`).join('')}</div>
-  <div class="cv" id="cv"></div><div class="pal">${PAL.map(c=>`<button class="sw" style="--c:${c}" data-c="${c}" aria-label="colour"></button>`).join('')}</div>
-  <div class="tools"><button class="btn good" id="fin" disabled>I'm finished!</button></div><div class="note" id="ct">Tap a colour, then tap the picture. Fill 3 spaces to finish.</div>`;
+  <div class="cv" id="cv" style="touch-action:none;cursor:crosshair"></div>
+  <div class="pal">${CRAYON_PAL.map(([c,name])=>`<button class="sw${c==='#FFFFFF'?' sw-erase':''}" style="--c:${c}" data-c="${c}" aria-label="${name}" title="${name}"></button>`).join('')}</div>
+  <div class="tools">
+   <button class="btn ghost" id="clr" type="button">Clear</button>
+   <button class="btn good" id="fin" disabled>I'm finished!</button>
+  </div>
+  <div class="note" id="ct">Pick a colour and paint the picture! Paint 3 spots to finish.</div>`;
  const cv=$('#cv',box);
- function load(k){idx=k;$$('.thumbs button',box).forEach((b,j)=>b.classList.toggle('on',j===k));cv.innerHTML='';
+ const paintDot=(c,x,y,lx,ly)=>{
+  const g=c.getContext('2d');
+  g.lineCap='round';g.lineJoin='round';g.lineWidth=cc==='#FFFFFF'?42:34;
+  if(cc==='#FFFFFF'){
+   g.globalCompositeOperation='destination-out';
+   g.strokeStyle='rgba(0,0,0,1)';g.fillStyle='rgba(0,0,0,1)';
+  }else{
+   g.globalCompositeOperation='source-over';
+   g.strokeStyle=cc;g.fillStyle=cc;
+  }
+  g.beginPath();
+  if(lx===null||ly===null){g.arc(x,y,g.lineWidth/2,0,Math.PI*2);g.fill()}
+  else{g.moveTo(lx,ly);g.lineTo(x,y);g.stroke()}
+  g.globalCompositeOperation='source-over';
+ };
+ const ptOf=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*W]};
+ function load(k){
+  idx=k;$$('.thumbs button',box).forEach((b,j)=>b.classList.toggle('on',j===k));cv.innerHTML='';
   if(states[k]){cv.append(states[k].fc,states[k].img);return}
-  const img=new Image();img.src=wordImg(words[k][1],'line');const fc=document.createElement('canvas');fc.width=fc.height=W;
-  const s=states[k]={fc,img,mask:null};cv.append(fc,img);
-  img.onload=()=>{const o=document.createElement('canvas');o.width=o.height=W;const x=o.getContext('2d');x.drawImage(img,0,0,W,W);const d=x.getImageData(0,0,W,W).data;
-   const m=new Uint8Array(W*W);for(let p=0;p<W*W;p++)m[p]=d[p*4+1]<150?1:0;s.mask=m}}
- function fill(x,y){const s=states[idx];if(!s||!s.mask)return;const m=s.mask;const st=[y*W+x];if(m[st[0]])return;
-  const seen=new Uint8Array(W*W),reg=[];seen[st[0]]=1;
-  while(st.length){const p=st.pop();reg.push(p);const px=p%W;
-   if(px>0&&!seen[p-1]&&!m[p-1]){seen[p-1]=1;st.push(p-1)}if(px<W-1&&!seen[p+1]&&!m[p+1]){seen[p+1]=1;st.push(p+1)}
-   if(p>=W&&!seen[p-W]&&!m[p-W]){seen[p-W]=1;st.push(p-W)}if(p<W*W-W&&!seen[p+W]&&!m[p+W]){seen[p+W]=1;st.push(p+W)}}
-  if(seen[0]){$('#ct',box).textContent='Colour inside the picture!';return}
-  const c=s.fc.getContext('2d'),im=c.getImageData(0,0,W,W),dt=im.data,r=parseInt(cc.slice(1,3),16),g=parseInt(cc.slice(3,5),16),b=parseInt(cc.slice(5,7),16);
-  for(const p of reg){dt[p*4]=r;dt[p*4+1]=g;dt[p*4+2]=b;dt[p*4+3]=255}c.putImageData(im,0,0);
-  sfx.tick();buzz(8);fills++;if(fills>=3){$('#fin',box).disabled=false;$('#ct',box).textContent='Lovely colours! Keep going or tap finished.'}}
- cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();fill(Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*W))});
- box.addEventListener('click',e=>{const t=e.target.closest('.thumbs button');if(t)load(+t.dataset.k);const c=e.target.closest('.sw');if(c){cc=c.dataset.c;$$('.sw',box).forEach(s=>s.classList.toggle('on',s===c));sfx.tick()}});
- $$('.sw',box)[0].classList.add('on');load(0);
- $('#fin',box).onclick=()=>{try{const s=states[idx],o=document.createElement('canvas');o.width=o.height=280;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,280,280);x.drawImage(s.fc,0,0,280,280);x.globalCompositeOperation='multiply';x.drawImage(s.img,0,0,280,280);
-   S.art.push(o.toDataURL('image/jpeg',.7));S.art=S.art.slice(-9)}catch(e){}ctx.done()}}
+  const img=new Image();img.src=wordImg(words[k][1],'line');
+  const fc=document.createElement('canvas');fc.width=fc.height=W;
+  states[k]={fc,img};cv.append(fc,img);
+ }
+ function countStroke(){
+  strokes++;
+  if(strokes>=3){
+   $('#fin',box).disabled=false;
+   $('#ct',box).textContent='Lovely colours! Keep painting or tap finished.';
+  }
+ }
+ cv.addEventListener('pointerdown',e=>{
+  const s=states[idx];if(!s)return;
+  drawing=true;cv.setPointerCapture(e.pointerId);
+  const [x,y]=ptOf(e);lastPt=[x,y];
+  paintDot(s.fc,x,y,null,null);
+  sfx.tick();buzz(6);
+  countStroke();
+ });
+ cv.addEventListener('pointermove',e=>{
+  if(!drawing)return;const s=states[idx];if(!s)return;
+  const [x,y]=ptOf(e);
+  paintDot(s.fc,x,y,lastPt[0],lastPt[1]);
+  lastPt=[x,y];
+ });
+ const endDraw=()=>{drawing=false;lastPt=null};
+ cv.addEventListener('pointerup',endDraw);
+ cv.addEventListener('pointercancel',endDraw);
+ $('#clr',box).onclick=()=>{
+  const s=states[idx];if(!s)return;
+  s.fc.getContext('2d').clearRect(0,0,W,W);
+  sfx.tick();
+ };
+ box.addEventListener('click',e=>{
+  const t=e.target.closest('.thumbs button');if(t)load(+t.dataset.k);
+  const c=e.target.closest('.sw');
+  if(c){cc=c.dataset.c;$$('.sw',box).forEach(s=>s.classList.toggle('on',s===c));sfx.tick()}
+ });
+ $$('.sw',box)[0].classList.add('on');
+ load(0);
+ $('#fin',box).onclick=()=>{
+  try{
+   const s=states[idx],o=document.createElement('canvas');o.width=o.height=280;
+   const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,280,280);
+   x.drawImage(s.fc,0,0,280,280);x.globalCompositeOperation='multiply';
+   x.drawImage(s.img,0,0,280,280);
+   S.art.push(o.toDataURL('image/jpeg',.7));S.art=S.art.slice(-9);
+  }catch(e){}
+  ctx.done();
+ };
+}
 
 /* =====================================================================
    QUESTION GENERATORS
