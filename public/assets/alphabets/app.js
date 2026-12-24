@@ -523,22 +523,135 @@ function practice(){
   Q('Picture','Which letter does the picture start with?',G.picLetter(set,3)),TR('Trace',`Trace the capital ${N(ch)}.`,ch,2)];
  runLesson({id:'practice',title:'Quick practice',unit:UNITS[2]},{steps,practice:true,col:UC[3]})}
 
+function formatCelebrationTitle(l){
+ if(!l)return 'Lesson Completed!';
+ if(l.letter!==undefined)return `Amazing! Letter ${LET[l.letter]}${Lw(LET[l.letter])} Done!`;
+ const t=l.title||'';
+ if(l.id==='u1l6')return 'ABC Song Completed!';
+ if(l.id==='u1l7')return 'Great Job! You Found the Letters!';
+ if(l.id==='u1l5'||l.id==='u2l3'||l.id==='u5l1')return 'Alphabet Matching Completed!';
+ if(l.id==='u1l2'||l.id==='u2l1'||l.id==='u2l2')return 'Amazing! You Know Your Letters!';
+ if(l.id==='u1l1')return 'Welcome Adventure Done!';
+ if(/match/i.test(t))return 'Alphabet Matching Completed!';
+ if(/find|circle|count/i.test(t))return 'Great Job! You Found the Letters!';
+ if(/trace/i.test(t))return 'Letter Tracing Completed!';
+ if(/picture/i.test(t))return 'Picture Recognition Completed!';
+ if(/order|arrange|missing/i.test(t))return `${t} Completed!`;
+ return `${t} Completed!`;
+}
+
+const CEL_RIBBON_SVG=`<svg class="cel-ribbon-svg" viewBox="0 0 860 175" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+ <defs>
+  <linearGradient id="celGoldFace" x1="0%" y1="0%" x2="0%" y2="100%">
+   <stop offset="0%" stop-color="#FFE680"/>
+   <stop offset="50%" stop-color="#FFD24C"/>
+   <stop offset="100%" stop-color="#F5B417"/>
+  </linearGradient>
+  <linearGradient id="celGoldEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+   <stop offset="0%" stop-color="#FFB800"/>
+   <stop offset="100%" stop-color="#C97E00"/>
+  </linearGradient>
+  <linearGradient id="celGoldTail" x1="0%" y1="0%" x2="100%" y2="100%">
+   <stop offset="0%" stop-color="#FFCF3D"/>
+   <stop offset="100%" stop-color="#D98A00"/>
+  </linearGradient>
+ </defs>
+ <!-- Left & Right ribbon tails -->
+ <path d="M126 78 L34 62 Q18 60 26 76 L58 118 L24 152 Q16 164 34 162 L132 146 Z" fill="url(#celGoldTail)" stroke="#B87000" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M734 78 L826 62 Q842 60 834 76 L802 118 L836 152 Q844 164 826 162 L728 146 Z" fill="url(#celGoldTail)" stroke="#B87000" stroke-width="3" stroke-linejoin="round"/>
+ <!-- Fold shadows -->
+ <path d="M126 122 L152 146 L112 150 Z" fill="#9E5E00"/>
+ <path d="M734 122 L708 146 L748 150 Z" fill="#9E5E00"/>
+ <!-- Main curved golden banner -->
+ <path d="M98 44 Q430 6 762 44 Q776 46 774 62 L764 118 Q762 132 746 132 Q430 96 114 132 Q98 132 96 118 L86 62 Q84 46 98 44 Z" fill="url(#celGoldFace)" stroke="url(#celGoldEdge)" stroke-width="6" stroke-linejoin="round"/>
+ <!-- Inner highlight curve -->
+ <path d="M112 54 Q430 20 748 54" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round"/>
+ <!-- Subtle laurel sprigs -->
+ <g fill="#B87300" opacity="0.55">
+  <ellipse cx="144" cy="68" rx="6" ry="12" transform="rotate(-32 144 68)"/>
+  <ellipse cx="136" cy="88" rx="5.5" ry="11" transform="rotate(-12 136 88)"/>
+  <ellipse cx="142" cy="108" rx="5.5" ry="11" transform="rotate(14 142 108)"/>
+  <ellipse cx="716" cy="68" rx="6" ry="12" transform="rotate(32 716 68)"/>
+  <ellipse cx="724" cy="88" rx="5.5" ry="11" transform="rotate(12 724 88)"/>
+  <ellipse cx="718" cy="108" rx="5.5" ry="11" transform="rotate(-14 718 108)"/>
+ </g>
+</svg>`;
+
+const celStars=n=>`<div class="cel-stars" aria-label="${n} out of 3 stars">${[0,1,2].map(k=>`<img src="celebration/star.png" alt="" class="cel-star ${k<n?'on':'off'}" style="animation-delay:${0.18+k*0.16}s">`).join('')}</div>`;
+
+function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',nextHtml='',backLabel='Back to Map',onCert=false}){
+ const sparkles=Array.from({length:10},(_,i)=>`<span class="cel-sparkle sp-${i+1}" aria-hidden="true">✦</span>`).join('');
+ const confettiPieces=Array.from({length:14},(_,i)=>`<i class="cel-conf cf-${i+1}" aria-hidden="true"></i>`).join('');
+ app.className='cel-mode';
+ app.innerHTML=`<div class="cel-screen">
+  <div class="cel-rays" aria-hidden="true"></div>
+  <div class="cel-confetti-layer" aria-hidden="true">${confettiPieces}</div>
+  ${sparkles}
+  <img src="celebration/butterfly-left.png" class="cel-deco cel-bf-l" alt="" aria-hidden="true">
+  <img src="celebration/butterfly-right.png" class="cel-deco cel-bf-r" alt="" aria-hidden="true">
+  <img src="celebration/bird.png" class="cel-deco cel-bird" alt="" aria-hidden="true">
+  <div class="cel-content">
+   <img src="celebration/mascot.png" class="cel-mascot" alt="Celebrating mascot">
+   <div class="cel-banner">
+    ${CEL_RIBBON_SVG}
+    <h1 class="cel-title">${esc(title)}</h1>
+   </div>
+   ${stars!==null?celStars(stars):''}
+   ${badge?`<div class="cel-badge">${badge}</div>`:''}
+   ${subtitle?`<p class="cel-sub">${subtitle}</p>`:''}
+   ${extraHtml}
+   <div class="cel-actions${onCert?' cel-actions-cert':''}">
+    ${nextHtml}
+    <button class="cel-btn-back" data-a="home"><span aria-hidden="true">⌂</span><span>${esc(backLabel)}</span></button>
+   </div>
+  </div>
+  <div class="cel-ground" aria-hidden="true"></div>
+  <img src="celebration/books.png" class="cel-books" alt="" aria-hidden="true">
+  <img src="celebration/grass.png" class="cel-grass" alt="" aria-hidden="true">
+ </div>`;
+ window.scrollTo(0,0);
+}
+
 const bigStars=n=>`<div class="bigstars">${[0,1,2].map(k=>`<span class="${k<n?'':'off'}" style="animation-delay:${k*.25}s">${STARSVG}</span>`).join('')}</div>`;
 function practiceDone(stars){setCol(UC[3]);sfx.win();confetti(60);
- focus(`<div class="rw">${mascot(150,'cheer')}<h1>Practice done!</h1>${bigStars(stars)}<div class="note">Practice keeps your letters strong.</div><button class="btn good" data-a="home">Back to map</button></div>`);setCol(UC[3]);speak('Practice done! Well done!')}
+ celebrationScreen({
+  title:'Quick Practice Completed!',
+  subtitle:'Practice keeps your letters super strong.',
+  stars,
+  badge:`${stars} of 3 Stars Earned`,
+  backLabel:'Back to Map'
+ });
+ speak('Practice done! Well done!')}
 function reward(l,stars,newCards){const col=lcol(l);sfx.win();confetti(l.challenge?160:100);buzz([30,40,30]);
  const u=l.unit;const unitDone=u.lessons.every(x=>S.done[x.id]);const nx=nextLesson();
  if(l.challenge)return certificate();
- focus(`<div class="rw">${mascot(150,'cheer')}<h1>${l.letter!==undefined?`Letter ${LET[l.letter]}${Lw(LET[l.letter])} done!`:`${esc(l.title)} done!`}</h1>${bigStars(stars)}
-  ${unitDone?`<div class="unitdone">Unit ${u.n} complete: ${esc(u.title)}!</div>`:''}
-  ${newCards.length?`<div class="note">You won ${newCards.length} new sticker${newCards.length>1?'s':''}!</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${newCards.map((s,k)=>`<div class="card" style="animation-delay:${.6+k*.2}s"><img src="${wordImg(s)}" alt="">${(VOC[LET[l.letter]].find(w=>w[1]===s)||[''])[0]}</div>`).join('')}</div>`:''}
-  <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px">${nx?`<button class="btn good" data-a="lesson" data-i="${nx.id}">Next: ${esc(nx.title)}</button>`:''}<button class="btn ghost" data-a="home">Back to map</button></div></div>`);setCol(col);
+ const extras=[
+  unitDone?`<div class="unitdone">Unit ${u.n} complete: ${esc(u.title)}!</div>`:'',
+  newCards.length?`<div class="cel-stickers-wrap"><div class="cel-sub">You won ${newCards.length} new sticker${newCards.length>1?'s':''}!</div><div class="cel-stickers">${newCards.map((s,k)=>`<div class="card" style="animation-delay:${.45+k*.15}s"><img src="${wordImg(s)}" alt="">${(VOC[LET[l.letter]].find(w=>w[1]===s)||[''])[0]}</div>`).join('')}</div></div>`:''
+ ].filter(Boolean).join('');
+ celebrationScreen({
+  title:formatCelebrationTitle(l),
+  subtitle:`Unit ${u.n}: ${esc(u.title)}`,
+  stars,
+  badge:`${stars} of 3 Stars Earned`,
+  extraHtml:extras,
+  nextHtml:nx?`<button class="cel-btn-next" data-a="lesson" data-i="${nx.id}"><span aria-hidden="true">▶</span><span>Next: ${esc(nx.title)}</span><span aria-hidden="true">→</span></button>`:'',
+  backLabel:'Back to Map'
+ });
  speak(l.letter!==undefined?`Well done! You finished letter ${N(LET[l.letter])}.`:'Well done! You finished the lesson.')}
 function certificate(){const c=S.cert||{scores:[3,3,3,3,3,3,3]};const names=['Capitals','Small letters','Matching','Order','Missing letters','Pictures','Handwriting'];const sum=c.scores.reduce((a,b)=>a+b,0);setCol(UC[6]);
- focus(`<div class="rw"><div class="cert"><img src="${wordImg('child_celebrating_alphabet_activity')}" alt=""><div class="ct1">Certificate</div><div class="ct2">This is to say that</div>
+ const certHtml=`<div class="cert cel-cert"><div class="ct1">Certificate</div><div class="ct2">This is to say that</div>
   <input id="nm" class="nm" maxlength="24" placeholder="Type your name" value="${esc(S.name||'')}" aria-label="Your name"><div class="ct2">has completed the</div><div class="ct3">My First Alphabet Workbook</div><div class="ct2">From EdTechra Kids Academy</div>
-  <div class="cs">${c.scores.map((s,i)=>`<div><span>${names[i]}</span><b>${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></b></div>`).join('')}</div><div class="ct2">Challenge score: ${sum} out of 21</div></div>
-  <button class="btn good" data-a="home">Back to map</button></div>`);setCol(UC[6]);
+  <div class="cs">${c.scores.map((s,i)=>`<div><span>${names[i]}</span><b>${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></b></div>`).join('')}</div><div class="ct2">Challenge score: ${sum} out of 21</div></div>`;
+ celebrationScreen({
+  title:'Alphabet Champion!',
+  subtitle:'You completed the entire Alphabet Challenge!',
+  stars:Math.max(1,Math.round(sum/7)),
+  badge:`Challenge Score: ${sum} / 21`,
+  extraHtml:certHtml,
+  backLabel:'Back to Map',
+  onCert:true
+ });
  $('#nm').oninput=e=>{S.name=e.target.value;save()};speak('Congratulations! You are an alphabet champion!')}
 
 function cards(){cur.fn=cards;
