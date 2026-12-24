@@ -2783,6 +2783,289 @@ canvas.cf {
 }
 
 /* ==========================================================================
+   Missing Letter Activities — Wooden Cream Board & Bottom Choice Tray
+   ========================================================================== */
+.ml-game {
+  position: relative;
+  width: 100%;
+  min-height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 88px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ml-branch {
+  position: absolute;
+  top: -6px;
+  left: -10px;
+  width: clamp(120px, 16vw, 200px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.ml-top-row {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(760px, 100%);
+  margin: -44px auto 6px;
+  padding: 0 62px;
+}
+
+.ml-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 22px);
+  width: min(860px, 100%);
+  margin: 0 auto;
+}
+
+.ml-mascot {
+  position: relative;
+  flex: none;
+  width: clamp(108px, 15vw, 164px);
+  z-index: 4;
+}
+
+.ml-mascot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(9, 43, 103, 0.24));
+  animation: tlMascotIdle 4.6s ease-in-out infinite;
+}
+
+.ml-mascot.is-happy img {
+  animation: tlMascotCheer 0.55s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.ml-mascot.is-encourage img {
+  animation: tlMascotTilt 0.5s ease-in-out;
+}
+
+.ml-bubble-wrap {
+  max-width: 520px;
+}
+
+.ml-bubble {
+  font-size: clamp(17px, 2.4vw, 24px) !important;
+  padding: clamp(10px, 1.8vw, 16px) clamp(16px, 2.6vw, 28px) !important;
+}
+
+/* Wooden Cream Learning Board */
+.ml-board {
+  position: relative;
+  z-index: 3;
+  width: min(820px, 100%);
+  margin: 6px auto 10px;
+  padding: clamp(22px, 3.6vw, 40px) clamp(26px, 5vw, 56px);
+  border-radius: 34px;
+  background:
+    url("missing-game/wooden-board.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 18px 30px rgba(9, 43, 103, 0.28));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(148px, 24vh, 230px);
+}
+
+.ml-seq {
+  display: grid;
+  gap: clamp(8px, 1.6vw, 14px);
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+.ml-fixed,
+.ml-slot {
+  aspect-ratio: 1 !important;
+  width: 100%;
+  max-width: clamp(54px, 9.2vw, 78px);
+  height: auto !important;
+  border-radius: 22px 26px 24px 20px !important;
+  display: grid !important;
+  place-items: center !important;
+  font: 700 clamp(22px, 3.8vw, 36px) / 1 "Andika", "Fredoka", sans-serif !important;
+  position: relative;
+}
+
+.ml-seq.sm .ml-fixed,
+.ml-seq.sm .ml-slot {
+  max-width: clamp(44px, 7vw, 62px);
+  font-size: clamp(18px, 2.8vw, 28px) !important;
+}
+
+.ml-fixed {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF4D4 100%) !important;
+  border: 2.5px solid #E9B949 !important;
+  color: #092B67 !important;
+  box-shadow: 0 5px 0 #D9A026 !important;
+}
+
+/* Light-blue dashed missing slot */
+.ml-slot {
+  background: linear-gradient(180deg, #EAF6FF 0%, #D4EEFF 100%) !important;
+  border: 3px dashed #2E95F2 !important;
+  color: #1678DB !important;
+  box-shadow: inset 0 2px 6px rgba(18, 97, 201, 0.12) !important;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease !important;
+}
+
+.ml-slot.hot {
+  background: #FFF6CC !important;
+  border-color: #FFC629 !important;
+  transform: scale(1.08);
+  box-shadow: 0 0 22px rgba(255, 214, 70, 0.85) !important;
+}
+
+.ml-slot.filled,
+.ml-slot.ml-ok {
+  background: linear-gradient(180deg, #74E84A 0%, #34BE22 100%) !important;
+  border: 3px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 0 #218C12, 0 0 20px rgba(72, 224, 58, 0.55) !important;
+  animation: tlCorrectBounce 0.5s cubic-bezier(0.2, 1.45, 0.38, 1);
+}
+
+.ml-slot.ml-ok::after {
+  content: "✓";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1D9E57;
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  font: 800 13px/18px "Nunito", sans-serif;
+  text-align: center;
+}
+
+/* Dedicated Bottom Letter Choice Tray */
+.ml-tray-wrap {
+  position: relative;
+  z-index: 4;
+  width: min(820px, 100%);
+  margin: 4px auto 0;
+  padding: 10px 16px 14px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 2.5px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 28px -10px rgba(9, 43, 103, 0.28);
+  text-align: center;
+}
+
+.ml-tray-label {
+  font: 800 12px "Nunito", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(9, 43, 103, 0.35);
+  margin-bottom: 8px;
+}
+
+.ml-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  min-height: 68px;
+}
+
+/* Organic glossy golden draggable letter tile */
+.ml-tile {
+  aspect-ratio: 1 !important;
+  width: clamp(58px, 8.8vw, 76px) !important;
+  height: clamp(58px, 8.8vw, 76px) !important;
+  border-radius: 46% 54% 48% 52% / 50% 46% 54% 50% !important;
+  background: linear-gradient(180deg, #FFF29A 0%, #FFD438 55%, #F2A800 100%) !important;
+  border: 3px solid #FFFFFF !important;
+  color: #092B67 !important;
+  font: 700 clamp(26px, 4vw, 36px) / 1 "Andika", "Fredoka", sans-serif !important;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.72),
+    0 7px 0 #C98200,
+    0 12px 20px -6px rgba(9, 43, 103, 0.32) !important;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease !important;
+}
+
+.ml-tile:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.ml-tile.sel {
+  transform: translateY(-5px) scale(1.1);
+  border-color: #092B67 !important;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.85),
+    0 9px 0 #C98200,
+    0 0 26px rgba(255, 232, 102, 0.95) !important;
+}
+
+.ml-tile.drag {
+  z-index: 40 !important;
+  cursor: grabbing;
+  box-shadow: 0 20px 34px rgba(9, 43, 103, 0.38) !important;
+}
+
+.ml-wrong {
+  background: linear-gradient(180deg, #FF9E9E 0%, #F25757 100%) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  animation: tlGentleShake 0.42s ease-in-out !important;
+}
+
+@media (max-width: 720px) {
+  .ml-top-row {
+    margin: 2px auto 6px;
+    padding: 0 4px;
+    width: 100%;
+  }
+  .ml-head {
+    gap: 8px;
+  }
+  .ml-mascot {
+    width: 84px;
+  }
+  .ml-bubble::before,
+  .ml-bubble-rays {
+    display: none;
+  }
+  .ml-board {
+    padding: 20px 18px;
+    min-height: 130px;
+  }
+  .ml-tray-wrap {
+    padding: 8px 10px 12px;
+  }
+  .ml-tile {
+    width: 56px !important;
+    height: 56px !important;
+    font-size: 26px !important;
+  }
+  .ml-game {
+    padding-bottom: 84px;
+  }
+}
+
+/* ==========================================================================
    Tap the Letter — Complete Sky-Blue UI & ASMR Animation System
    ========================================================================== */
 #app.tl-quiz-mode {

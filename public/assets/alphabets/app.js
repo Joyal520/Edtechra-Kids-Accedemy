@@ -265,17 +265,94 @@ function quiz(box,ctx,{rounds,gen}){
  show();
 }
 
-/* slots: fill gaps with tiles (drag or tap). seq=[{c,blank}] , tiles=[c] */
+/* slots: Missing Letter & Sequence Completion — wooden cream board + dedicated bottom choice tray */
 function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
  if(say)ctx.say(say);
- const n=seq.length,gc=cols||Math.min(n,7);
- box.append(el(`<div class="train ${sm?'sm':''}" id="tr" style="grid-template-columns:repeat(${gc},1fr)">${seq.map(s=>s.blank?`<div class="tl slot" data-l="${s.c}">${s.c}</div>`:`<div class="tl fix" data-fixed="1">${s.c}</div>`).join('')}</div>`));
- box.append(el(`<div class="train ${sm?'sm':''}" id="op" style="grid-template-columns:repeat(${Math.min(tiles.length,gc)},1fr)">${tiles.map(c=>`<div class="tl" data-l="${c}">${c}</div>`).join('')}</div>`));
- box.append(el('<div class="note">Drag each letter to its gap, or tap a letter and then the gap.</div>'));
- let left=seq.filter(s=>s.blank).length;
- dragTiles(box,'#op .tl','#tr .slot',(t,s)=>{
-  if(t.dataset.l===s.dataset.l){s.classList.add('filled');s.style.color='';s.textContent=s.dataset.l;t.classList.add('gone');sfx.ok();buzz(10);say_(s.dataset.l);if(--left===0)ctx.done()}
-  else{wob(s);ctx.miss(U(s.dataset.l))}})}
+ app.classList.add('tl-quiz-mode','ml-mode');
+ const oldClean=ctx.cleanup;
+ ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','ml-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
+ const lwEl=box.closest('.lw');
+ if(lwEl)lwEl.classList.add('tl-lw-game');
+ const n=seq.length;
+ const gc=cols||Math.min(n,n<=5?n:n<=8?4:n<=10?5:7);
+ const totalGaps=seq.filter(s=>s.blank).length;
+ let placed=0;
+ let msgTimer=0;
+ const wrap=el(`<div class="ml-game">
+  <img src="missing-game/leaf-branch.png" class="ml-branch" alt="" aria-hidden="true">
+  <div class="ml-top-row">
+   <div class="tl-pbar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"><i id="ml-bar" style="width:${Math.max(5,Math.round(1/Math.max(1,totalGaps)*100))}%"></i></div>
+   <div class="tl-star-badge" aria-label="Progress"><img src="celebration/star.png" alt=""><span id="ml-count">0 / ${totalGaps}</span></div>
+  </div>
+  <div class="ml-head">
+   <div class="ml-mascot" id="ml-mascot">
+    <img src="missing-game/mascot-think.png" alt="EdTechra mascot">
+    <span class="tl-float-msg" id="ml-float-msg" aria-live="polite"></span>
+   </div>
+   <div class="tl-bubble-wrap ml-bubble-wrap">
+    <div class="tl-bubble ml-bubble">${esc(plain(say||'Fill the missing letters!'))}</div>
+    <span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+  </div>
+  <div class="ml-board">
+   <div class="ml-seq ${sm?'sm':''}" id="tr" style="grid-template-columns:repeat(${gc},minmax(0,1fr))">
+    ${seq.map(s=>s.blank?`<div class="tl slot ml-slot" data-l="${s.c}" aria-label="Missing letter slot">?</div>`:`<div class="tl fix ml-fixed" data-fixed="1">${s.c}</div>`).join('')}
+   </div>
+  </div>
+  <div class="ml-tray-wrap">
+   <div class="ml-tray-label">Drag or tap a letter to fill the gap</div>
+   <div class="ml-tray ${sm?'sm':''}" id="op">
+    ${tiles.map(c=>`<div class="tl ml-tile" data-l="${c}">${c}</div>`).join('')}
+   </div>
+  </div>
+  <div class="tl-scenery" aria-hidden="true">
+   <img src="tap-game/books-flowers.png" class="tl-sc-books" alt="">
+   <img src="tap-game/bird-rock.png" class="tl-sc-bird" alt="">
+   <img src="tap-game/grass-strip.png" class="tl-sc-grass" alt="">
+  </div>
+ </div>`);
+ box.append(wrap);
+ const mascotEl=$('#ml-mascot',wrap);
+ const msgEl=$('#ml-float-msg',wrap);
+ const barEl=$('#ml-bar',wrap);
+ const countEl=$('#ml-count',wrap);
+ function flashMl(kind,text){
+  clearTimeout(msgTimer);
+  mascotEl.classList.remove('is-happy','is-encourage');
+  void mascotEl.offsetWidth;
+  mascotEl.classList.add(kind==='ok'?'is-happy':'is-encourage');
+  msgEl.textContent=text;
+  msgEl.className='tl-float-msg show '+kind;
+  msgTimer=setTimeout(()=>{msgEl.classList.remove('show');mascotEl.classList.remove('is-happy','is-encourage')},1050);
+ }
+ dragTiles(wrap,'#op .tl','#tr .slot',(t,s)=>{
+  if(t.dataset.l===s.dataset.l){
+   s.classList.add('filled','ml-ok');
+   s.textContent=s.dataset.l;
+   t.classList.add('gone');
+   placed++;
+   barEl.style.width=Math.round((placed/Math.max(1,totalGaps))*100)+'%';
+   countEl.textContent=`${placed} / ${totalGaps}`;
+   spawnStarBurst(s);
+   AnswerAudioManager.correct();
+   buzz(10);
+   flashMl('ok',GOOD_MSGS[placed%GOOD_MSGS.length]);
+   if(placed>=totalGaps){
+    setTimeout(()=>ctx.done(),720);
+   }
+  }else{
+   s.classList.remove('ml-wrong');
+   void s.offsetWidth;
+   s.classList.add('ml-wrong');
+   setTimeout(()=>s.classList.remove('ml-wrong'),500);
+   t.classList.add('ml-wrong');
+   setTimeout(()=>t.classList.remove('ml-wrong'),500);
+   AnswerAudioManager.wrong();
+   flashMl('no','Try again!');
+   ctx.miss(U(s.dataset.l));
+  }
+ });
+}
 
 /* match: pairs [[left,right]] */
 function match(box,ctx,{pairs,say}){
