@@ -65,18 +65,27 @@ const audBase='https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids
 function segs(t){const out=[];String(t).split(/(\u2039.\u203A|\u00AB.*?\u00BB)/).forEach(p=>{if(!p)return;
   if(p[0]==='\u2039')out.push({k:'n',v:p[1]});else if(p[0]==='\u00AB')out.push({k:'w',v:p.slice(1,-1)});
   else{const x=p.replace(/^[\s.,!?;:]+/,'').replace(/[\s,;:]+$/,'').trim();if(x&&/[A-Za-z0-9]/.test(x))out.push({k:'p',v:x[0].toUpperCase()+x.slice(1)})}});return out}
-function tts(t,rate=.78){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-GB';u.rate=Math.min(rate,.82);u.pitch=1.05;const v=s.getVoices().find(v=>v.lang==='en-GB'||v.lang==='en_GB');if(v)u.voice=v;s.speak(u)}catch(e){}}
+function ttsAsync(t,rate=.78){return new Promise(res=>{try{const s=window.speechSynthesis;if(!s){res();return}s.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-GB';u.rate=Math.min(rate,.82);u.pitch=1.05;const v=s.getVoices().find(v=>v.lang==='en-GB'||v.lang==='en_GB');if(v)u.voice=v;let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,4500);s.speak(u)}catch(e){res()}})}
+function tts(t,rate=.78){ttsAsync(t,rate)}
+let activeAudPromise=Promise.resolve();
 async function playSeq(ids,tok,fb){for(let i=0;i<ids.length;i++){if(tok!==spTok)return;
   const id=ids[i];
-  const ok=await new Promise(res=>{const a=new Audio(AUDIO?AUDIO[id]:`${audBase}${id}.mp3${id.startsWith('n_')?'?v=7':''}`);a.preload='auto';try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}a.playbackRate=id.startsWith('p')?0.92:0.96;curAud=a;a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))});
-  if(!ok){if(i===0&&tok===spTok)fb();return}
-  if(i<ids.length-1&&tok===spTok)await wait(180)}}
-function speak(t,rate=.78){if(S.mute||!t)return;const tok=++spTok;
- try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(curAud){try{curAud.pause()}catch(e){}curAud=null}
+  const ok=await new Promise(res=>{const a=new Audio(AUDIO?AUDIO[id]:`${audBase}${id}.mp3${id.startsWith('n_')?'?v=7':''}`);a.preload='auto';try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}a.playbackRate=id.startsWith('p')?0.92:0.96;curAud=a;const fin=v=>{if(curAud===a)curAud=null;res(v)};a.onended=()=>fin(true);a.onerror=()=>fin(false);a.play().catch(()=>fin(false))});
+  if(!ok){if(i===0&&tok===spTok)await fb();return}
+  if(i<ids.length-1&&tok===spTok)await wait(160)}}
+function speakAsync(t,rate=.78){
+ if(S.mute||!t)return Promise.resolve();
+ const tok=++spTok;
+ try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+ if(curAud){try{curAud.pause()}catch(e){}curAud=null}
  const sg=segs(t);if(window.__segs)sg.forEach(s=>window.__segs.add(s.k+'|'+s.v));
  const ids=sg.map(s=>s.k==='n'?'n_'+s.v:s.k==='w'?'w_'+slug(s.v):PHR[s.v]);
- if(HAS_AUDIO&&ids.length&&ids.every(Boolean))playSeq(ids,tok,()=>tts(t,rate));else tts(t,rate)}
-const say_=(c,kind)=>speak(kind==='cap'?`Capital ${N(c)}`:kind==='small'?`Small ${N(c)}`:N(c));
+ const p=(HAS_AUDIO&&ids.length&&ids.every(Boolean))?playSeq(ids,tok,()=>ttsAsync(t,rate)):ttsAsync(t,rate);
+ activeAudPromise=p.catch(()=>{});
+ return activeAudPromise;
+}
+function speak(t,rate=.78){speakAsync(t,rate)}
+const say_=(c,kind)=>speakAsync(kind==='cap'?`Capital ${N(c)}`:kind==='small'?`Small ${N(c)}`:N(c));
 function confetti(n=90){const c=document.createElement('canvas');c.className='cf';document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d');const cols=PAL;
  const ps=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*80,y:H*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*7|0],a:Math.random()*6}));
  let t=0;(function f(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(++t<110)requestAnimationFrame(f);else c.remove()})()}
@@ -278,14 +287,93 @@ function match(box,ctx,{pairs,say}){
   if(Lw(t.dataset.l)===Lw(s.dataset.l)){s.classList.add('filled');s.style.color='';s.style.fontSize='';s.textContent=t.dataset.l+' '+s.dataset.l;t.classList.add('gone');sfx.ok();buzz(10);if(++n===pairs.length)ctx.done()}
   else{wob(s);ctx.miss(U(t.dataset.l))}})}
 
-/* tour: tap tiles to hear them. */
-function tour(box,ctx,{items,cols=5,kind,min=3,hero,sub}){
- if(hero)box.append(el(`<img class="hero-img" src="${wordImg(hero)}" alt="">`));
- box.append(el(`<div class="grid tg" style="grid-template-columns:repeat(${cols},1fr)">${items.map(c=>`<button class="tl sm" data-c="${c}">${c}</button>`).join('')}</div>`));
- box.append(el(`<div class="note">${sub||'Tap each letter to hear its name.'}</div>`));
- const go=el('<button class="btn" disabled>Next</button>');box.append(go);let n=new Set();
- box.onclick=e=>{const t=e.target.closest('.tl[data-c]');if(!t)return;t.classList.add('found');n.add(t.dataset.c);say_(t.dataset.c,kind);sfx.tick();if(n.size>=Math.min(min,items.length))go.disabled=false};
- go.onclick=ctx.done}
+/* tour: ONE letter at a time with strict audio sequencing (IDLE -> PLAYING -> AUDIO COMPLETED -> NEXT LETTER) */
+function tour(box,ctx,{items,kind}){
+ let idx=0,state='IDLE'; // IDLE | PLAYING | TRANSITION | COMPLETE
+ app.classList.add('tl-quiz-mode','sl-mode');
+ const oldClean=ctx.cleanup;
+ ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','sl-mode');oldClean&&oldClean()};
+ const lwEl=box.closest('.lw');
+ if(lwEl)lwEl.classList.add('tl-lw-game');
+ const total=items.length;
+ const wrap=el(`<div class="sl-game">
+  <img src="tap-game/cloud-small.png" class="tl-bg-cloud" alt="" aria-hidden="true">
+  <div class="sl-top-row">
+   <div class="tl-pbar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"><i id="sl-bar" style="width:${Math.max(4,Math.round(1/total*100))}%"></i></div>
+   <div class="tl-star-badge" aria-label="Progress"><img src="celebration/star.png" alt=""><span id="sl-count">1 / ${total}</span></div>
+  </div>
+  <div class="sl-stage">
+   <div class="sl-mascot" id="sl-mascot">
+    <img src="tap-game/mascot-point.png" alt="EdTechra mascot">
+   </div>
+   <div class="sl-card-zone">
+    <span class="sl-spark s1" aria-hidden="true">✦</span>
+    <span class="sl-spark s2" aria-hidden="true">✦</span>
+    <span class="sl-spark s3" aria-hidden="true">✦</span>
+    <button type="button" class="sl-letter-card enter" id="sl-card" aria-label="Tap to hear letter ${items[0]}">
+     <span id="sl-letter">${items[0]}</span>
+    </button>
+    <div class="sl-controls">
+     <button type="button" class="sl-replay" id="sl-replay" aria-label="Listen again">${ic.spk}<span>Listen</span></button>
+     <button type="button" class="sl-next" id="sl-next" hidden><span>Continue</span><span aria-hidden="true">→</span></button>
+    </div>
+   </div>
+  </div>
+  <div class="tl-scenery" aria-hidden="true">
+   <img src="tap-game/books-flowers.png" class="tl-sc-books" alt="">
+   <img src="tap-game/bird-rock.png" class="tl-sc-bird" alt="">
+   <img src="tap-game/grass-strip.png" class="tl-sc-grass" alt="">
+  </div>
+ </div>`);
+ box.append(wrap);
+ const card=$('#sl-card',wrap);
+ const letterEl=$('#sl-letter',wrap);
+ const barEl=$('#sl-bar',wrap);
+ const countEl=$('#sl-count',wrap);
+ const mascotEl=$('#sl-mascot',wrap);
+ const replayBtn=$('#sl-replay',wrap);
+ const nextBtn=$('#sl-next',wrap);
+
+ async function playCurrent(advanceAfter){
+  if(state==='PLAYING'||state==='TRANSITION')return;
+  if(state==='COMPLETE'&&advanceAfter)return;
+  const ch=items[idx];
+  state='PLAYING';
+  card.classList.remove('enter','exit');
+  card.classList.add('playing');
+  mascotEl.classList.add('happy');
+  spawnStarBurst(card);
+  buzz(8);
+  await say_(ch,kind); // Strictly awaits audio element 'ended' event!
+  card.classList.remove('playing');
+  mascotEl.classList.remove('happy');
+  if(!advanceAfter||state==='COMPLETE'){state=idx>=total-1&&!advanceAfter?'COMPLETE':'IDLE';return}
+  if(idx<total-1){
+   state='TRANSITION';
+   card.classList.add('exit');
+   await wait(240);
+   idx++;
+   letterEl.textContent=items[idx];
+   card.setAttribute('aria-label',`Tap to hear letter ${items[idx]}`);
+   barEl.style.width=Math.max(4,Math.round(((idx+1)/total)*100))+'%';
+   countEl.textContent=`${idx+1} / ${total}`;
+   card.classList.remove('exit');
+   card.classList.add('enter');
+   state='IDLE';
+  }else{
+   state='COMPLETE';
+   barEl.style.width='100%';
+   countEl.textContent=`${total} / ${total}`;
+   AnswerAudioManager.correct();
+   nextBtn.hidden=false;
+   nextBtn.classList.add('pop-in');
+  }
+ }
+
+ card.onclick=()=>playCurrent(true);
+ replayBtn.onclick=()=>playCurrent(false);
+ nextBtn.onclick=()=>ctx.done();
+}
 
 function intro(box,ctx,{img,title,text}){
  box.append(el(`<img class="hero-img big" src="${wordImg(img)}" alt="">`));
@@ -634,7 +722,7 @@ function runLesson(l,opts={}){
  function run(){const s=steps[step];locked=false;let stepMiss=0;app.classList.remove('tl-quiz-mode');const lwEl=$('.lw');if(lwEl)lwEl.classList.remove('tl-lw-game');$('.bar i').style.width=Math.max(4,step/steps.length*100)+'%';
   const old=$('#stage');const stage=old.cloneNode(false);old.replaceWith(stage);
   ctx={col:col[0],say:t=>{lastSay=t;$('#say').textContent=plain(t);speak(t)},
-   done:async()=>{if(locked)return;locked=true;if(ctx.cleanup)ctx.cleanup();partMiss.push(stepMiss);sfx.win();{const pr=['Great!','Super!','Brilliant!','Well done!'][step%4];sheet(pr,'ok');speak(pr)}await wait(950);step++;if(step>=steps.length)finish();else run()},
+   done:async()=>{if(locked)return;locked=true;await activeAudPromise;if(ctx.cleanup)ctx.cleanup();partMiss.push(stepMiss);sfx.win();{const pr=['Great!','Super!','Brilliant!','Well done!'][step%4];sheet(pr,'ok');await speakAsync(pr)}step++;if(step>=steps.length)finish();else run()},
    miss:(letter)=>{stepMiss++;miss[s.id]=(miss[s.id]||0)+1;total_++;if(letter)S.weak[letter]=(S.weak[letter]||0)+1;buzz(30);if(!app.classList.contains('tl-quiz-mode')){sfx.no();sheet(['Nearly! Try again.','Have another go!','Oops! Try again.'][total_%3],'no')}}};
   ctx.say(s.say);s.run(stage,ctx)}
  function finish(){const stars=total_<=2?3:total_<=6?2:1;
