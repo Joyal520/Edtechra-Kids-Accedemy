@@ -309,7 +309,7 @@ export function App() {
       <EmbeddedModuleView
         title="Alphabets Adventure"
         subtitle="Learn A–Z, letter tracing & picture recognition"
-        src="/assets/alphabets/index.html?v=13"
+        src="/assets/alphabets/index.html?v=14"
         backLabel="English World"
         onBack={() => navigate('/english')}
         onBackHome={() => navigate('/')}

@@ -186,9 +186,9 @@ function quiz(box,ctx,{rounds,gen}){
    ${MascotFeedback()}
    <div class="tl-q-col">
     <div id="tl-bubble-slot"></div>
-    <div class="qp tl-qp"></div>
    </div>
   </div>
+  <div class="qp tl-qp"></div>
   <div class="tl-tray">
    <div class="qo tl-qo"></div>
   </div>

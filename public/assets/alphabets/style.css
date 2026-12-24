@@ -2854,13 +2854,13 @@ canvas.cf {
 
 .tl-top-row {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 14px;
   width: min(760px, 100%);
-  margin: -48px auto 10px;
-  padding: 0 58px;
+  margin: -44px auto 8px;
+  padding: 0 62px;
 }
 
 .tl-pbar {
@@ -3067,16 +3067,34 @@ canvas.cf {
 .tl-bubble-rays i:nth-child(3) { transform: rotate(22deg); width: 16px; }
 
 .tl-qp {
-  margin-top: 2px;
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 10px;
+  text-align: center;
+}
+
+.tl-qp:empty {
+  display: none;
 }
 
 .tl-qp .bigprompt {
-  padding: 2px 26px 6px;
-  font-size: clamp(50px, 9vh, 84px);
+  padding: 6px 32px 10px;
+  font-size: clamp(54px, 9.5vh, 88px);
+  line-height: 1;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF7D6 100%);
+  border: 3.5px solid #FFC629;
+  border-radius: 26px;
+  box-shadow: 0 10px 24px -6px rgba(9, 43, 103, 0.25), 0 0 24px rgba(255, 214, 70, 0.35);
+  margin: 0 auto;
 }
 
 .tl-qp .pq {
   width: min(160px, 22dvh);
+  margin: 0 auto;
 }
 
 /* Glossy Answer Tray & Tactile Buttons */
