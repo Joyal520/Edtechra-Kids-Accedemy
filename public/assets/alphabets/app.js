@@ -92,7 +92,7 @@ function confetti(n=90){const c=document.createElement('canvas');c.className='cf
 function toast(t){const e=el(`<div class="toast">${t}</div>`);document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
 
 /* ---------- mascot + icons ---------- */
-const mascot=(s=90,mood='happy')=>`<img class="mas-img ${mood}" src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png" width="${s}" height="${s}" alt="" aria-hidden="true">`;
+const mascot=(s=90,mood='happy')=>`<img class="mas-img ${mood}" src="mascot-full.png" style="width:${s}px;height:auto" alt="EdTechra mascot" aria-hidden="true">`;
 const STARSVG='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.6 5.9 21.1l1.4-6.8L2.2 9.6l6.9-.8z" fill="#FFD978" stroke="#D49B22" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const NI={learn:'<svg viewBox="0 0 24 24"><path d="M12 3l9 7.2V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.8z" fill="currentColor"/></svg>',
  practice:'<svg viewBox="0 0 24 24"><path d="M13.5 2L4.5 14H11l-1 8 9-12h-6.5z" fill="currentColor"/></svg>',
@@ -151,7 +151,7 @@ const formatQuestionHtml=t=>{
 const LearningProgressBar=pct=>`<div class="tl-pbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(4,Math.min(100,pct))}%"></i></div>`;
 const StarRewardCounter=(earned,total)=>`<div class="tl-star-badge" aria-label="${earned} of ${total} stars"><img src="celebration/star.png" alt=""><span>${earned} / ${total}</span></div>`;
 const QuestionSpeechBubble=html=>`<div class="tl-bubble-wrap"><div class="tl-bubble">${html}</div><span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
-const MascotFeedback=()=>`<div class="tl-mascot-wrap" id="tl-mascot"><img src="tap-game/mascot-point.png" alt="EdTechra mascot" class="tl-mascot-img"><span class="tl-float-msg" id="tl-float-msg" aria-live="polite"></span></div>`;
+const MascotFeedback=()=>`<div class="tl-mascot-wrap" id="tl-mascot"><img src="mascot-full.png" alt="EdTechra mascot" class="tl-mascot-img"><span class="tl-float-msg" id="tl-float-msg" aria-live="polite"></span></div>`;
 function spawnStarBurst(btn){
  const wrap=document.createElement('span');wrap.className='tl-burst';wrap.setAttribute('aria-hidden','true');
  for(let i=0;i<6;i++){
@@ -286,7 +286,7 @@ function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
   </div>
   <div class="ml-head">
    <div class="ml-mascot" id="ml-mascot">
-    <img src="missing-game/mascot-think.png" alt="EdTechra mascot">
+    <img src="mascot-full.png" alt="EdTechra mascot">
     <span class="tl-float-msg" id="ml-float-msg" aria-live="polite"></span>
    </div>
    <div class="tl-bubble-wrap ml-bubble-wrap">
@@ -381,7 +381,7 @@ function tour(box,ctx,{items,kind}){
   </div>
   <div class="sl-stage">
    <div class="sl-mascot" id="sl-mascot">
-    <img src="tap-game/mascot-point.png" alt="EdTechra mascot">
+    <img src="mascot-full.png" alt="EdTechra mascot">
    </div>
    <div class="sl-card-zone">
     <span class="sl-spark s1" aria-hidden="true">✦</span>
