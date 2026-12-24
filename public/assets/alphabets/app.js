@@ -79,8 +79,11 @@ function speakAsync(t,rate=.78){
  try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
  if(curAud){try{curAud.pause()}catch(e){}curAud=null}
  const sg=segs(t);if(window.__segs)sg.forEach(s=>window.__segs.add(s.k+'|'+s.v));
+ // R2 w_*.mp3 files are alphabetically shifted off-by-one (e.g. w_ant.mp3 says "apple", w_alligator.mp3 says "ant").
+ // Use verified British English TTS for word ('w') segments so picture pronunciations always match their picture.
+ const hasWordSeg=sg.some(s=>s.k==='w');
  const ids=sg.map(s=>s.k==='n'?'n_'+s.v:s.k==='w'?'w_'+slug(s.v):PHR[s.v]);
- const p=(HAS_AUDIO&&ids.length&&ids.every(Boolean))?playSeq(ids,tok,()=>ttsAsync(t,rate)):ttsAsync(t,rate);
+ const p=(!hasWordSeg&&HAS_AUDIO&&ids.length&&ids.every(Boolean))?playSeq(ids,tok,()=>ttsAsync(t,rate)):ttsAsync(t,rate);
  activeAudPromise=p.catch(()=>{});
  return activeAudPromise;
 }
@@ -613,10 +616,72 @@ function letterSteps(i){
  const L=LET[i],l=Lw(L),words=VOC[L];
  const from=Math.min(Math.max(i-2,0),21);const pats=[[1,3],[0,2],[2,4],[1,4],[0,3],[1,2]];
  return [
-  st('Meet',`This is the letter ${N(L)}. Capital ${N(L)}, small ${N(L)}. Tap the letters and pictures to hear them.`,(b,c)=>{
-   b.innerHTML=`<div class="big"><button class="bigl" data-s="Capital ${N(L)}">${L}<small>Capital letter</small></button><button class="bigl" data-s="Small ${N(L)}">${l}<small>Small letter</small></button></div>
-   <div class="cards">${words.map(([w,s])=>`<button class="pc pcq" data-s="${W(w)}"><img src="${wordImg(s)}" alt="${w}">${[...w].map(ch=>U(ch)===L?`<b>${ch}</b>`:ch).join('')}</button>`).join('')}</div><button class="btn" id="go">Let's go!</button>`;
-   b.onclick=e=>{const x=e.target.closest('[data-s]');if(x){speak(x.dataset.s);sfx.tick()}};$('#go',b).onclick=c.done}),
+  st('Meet',`This is the letter ${N(L)}.`,(b,c)=>{
+   app.classList.add('tl-quiz-mode','meet-mode');
+   const oldClean=c.cleanup;
+   c.cleanup=()=>{app.classList.remove('tl-quiz-mode','meet-mode');oldClean&&oldClean()};
+   b.innerHTML=`<div class="mt-game">
+    <div class="mt-head">
+     <img src="mascot-full.png" class="mt-mascot" alt="EdTechra mascot">
+     <div class="tl-bubble-wrap mt-bubble-wrap">
+      <div class="tl-bubble mt-bubble">Letter <span class="tl-target-ch">${L}${l}</span></div>
+      <span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span>
+     </div>
+     <button type="button" class="mt-replay-btn" id="mt-replay" aria-label="Replay narration">${ic.spk}<span>Hear</span></button>
+    </div>
+    <div class="mt-letters">
+     <button type="button" class="mt-lcard mt-cap" id="mt-cap" aria-label="Capital letter ${L}">
+      <span class="mt-ltag">CAPITAL</span>
+      <span class="mt-lglyph">${L}</span>
+     </button>
+     <button type="button" class="mt-lcard mt-small" id="mt-small" aria-label="Small letter ${l}">
+      <span class="mt-ltag">SMALL</span>
+      <span class="mt-lglyph">${l}</span>
+     </button>
+    </div>
+    <div class="mt-words">
+     ${words.map(([w,s],idx)=>`<button type="button" class="mt-wcard" data-word="${esc(w)}" data-idx="${idx}" aria-label="${esc(w)}">
+      <img src="${wordImg(s)}" alt="${esc(w)}">
+      <span class="mt-wlabel">${[...w].map(ch=>U(ch)===L?`<b>${ch}</b>`:ch).join('')}</span>
+      <span class="mt-wspk" aria-hidden="true">🔊</span>
+     </button>`).join('')}
+    </div>
+    <button type="button" class="cel-btn-next mt-go" id="go"><span>Let's go!</span><span aria-hidden="true">→</span></button>
+   </div>`;
+   const capEl=$('#mt-cap',b),smallEl=$('#mt-small',b);
+   let narrating=false,cancelled=false;
+   const prevClean=c.cleanup;
+   c.cleanup=()=>{cancelled=true;prevClean&&prevClean()};
+   const clearHl=()=>{capEl.classList.remove('mt-hl');smallEl.classList.remove('mt-hl')};
+   async function playIntro(){
+    if(narrating||cancelled)return;
+    narrating=true;
+    clearHl();
+    await speakAsync(`This is the letter ${N(L)}.`);
+    if(cancelled){narrating=false;return}
+    capEl.classList.add('mt-hl');
+    await speakAsync(`Capital ${N(L)}.`);
+    capEl.classList.remove('mt-hl');
+    if(cancelled){narrating=false;return}
+    smallEl.classList.add('mt-hl');
+    await speakAsync(`Small ${N(L)}.`);
+    smallEl.classList.remove('mt-hl');
+    narrating=false;
+   }
+   capEl.onclick=async()=>{clearHl();capEl.classList.add('mt-hl');await speakAsync(`Capital ${N(L)}.`);capEl.classList.remove('mt-hl')};
+   smallEl.onclick=async()=>{clearHl();smallEl.classList.add('mt-hl');await speakAsync(`Small ${N(L)}.`);smallEl.classList.remove('mt-hl')};
+   $('#mt-replay',b).onclick=playIntro;
+   $$('.mt-wcard',b).forEach(card=>{
+    card.onclick=async()=>{
+     $$('.mt-wcard',b).forEach(x=>x.classList.remove('mt-hl'));
+     card.classList.add('mt-hl');
+     await speakAsync(W(card.dataset.word));
+     card.classList.remove('mt-hl');
+    };
+   });
+   $('#go',b).onclick=c.done;
+   setTimeout(()=>{if(!cancelled)playIntro()},250);
+  }),
   TR('Trace capital',`Put your finger on the number one. Trace the capital ${N(L)}.`,L,1),
   TR('Trace small',`Now trace the small ${N(L)}. Start at the number one.`,l,1),
   TR('Fewer clues',`Trace the small ${N(L)} again. There are fewer clues this time!`,l,2),
@@ -822,28 +887,6 @@ function drawPaths(){$$('.map').forEach(m=>{const old=$('svg.path',m);if(old)old
  s.innerHTML=`<path d="${all}" fill="none" stroke="#B7D7F6" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/><path d="${dn}" fill="none" stroke="#168FE5" stroke-width="12" stroke-linecap="round" opacity=".7"/>`;m.prepend(s)})}
 addEventListener('resize',()=>{if(cur.fn===home)drawPaths()});
 
-/* ---------- lessons ---------- */
-function runLesson(l,opts={}){
- try{window.parent&&window.parent!==window&&window.parent.postMessage({type:'EDTECHRA_RESUME',route:'/english/alphabets',sectionLabel:'Alphabet Adventure',activityLabel:l.title||'Lesson',itemId:l.id},window.location.origin)}catch(e){}
- const col=opts.col||lcol(l);setCol(col);
- const steps=opts.steps||l.steps();const miss={};let total_=0,step=0,locked=false,ctx=null,partMiss=[];
- focus(`<div class="ltop"><button class="icon" data-a="home" aria-label="Close lesson">${ic.back}</button><div class="bar"><i></i></div><button class="icon" data-a="say" aria-label="Hear it again">${ic.spk}</button></div>
-  <div class="mrow">${mascot(86)}<div class="bubble" id="say"></div></div><div class="stage" id="stage"></div>`);setCol(col);
- let lastSay='';window.__say=()=>speak(lastSay);
- function run(){const s=steps[step];locked=false;let stepMiss=0;app.classList.remove('tl-quiz-mode');const lwEl=$('.lw');if(lwEl)lwEl.classList.remove('tl-lw-game');$('.bar i').style.width=Math.max(4,step/steps.length*100)+'%';
-  const old=$('#stage');const stage=old.cloneNode(false);old.replaceWith(stage);
-  ctx={col:col[0],say:t=>{lastSay=t;$('#say').textContent=plain(t);speak(t)},
-   done:async()=>{if(locked)return;locked=true;await activeAudPromise;if(ctx.cleanup)ctx.cleanup();partMiss.push(stepMiss);sfx.win();{const pr=['Great!','Super!','Brilliant!','Well done!'][step%4];sheet(pr,'ok');await speakAsync(pr)}step++;if(step>=steps.length)finish();else run()},
-   miss:(letter)=>{stepMiss++;miss[s.id]=(miss[s.id]||0)+1;total_++;if(letter)S.weak[letter]=(S.weak[letter]||0)+1;buzz(30);if(!app.classList.contains('tl-quiz-mode')){sfx.no();sheet(['Nearly! Try again.','Have another go!','Oops! Try again.'][total_%3],'no')}}};
-  ctx.say(s.say);s.run(stage,ctx)}
- function finish(){const stars=total_<=2?3:total_<=6?2:1;
-  if(opts.practice){for(const k in S.weak)if(S.weak[k]>0&&total_<=2)S.weak[k]=Math.max(0,S.weak[k]-1);streak();save();return practiceDone(stars)}
-  const prev=S.done[l.id];S.done[l.id]={stars:Math.max(prev?prev.stars:0,stars),miss};
-  let newCards=[];if(l.letter!==undefined){newCards=VOC[LET[l.letter]].map(w=>w[1]).filter(c=>!S.cards.includes(c));S.cards.push(...newCards)}
-  if(l.challenge)S.cert={scores:partMiss.map(m=>m<=0?3:m<=1?2:1),date:todayKey()};
-  streak();save();reward(l,stars,newCards)}
- const streak=()=>{const t=todayKey();if(S.last!==t){const gap=S.last?Math.round((new Date(t)-new Date(S.last))/864e5):1;S.streak=gap<=2?(S.streak||0)+1:1;S.last=t}};
- run()}
 function lesson(id){const l=ALL.find(x=>x.id===id);runLesson(l)}
 function practice(){
  const w=Object.entries(S.weak).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
@@ -940,6 +983,64 @@ function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',n
  </div>`;
  window.scrollTo(0,0);
 }
+
+/* ---------- lessons (NO automatic activity transitions — always waits for student tap) ---------- */
+function runLesson(l,opts={}){
+ try{window.parent&&window.parent!==window&&window.parent.postMessage({type:'EDTECHRA_RESUME',route:'/english/alphabets',sectionLabel:'Alphabet Adventure',activityLabel:l.title||'Lesson',itemId:l.id},window.location.origin)}catch(e){}
+ const col=opts.col||lcol(l);setCol(col);
+ const steps=opts.steps||l.steps();const miss={};let total_=0,step=0,locked=false,ctx=null,partMiss=[];
+ let lastSay='';window.__say=()=>speak(lastSay);
+ function mountShell(){
+  focus(`<div class="ltop"><button class="icon" data-a="home" aria-label="Close lesson">${ic.back}</button><div class="bar"><i></i></div><button class="icon" data-a="say" aria-label="Hear it again">${ic.spk}</button></div>
+   <div class="mrow">${mascot(86)}<div class="bubble" id="say"></div></div><div class="stage" id="stage"></div>`);
+  setCol(col);
+ }
+ function run(){
+  mountShell();
+  const s=steps[step];locked=false;let stepMiss=0;app.classList.remove('tl-quiz-mode','sl-mode','ml-mode','meet-mode');
+  const lwEl=$('.lw');if(lwEl)lwEl.classList.remove('tl-lw-game');
+  $('.bar i').style.width=Math.max(4,step/steps.length*100)+'%';
+  const stage=$('#stage');
+  ctx={col:col[0],say:t=>{lastSay=t;const se=$('#say');if(se)se.textContent=plain(t);if(s.id!=='Meet')speak(t)},
+   done:async()=>{
+    if(locked)return;
+    locked=true;
+    await activeAudPromise;
+    if(ctx.cleanup)ctx.cleanup();
+    partMiss.push(stepMiss);
+    sfx.win();
+    const pr=['Great!','Super!','Brilliant!','Well done!'][step%4];
+    const earnedStepStars=stepMiss<=0?3:stepMiss<=1?2:1;
+    if(step+1>=steps.length){
+     finish();
+     return;
+    }
+    // Student-controlled step celebration: waits indefinitely until student clicks Next Activity!
+    const nextStepTitle=steps[step+1]?.id||'Next Activity';
+    celebrationScreen({
+     title:`${pr} ${s.id} Done!`,
+     subtitle:`Step ${step+1} of ${steps.length} complete • Up next: ${esc(nextStepTitle)}`,
+     stars:earnedStepStars,
+     badge:`${earnedStepStars} of 3 Stars Earned`,
+     nextHtml:`<button type="button" class="cel-btn-next" id="cel-next-step"><span aria-hidden="true">▶</span><span>Next Activity</span><span aria-hidden="true">→</span></button>`,
+     backLabel:'Back to Map'
+    });
+    const nb=$('#cel-next-step');
+    if(nb)nb.onclick=()=>{step++;run()};
+    AnswerAudioManager.correct();
+    speakAsync(pr);
+   },
+   miss:(letter)=>{stepMiss++;miss[s.id]=(miss[s.id]||0)+1;total_++;if(letter)S.weak[letter]=(S.weak[letter]||0)+1;buzz(30);if(!app.classList.contains('tl-quiz-mode')){sfx.no();sheet(['Nearly! Try again.','Have another go!','Oops! Try again.'][total_%3],'no')}}};
+  ctx.say(s.say);s.run(stage,ctx);
+ }
+ function finish(){const stars=total_<=2?3:total_<=6?2:1;
+  if(opts.practice){for(const k in S.weak)if(S.weak[k]>0&&total_<=2)S.weak[k]=Math.max(0,S.weak[k]-1);streak();save();return practiceDone(stars)}
+  const prev=S.done[l.id];S.done[l.id]={stars:Math.max(prev?prev.stars:0,stars),miss};
+  let newCards=[];if(l.letter!==undefined){newCards=VOC[LET[l.letter]].map(w=>w[1]).filter(c=>!S.cards.includes(c));S.cards.push(...newCards)}
+  if(l.challenge)S.cert={scores:partMiss.map(m=>m<=0?3:m<=1?2:1),date:todayKey()};
+  streak();save();reward(l,stars,newCards)}
+ const streak=()=>{const t=todayKey();if(S.last!==t){const gap=S.last?Math.round((new Date(t)-new Date(S.last))/864e5):1;S.streak=gap<=2?(S.streak||0)+1:1;S.last=t}};
+ run()}
 
 const bigStars=n=>`<div class="bigstars">${[0,1,2].map(k=>`<span class="${k<n?'':'off'}" style="animation-delay:${k*.25}s">${STARSVG}</span>`).join('')}</div>`;
 function practiceDone(stars){setCol(UC[3]);sfx.win();confetti(60);
