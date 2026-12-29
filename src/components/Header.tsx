@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import { isCustomPhotoAvatar } from '../data/avatarCatalog';
+import { InstallAppButton } from './InstallAppButton';
 
 export type NavTabId = 'home' | 'dashboard' | 'library' | 'settings';
 
@@ -78,11 +79,11 @@ export function Header({
           onClick={() => handleTabClick('home')}
           className="group flex min-w-0 cursor-pointer items-center gap-2 rounded-2xl pr-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#168FE5] sm:gap-3 sm:pr-2"
         >
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#FFC629] bg-[#F1F7FF] shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
             <img
-              src="https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/characters/girl_waving.png"
-              alt="EdTechra Kids Academy mascot"
-              className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+              src="/assets/icons/icon-192.png"
+              alt="EdTechra Kids Academy logo"
+              className="h-full w-full object-contain"
             />
           </div>
           <div className="flex min-w-0 flex-col">
@@ -123,8 +124,10 @@ export function Header({
           })}
         </nav>
 
-        {/* Right Actions: Profile Avatar Dropdown + Mobile Menu Toggle */}
+        {/* Right Actions: Install App + Profile Avatar Dropdown + Mobile Menu Toggle */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <InstallAppButton variant="desktop" />
+          <InstallAppButton variant="mobile-icon" />
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -283,6 +286,10 @@ export function Header({
                 </button>
               );
             })}
+            <InstallAppButton
+              variant="mobile-menu"
+              onAfterClick={() => setMobileMenuOpen(false)}
+            />
           </div>
         </nav>
       )}

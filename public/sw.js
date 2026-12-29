@@ -1,8 +1,10 @@
-const CACHE_NAME = 'edtechra-kids-academy-v10';
+const CACHE_NAME = 'edtechra-kids-academy-v11';
 const PRECACHE_URLS = [
+  '/',
   '/manifest.json',
   '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png'
+  '/assets/icons/icon-512.png',
+  '/assets/icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -24,11 +26,14 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // Only cache safe same-origin GET requests; never intercept API/auth/database calls
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/__/')) return;
 
+  // Network-first for HTML navigations, service workers, and unhashed embedded module assets
   if (
     event.request.mode === 'navigate' ||
     url.pathname === '/' ||
@@ -46,11 +51,18 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() =>
+          caches.match(event.request).then((cached) => {
+            if (cached) return cached;
+            if (event.request.mode === 'navigate') return caches.match('/');
+            return undefined;
+          })
+        )
     );
     return;
   }
 
+  // Cache-first for hashed static bundles & app icons
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
