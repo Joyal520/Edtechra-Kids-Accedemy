@@ -315,7 +315,7 @@ export function App() {
       <EmbeddedModuleView
         title="Alphabets Adventure"
         subtitle="Learn A–Z, letter tracing & picture recognition"
-        src="/assets/alphabets/index.html?v=20"
+        src="/assets/alphabets/index.html?v=21"
         backLabel="Back"
         iframeRef={alphabetsIframeRef}
         onBack={() => {

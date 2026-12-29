@@ -152,13 +152,13 @@ const formatQuestionHtml=t=>{
  return esc(raw).replace(/\b([A-Za-z])(\.?)$/,'<span class="tl-target-ch">$1</span>$2');
 };
 const LearningProgressBar=pct=>`<div class="tl-pbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(4,Math.min(100,pct))}%"></i></div>`;
-const StarRewardCounter=(earned,total)=>`<div class="tl-star-badge" aria-label="${earned} of ${total} stars"><img src="celebration/star.png" alt=""><span>${earned} / ${total}</span></div>`;
+const StarRewardCounter=(earned,total)=>`<div class="tl-star-badge" aria-label="${earned} of ${total} stars"><img src="celebration/star.png?v=2" alt=""><span>${earned} / ${total}</span></div>`;
 const QuestionSpeechBubble=html=>`<div class="tl-bubble-wrap"><div class="tl-bubble">${html}</div><span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
 const MascotFeedback=()=>`<div class="tl-mascot-wrap" id="tl-mascot"><img src="mascot-full.png" alt="EdTechra mascot" class="tl-mascot-img"><span class="tl-float-msg" id="tl-float-msg" aria-live="polite"></span></div>`;
 function spawnStarBurst(btn){
  const wrap=document.createElement('span');wrap.className='tl-burst';wrap.setAttribute('aria-hidden','true');
  for(let i=0;i<6;i++){
-  const s=document.createElement('img');s.src='celebration/star.png';s.className='tl-burst-star';
+  const s=document.createElement('img');s.src='celebration/star.png?v=2';s.className='tl-burst-star';
   const ang=(i*60)*(Math.PI/180);
   s.style.setProperty('--bx',Math.round(Math.cos(ang)*56)+'px');
   s.style.setProperty('--by',Math.round(Math.sin(ang)*52-10)+'px');
@@ -293,7 +293,7 @@ function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
   <img src="missing-game/leaf-branch.png" class="ml-branch" alt="" aria-hidden="true">
   <div class="ml-top-row">
    <div class="tl-pbar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"><i id="ml-bar" style="width:${Math.max(5,Math.round(1/Math.max(1,totalGaps)*100))}%"></i></div>
-   <div class="tl-star-badge" aria-label="Progress"><img src="celebration/star.png" alt=""><span id="ml-count">0 / ${totalGaps}</span></div>
+   <div class="tl-star-badge" aria-label="Progress"><img src="celebration/star.png?v=2" alt=""><span id="ml-count">0 / ${totalGaps}</span></div>
   </div>
   <div class="ml-head">
    <div class="ml-mascot" id="ml-mascot">
@@ -390,7 +390,7 @@ function tour(box,ctx,{items,kind}){
   <img src="tap-game/cloud-small.png" class="tl-bg-cloud" alt="" aria-hidden="true">
   <div class="sl-top-row">
    <div class="tl-pbar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"><i id="sl-bar" style="width:${Math.max(4,Math.round(1/total*100))}%"></i></div>
-   <div class="tl-star-badge" aria-label="Progress"><img src="celebration/star.png" alt=""><span id="sl-count">1 / ${total}</span></div>
+   <div class="tl-star-badge" aria-label="Progress"><img src="celebration/star.png?v=2" alt=""><span id="sl-count">1 / ${total}</span></div>
   </div>
   <div class="sl-stage">
    <div class="sl-mascot" id="sl-mascot">
@@ -515,8 +515,11 @@ function trace(box,ctx,{ch,stage}){
   o.len=o.rev.getTotalLength();o.rev.setAttribute('stroke-dasharray',`0 ${o.len+60}`);
   const p0=o.rev.getPointAtLength(0);o.badge=mk('g',{transform:`translate(${p0.x} ${p0.y})`});
   const show=stage===1||(stage>=2&&i===0);
-  if(show){mk('circle',{r:stage===1?11:7,fill:color,stroke:'#fff','stroke-width':2.5},o.badge);if(stage===1)mk('text',{y:4.6,'text-anchor':'middle','font-family':'Andika','font-weight':700,'font-size':13,fill:'#fff'},o.badge).textContent=i+1}
+  if(show){mk('circle',{r:11,fill:color,stroke:'#fff','stroke-width':2.5},o.badge);mk('text',{y:4.6,'text-anchor':'middle','font-family':'Andika','font-weight':700,'font-size':13,fill:'#fff'},o.badge).textContent=i+1}
   o.N=Math.max(12,Math.round(o.len/2.5));o.pts=Array.from({length:o.N+1},(_,k)=>{const q=o.rev.getPointAtLength(o.len*k/o.N);return[q.x,q.y]});o.prog=0;return o});
+ // Dedicated top SVG layer for numbered markers, stacked in reverse order so Step 1 is ALWAYS on top (never hidden by later strokes or paths on B, D, E, F, H, K, P, R, etc.)
+ const badgeLayer=mk('g',{class:'trace-badges'});
+ for(let i=st.length-1;i>=0;i--){badgeLayer.appendChild(st[i].badge)}
  let cur=0,active=false,idle=null,raf=0,finished=false;
  const dotc=mk('circle',{r:9,fill:'#fff',stroke:color,'stroke-width':4,opacity:0});
  const P=(()=>{const pt=svg.createSVGPoint();return e=>{pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}})();
@@ -524,7 +527,7 @@ function trace(box,ctx,{ch,stage}){
   (function f(t){const k=Math.min(1,(t-t0)/1500);if(s.dot){dotc.setAttribute('cx',s.pts[0][0]);dotc.setAttribute('cy',s.pts[0][1])}else{const q=s.rev.getPointAtLength(s.len*k);dotc.setAttribute('cx',q.x);dotc.setAttribute('cy',q.y)}
    if(k<1)raf=requestAnimationFrame(f);else setTimeout(()=>dotc.setAttribute('opacity',0),300)})(t0)}
  const rearm=()=>{clearTimeout(idle);if(!finished)idle=setTimeout(demo,7000)};
- const pulse=s=>{const[x,y]=s.pts[0];s.badge.animate([{transform:`translate(${x}px,${y}px) scale(1)`},{transform:`translate(${x}px,${y}px) scale(1.5)`},{transform:`translate(${x}px,${y}px) scale(1)`}],{duration:500,iterations:2})};
+ const pulse=s=>{const[x,y]=s.pts[0];badgeLayer.appendChild(s.badge);s.badge.animate([{transform:`translate(${x}px,${y}px) scale(1)`},{transform:`translate(${x}px,${y}px) scale(1.5)`},{transform:`translate(${x}px,${y}px) scale(1)`}],{duration:500,iterations:2})};
  function strokeDone(){const s=st[cur];s.badge.setAttribute('opacity',0);active=false;sfx.tick();buzz(12);cur++;
   if(cur>=st.length){finished=true;clearTimeout(idle);svg.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:400});ctx.done()}else pulse(st[cur])}
  svg.addEventListener('pointerdown',e=>{if(finished)return;cancelAnimationFrame(raf);dotc.setAttribute('opacity',0);svg.setPointerCapture(e.pointerId);
@@ -1028,7 +1031,7 @@ const CEL_RIBBON_SVG=`<svg class="cel-ribbon-svg" viewBox="0 0 860 175" preserve
  </g>
 </svg>`;
 
-const celStars=n=>`<div class="cel-stars" aria-label="${n} out of 3 stars">${[0,1,2].map(k=>`<img src="celebration/star.png" alt="" class="cel-star ${k<n?'on':'off'}" style="animation-delay:${0.18+k*0.16}s">`).join('')}</div>`;
+const celStars=n=>`<div class="cel-stars" aria-label="${n} out of 3 stars">${[0,1,2].map(k=>`<img src="celebration/star.png?v=2" alt="" class="cel-star ${k<n?'on':'off'}" style="animation-delay:${0.18+k*0.16}s">`).join('')}</div>`;
 
 function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',nextHtml='',backLabel='Back to Map',onCert=false}){
  const sparkles=Array.from({length:10},(_,i)=>`<span class="cel-sparkle sp-${i+1}" aria-hidden="true">✦</span>`).join('');
