@@ -1,5 +1,5 @@
-const V = 'eak-v30';
-const F = ['index.html', 'style.css', 'magicFillArt.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const V = 'eak-v31';
+const F = ['index.html', 'style.css', 'magicFillEngine.js', 'magicFillArt.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

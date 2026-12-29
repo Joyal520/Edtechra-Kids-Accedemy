@@ -797,30 +797,30 @@ function getPaletteFor(word,stem){
 }
 
 function colour(box,ctx,{words}){
- const W=560;let idx=0,fillsCount=0,cc=CRAYON_PAL[0][0],drawing=false,lastPt=null;const states={};
+ const E=window.MagicFillEngine;
+ const N=E.N;
+ let idx=0,items=[],pic=null,lineImg=null,lab=null,fills={},hist=[],cc='#e53935',token=0,fillsCount=0;
  app.classList.add('tl-quiz-mode','col-mode');
  const oldClean=ctx.cleanup;
- ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','col-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
+ ctx.cleanup=()=>{token++;app.classList.remove('tl-quiz-mode','col-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
  const lwEl=box.closest('.lw');
  if(lwEl)lwEl.classList.add('tl-lw-game');
 
- const thumbHtml=(w,s,k)=>{
-  const ak=getArtKey(w,s);
-  const inner=ak?buildMagicFillSvg(window.MAGIC_FILL_ART[ak],'sample'):`<img src="${wordImg(s)}" alt="${esc(w)}">`;
-  return `<button type="button" role="tab" data-k="${k}" aria-label="${esc(w)}">${inner}</button>`;
- };
+ let savedCols={};
+ try{savedCols=JSON.parse(localStorage.getItem('eak_col_v1')||'{}')}catch(e){}
+ const saveCols=()=>{if(!pic)return;savedCols[pic.l+'_'+pic.s]=fills;try{localStorage.setItem('eak_col_v1',JSON.stringify(savedCols))}catch(e){}};
 
  const wrap=el(`<div class="cl-game">
   <img src="tap-game/cloud-small.png" class="tl-bg-cloud" alt="" aria-hidden="true">
-  <div class="cl-thumbs" role="tablist" aria-label="Choose a picture">
-   ${words.map(([w,s],k)=>thumbHtml(w,s,k)).join('')}
-  </div>
+  <div class="cl-thumbs" id="cl-thumbs" role="tablist" aria-label="Choose a picture"></div>
   <div class="cl-main">
    <div class="cl-sample-card">
     <span class="cl-sample-pill">Sample</span>
     <div id="cl-sample-slot" class="cl-sample-slot"></div>
    </div>
-   <div class="cl-canvas-card" id="cv" style="touch-action:manipulation"></div>
+   <div class="cl-canvas-card" id="cv" style="touch-action:manipulation">
+    <canvas id="mf-canvas" width="${N}" height="${N}" aria-label="Colouring picture"></canvas>
+   </div>
   </div>
   <div class="cl-controls">
    <button type="button" class="cl-undo" id="cl-undo" aria-label="Undo" title="Undo" disabled>↶</button>
@@ -834,174 +834,113 @@ function colour(box,ctx,{words}){
  </div>`);
  box.append(wrap);
 
- const cv=$('#cv',wrap);
+ const thumbsEl=$('#cl-thumbs',wrap);
  const sampleSlot=$('#cl-sample-slot',wrap);
+ const canvas=$('#mf-canvas',wrap);
  const palEl=$('#cl-pal',wrap);
  const undoBtn=$('#cl-undo',wrap);
  const finBtn=$('#fin',wrap);
 
- const ptOf=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*W]};
- const paint=(c,x,y,lx,ly)=>{
-  const g=c.getContext('2d');
-  g.lineCap='round';g.lineJoin='round';g.lineWidth=38;
-  g.strokeStyle=cc;g.fillStyle=cc;
-  g.beginPath();
-  if(lx===null||ly===null){g.arc(x,y,19,0,Math.PI*2);g.fill()}
-  else{g.moveTo(lx,ly);g.lineTo(x,y);g.stroke()}
- };
-
  function renderPalette(pal){
-  cc=pal[0][0];
-  palEl.innerHTML=pal.map(([c,name],i)=>`<button type="button" class="cl-sw${i===0?' on':''}" style="--c:${c}" data-c="${c}" aria-label="${esc(name)}" title="${esc(name)}"></button>`).join('');
+  cc=pal[0]||'#e53935';
+  palEl.innerHTML=pal.map((c,i)=>`<button type="button" class="cl-sw${i===0?' on':''}" style="--c:${c}" data-c="${c}" aria-label="Colour ${esc(c)}" title="${esc(c)}"></button>`).join('');
  }
 
- function saveCanvasUndo(s){
-  try{
-   s.history.push(s.fc.getContext('2d').getImageData(0,0,W,W));
-   if(s.history.length>20)s.history.shift();
-   undoBtn.disabled=s.history.length===0;
-  }catch(e){}
+ function updateButtons(){
+  undoBtn.disabled=!lab||hist.length===0;
+  const filledRegions=Object.keys(fills).length;
+  finBtn.disabled=filledRegions<1&&fillsCount<1;
  }
 
- function updateDoneEnabled(s){
-  if(s.kind==='svg'){
-   const filled=Object.values(s.fills).filter(Boolean).length;
-   if(filled>=3||fillsCount>=3)finBtn.disabled=false;
-  }else if(fillsCount>=3){
-   finBtn.disabled=false;
-  }
+ function drawNow(){
+  if(!lab||!lineImg)return;
+  E.render(canvas,lineImg,lab,fills,N);
  }
 
- function bindSvgCanvas(s){
-  cv.innerHTML=buildMagicFillSvg(s.art,'canvas',s.fills);
-  const svg=$('svg.mf-canvas',cv);
-  if(!svg)return;
-  const fillRegion=target=>{
-   if(!target)return;
-   const rid=target.getAttribute('data-region');
-   if(!rid)return;
-   const prev=s.fills[rid]||'#FFFFFF';
-   if(prev===cc)return;
-   s.history.push({...s.fills});
-   if(s.history.length>40)s.history.shift();
-   s.fills[rid]=cc;
-   target.setAttribute('fill',cc);
-   target.classList.remove('mf-pop');
-   void target.offsetWidth;
-   target.classList.add('mf-pop');
-   undoBtn.disabled=s.history.length===0;
-   sfx.tick();buzz(8);
-   fillsCount++;
-   updateDoneEnabled(s);
-  };
-  svg.addEventListener('pointerdown',e=>{
-   const region=e.target.closest('[data-region]');
-   if(region){
-    e.preventDefault();
-    fillRegion(region);
-   }
-  });
-  svg.addEventListener('keydown',e=>{
-   if(e.key==='Enter'||e.key===' '){
-    const region=e.target.closest('[data-region]');
-    if(region){e.preventDefault();fillRegion(region)}
-   }
-  });
- }
-
- function load(k){
+ async function openItem(k){
+  if(!items[k])return;
   idx=k;
-  const [word,stem]=words[k];
-  const ak=getArtKey(word,stem);
-  const pal=getPaletteFor(word,stem);
-  renderPalette(pal);
-  $$('.cl-thumbs button',wrap).forEach((b,j)=>b.classList.toggle('on',j===k));
-
-  if(ak){
-   const art=window.MAGIC_FILL_ART[ak];
-   sampleSlot.innerHTML=buildMagicFillSvg(art,'sample');
-   cv.style.touchAction='manipulation';
-   if(!states[k]){
-    states[k]={kind:'svg',art,fills:{},history:[]};
-   }
-   bindSvgCanvas(states[k]);
-   undoBtn.disabled=states[k].history.length===0;
-   updateDoneEnabled(states[k]);
-  }else{
-   sampleSlot.innerHTML=`<img id="cl-sample-img" src="${wordImg(stem)}" alt="${esc(word)}">`;
-   cv.style.touchAction='none';
-   cv.innerHTML='';
-   if(!states[k]){
-    const img=new Image();img.src=wordImg(stem,'line');img.alt=word;
-    const fc=document.createElement('canvas');fc.width=fc.height=W;
-    states[k]={kind:'canvas',fc,img,history:[]};
-   }
-   cv.append(states[k].fc,states[k].img);
-   undoBtn.disabled=states[k].history.length===0;
+  const d=items[k];
+  const t=++token;
+  lab=null;
+  updateButtons();
+  $$('.cl-thumbs button',thumbsEl).forEach((b,j)=>b.classList.toggle('on',j===k));
+  sampleSlot.innerHTML=`<img id="cl-sample-img" src="${E.BASE+d.r}" alt="${esc(d.n)}">`;
+  renderPalette(E.paletteFor(d));
+  try{
+   const im=await E.loadImage(E.BASE+d.o);
+   if(t!==token)return;
+   pic=d;
+   lineImg=im;
+   const labeled=E.labelRegions(im,N);
+   if(t!==token)return;
+   lab=labeled.lab;
+   fills={...(savedCols[d.l+'_'+d.s]||{})};
+   hist=[];
+   drawNow();
+   updateButtons();
+  }catch(err){
+   console.error('Magic Fill load error:',err);
   }
  }
 
- cv.addEventListener('pointerdown',e=>{
-  const s=states[idx];if(!s||s.kind==='svg')return;
-  saveCanvasUndo(s);
-  drawing=true;cv.setPointerCapture(e.pointerId);
-  const [x,y]=ptOf(e);lastPt=[x,y];
-  paint(s.fc,x,y,null,null);
-  sfx.tick();buzz(6);
+ canvas.addEventListener('pointerdown',e=>{
+  if(!lab||!lineImg)return;
+  const id=E.hitTest(canvas,lab,e.clientX,e.clientY,N);
+  if(!id||fills[id]===cc)return;
+  e.preventDefault();
+  hist.push({...fills});
+  if(hist.length>40)hist.shift();
+  fills={...fills,[id]:cc};
   fillsCount++;
-  updateDoneEnabled(s);
+  saveCols();
+  drawNow();
+  updateButtons();
+  sfx.tick();
+  buzz(8);
  });
- cv.addEventListener('pointermove',e=>{
-  if(!drawing)return;const s=states[idx];if(!s||s.kind==='svg')return;
-  const [x,y]=ptOf(e);
-  paint(s.fc,x,y,lastPt[0],lastPt[1]);
-  lastPt=[x,y];
- });
- const endDraw=()=>{drawing=false;lastPt=null};
- cv.addEventListener('pointerup',endDraw);
- cv.addEventListener('pointercancel',endDraw);
 
  undoBtn.onclick=()=>{
-  const s=states[idx];if(!s||!s.history.length)return;
-  const prev=s.history.pop();
-  if(s.kind==='svg'){
-   s.fills=prev;
-   const svg=$('svg.mf-canvas',cv);
-   if(svg){
-    s.art.regions.forEach(r=>{
-     const elR=svg.querySelector(`[data-region="${r.id}"]`);
-     if(elR)elR.setAttribute('fill',s.fills[r.id]||'#FFFFFF');
-    });
-   }
-  }else{
-   s.fc.getContext('2d').putImageData(prev,0,0);
-  }
-  undoBtn.disabled=s.history.length===0;
+  if(!lab||!hist.length)return;
+  fills=hist.pop();
+  saveCols();
+  drawNow();
+  updateButtons();
   sfx.tick();
  };
 
  wrap.addEventListener('click',e=>{
-  const t=e.target.closest('.cl-thumbs button');if(t){load(+t.dataset.k);return}
+  const t=e.target.closest('.cl-thumbs button');
+  if(t){openItem(+t.dataset.k);return}
   const c=e.target.closest('.cl-sw');
-  if(c){cc=c.dataset.c;$$('.cl-sw',wrap).forEach(s=>s.classList.toggle('on',s===c));sfx.tick()}
+  if(c){
+   cc=c.dataset.c;
+   $$('.cl-sw',palEl).forEach(s=>s.classList.toggle('on',s===c));
+   sfx.tick();
+  }
  });
-
- load(0);
 
  finBtn.onclick=()=>{
   try{
-   const s=states[idx];
-   if(s&&s.kind==='canvas'){
+   if(lab&&lineImg){
     const o=document.createElement('canvas');o.width=o.height=280;
     const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,280,280);
-    x.drawImage(s.fc,0,0,280,280);x.globalCompositeOperation='multiply';
-    x.drawImage(s.img,0,0,280,280);
-    S.art.push(o.toDataURL('image/jpeg',.7));S.art=S.art.slice(-9);
+    x.drawImage(canvas,0,0,280,280);
+    S.art.push(o.toDataURL('image/jpeg',.72));S.art=S.art.slice(-9);
    }
   }catch(e){}
   AnswerAudioManager.correct();
   ctx.done();
  };
+
+ // Load manifest and populate all 4 matched illustrations for this letter
+ E.loadManifest().then(()=>{
+  items=E.resolveItemsForWords(words);
+  thumbsEl.innerHTML=items.map((d,k)=>`<button type="button" role="tab" data-k="${k}" aria-label="${esc(d.n)}"><img src="${E.BASE+d.r}" alt="${esc(d.n)}"></button>`).join('');
+  openItem(0);
+ }).catch(err=>{
+  console.error('Failed to load colouring manifest:',err);
+ });
 }
 
 /* =====================================================================
