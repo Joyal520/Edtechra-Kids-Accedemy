@@ -236,9 +236,10 @@ function route(){stop();$('#ov').innerHTML='';const h=location.hash.slice(1)||'h
   if(m[1]=='read'){cur.ci=Math.min(ST.prog[s.id]||0,s.ch.length-1);ST.last=s.id;save();view='read';shell(reader())}else{view='explore';shell(detail(s))}}
  else{view=NAV.some(n=>n[0]==h)?h:'home';shell({home,explore,categories,library,progress}[view]())}scrollTo(0,0)}
 function stop(){if(AU.el)AU.el.pause();clearInterval(AU.tm);speechSynthesis&&speechSynthesis.cancel();tts.on=false;tts.i=-1;AU.fb=false}
+function pickNaturalVoice(){try{const vs=speechSynthesis.getVoices()||[];const ok=v=>!/\b(desktop|compact|espeak|festival|george|hazel)\b/i.test(v.name);const rk=[v=>/en[-_]GB/i.test(v.lang)&&/(natural|neural|online)/i.test(v.name)&&/(libby|sonia|maisie|female)/i.test(v.name),v=>/en[-_]GB/i.test(v.lang)&&/(natural|neural|online)/i.test(v.name),v=>/google uk english female/i.test(v.name),v=>/en[-_]GB/i.test(v.lang)&&/(libby|sonia|maisie|serena|kate|martha|emma)/i.test(v.name)&&ok(v),v=>/en[-_]GB/i.test(v.lang)&&ok(v),v=>/^en[-_]/i.test(v.lang)&&/(natural|neural|online|google)/i.test(v.name)&&ok(v),v=>/^en[-_]/i.test(v.lang)&&ok(v)];for(const f of rk){const m=vs.find(f);if(m)return m}return vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){return null}}
 function speak(i){const el=[...document.querySelectorAll('.s')];if(i>=el.length){tts.on=false;ui();el.forEach(e=>e.classList.remove('hl'));return}
- tts.i=i;el.forEach((e,j)=>e.classList.toggle('hl',j==i));const u=new SpeechSynthesisUtterance(el[i].textContent.trim());u.lang='en-GB';u.rate=tts.rate*.9;
- const v=speechSynthesis.getVoices().find(v=>v.lang=='en-GB');if(v)u.voice=v;u.onend=()=>{if(tts.on&&!tts.paused)speak(i+1)};speechSynthesis.speak(u)}
+ tts.i=i;el.forEach((e,j)=>e.classList.toggle('hl',j==i));const u=new SpeechSynthesisUtterance(el[i].textContent.trim());u.lang='en-GB';u.rate=tts.rate*.94;u.pitch=1.02;
+ const v=pickNaturalVoice();if(v)u.voice=v;u.onend=()=>{if(tts.on&&!tts.paused)speak(i+1)};speechSynthesis.speak(u)}
 function ui(){const b=$('#pl');if(b){b.textContent=tts.on&&!tts.paused?'❚❚':'▶';b.setAttribute('aria-label',tts.on&&!tts.paused?'Pause':'Play')}}
 function word(w){const s=get(cur.id),k=w.toLowerCase().replace(/[^a-z']/g,''),v=s.vocab.find(x=>x[0]==k);
  $('#ov').innerHTML=`<div class="vp" role="dialog" aria-label="Word help"><div style="display:flex;justify-content:space-between"><h2 style="color:var(--tq)">${k}</h2><button data-x aria-label="Close" style="font-size:22px">✕</button></div>${v?`<p><b>Meaning:</b> ${v[1]}</p><p><b>Example:</b> ${v[2]}</p>`:`<p>No picture-dictionary entry for this word yet. Listen to how it sounds!</p>`}<button class="btn" data-say="${k}">🔊 Hear it</button></div>`;ST.words=(ST.words||0)+(v?1:0);save()}
@@ -253,7 +254,7 @@ document.addEventListener('click',e=>{const t=e.target,c=n=>t.closest(`[${n}]`);
  if(c('data-quiz')){finish();return}
  if(x=c('data-ans')){const q=get(cur.id).q,ok=+x.dataset.ans==q[2];x.classList.add(ok?'ok':'no');$('#fb').textContent=ok?'Well done! You finished the story.':'Nearly! Try another answer.';return}
  if(c('data-x')){$('#ov').innerHTML='';return}
- if(x=c('data-say')){const u=new SpeechSynthesisUtterance(x.dataset.say);u.lang='en-GB';u.rate=.7;speechSynthesis.speak(u);return}
+ if(x=c('data-say')){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.dataset.say);u.lang='en-GB';const v=pickNaturalVoice();if(v)u.voice=v;u.rate=.9;u.pitch=1.02;speechSynthesis.speak(u);return}
  if(t.closest('.w')&&view=='read'){word(t.textContent);return}
  if(c('data-av')){const ks=[...Object.keys(A)].filter(k=>k.startsWith('s-'));$('#ov').innerHTML=`<div class="sheet" data-x><div class="card"><h2>Choose your reader</h2><div class="av">${ks.map(k=>`<button data-pick="${k.slice(2)}" aria-label="${k.slice(2)}">${IMG(k)}</button>`).join('')}</div></div></div>`;return}
  if(x=c('data-pick')){ST.av=x.dataset.pick;save();$('#ov').innerHTML='';route();return}

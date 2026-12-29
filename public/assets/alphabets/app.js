@@ -65,7 +65,16 @@ const audBase='https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids
 function segs(t){const out=[];String(t).split(/(\u2039.\u203A|\u00AB.*?\u00BB)/).forEach(p=>{if(!p)return;
   if(p[0]==='\u2039')out.push({k:'n',v:p[1]});else if(p[0]==='\u00AB')out.push({k:'w',v:p.slice(1,-1)});
   else{const x=p.replace(/^[\s.,!?;:]+/,'').replace(/[\s,;:]+$/,'').trim();if(x&&/[A-Za-z0-9]/.test(x))out.push({k:'p',v:x[0].toUpperCase()+x.slice(1)})}});return out}
-function ttsAsync(t,rate=.78){return new Promise(res=>{try{const s=window.speechSynthesis;if(!s){res();return}s.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-GB';u.rate=Math.min(rate,.82);u.pitch=1.05;const v=s.getVoices().find(v=>v.lang==='en-GB'||v.lang==='en_GB');if(v)u.voice=v;let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,4500);s.speak(u)}catch(e){res()}})}
+function pickNaturalVoice(s){
+ const vs=s.getVoices()||[];if(!vs.length)return null;
+ return vs.find(v=>/en[-_]GB/i.test(v.lang)&&/(Natural|Neural|Online|Google UK English Female)/i.test(v.name))
+  ||vs.find(v=>/en[-_]GB/i.test(v.lang)&&/(Libby|Sonia|Maisie|Serena|Kate|Martha|Emma)/i.test(v.name))
+  ||vs.find(v=>/en[-_]GB/i.test(v.lang)&&!/(Desktop|eSpeak|George|Hazel|Compact)/i.test(v.name))
+  ||vs.find(v=>/^en/i.test(v.lang)&&/(Natural|Neural|Online|Aria|Jenny|Google US English)/i.test(v.name))
+  ||vs.find(v=>/en[-_]GB/i.test(v.lang))
+  ||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+function ttsAsync(t,rate=.90){return new Promise(res=>{try{const s=window.speechSynthesis;if(!s){res();return}s.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-GB';u.rate=Math.max(.86,Math.min(rate,.96));u.pitch=1.02;const v=pickNaturalVoice(s);if(v){u.voice=v;u.lang=v.lang}let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,4500);s.speak(u)}catch(e){res()}})}
 function tts(t,rate=.78){ttsAsync(t,rate)}
 let activeAudPromise=Promise.resolve();
 async function playSeq(ids,tok,fb){for(let i=0;i<ids.length;i++){if(tok!==spTok)return;

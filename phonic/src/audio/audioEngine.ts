@@ -216,12 +216,27 @@ class AudioEngine {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     const voices = window.speechSynthesis.getVoices();
     if (!voices.length) return;
-    // Prioritize British English (en-GB) voices for fallback speech consistency
+    // Prioritize natural neural British English (en-GB) voices over robotic desktop voices
     this.preferredVoice =
       voices.find(
         (v) =>
           /en[-_]GB/i.test(v.lang) &&
-          /(Google|Libby|Sonia|Ryan|Hazel|George|Serena|Daniel|Natural)/i.test(v.name)
+          /(Natural|Neural|Online|Google UK English Female)/i.test(v.name)
+      ) ||
+      voices.find(
+        (v) =>
+          /en[-_]GB/i.test(v.lang) &&
+          /(Libby|Sonia|Maisie|Serena|Kate|Martha|Emma)/i.test(v.name)
+      ) ||
+      voices.find(
+        (v) =>
+          /en[-_]GB/i.test(v.lang) &&
+          !/(Desktop|eSpeak|George|Hazel|Compact)/i.test(v.name)
+      ) ||
+      voices.find(
+        (v) =>
+          /^en/i.test(v.lang) &&
+          /(Natural|Neural|Online|Aria|Jenny|Google US English)/i.test(v.name)
       ) ||
       voices.find((v) => /en[-_]GB/i.test(v.lang)) ||
       voices.find((v) => /^en/i.test(v.lang)) ||
