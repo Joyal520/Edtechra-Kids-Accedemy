@@ -477,8 +477,8 @@ export function Level2ActivityRunner({
 
       {/* ACTIVITY 03: MATCH WORDS & PICTURES */}
       {activityId === 'match-words-pictures' && matchRounds[idx] && (
-        <div className="storybook-shadow mx-auto max-w-3xl rounded-[30px] border-2 border-[#B9DED1] bg-white p-6 sm:p-8">
-          <p className="mb-5 text-center text-sm font-bold text-[#6E5D57]">
+        <div className="storybook-shadow mx-auto max-w-3xl rounded-[32px] border-[3px] border-white bg-gradient-to-b from-[#EAF5FF] to-[#D6ECFF] p-6 sm:p-8">
+          <p className="mb-5 text-center text-sm font-bold text-[#092B67]">
             Tap a word (or drag it) to match it with the right picture!
           </p>
 
@@ -496,10 +496,10 @@ export function Level2ActivityRunner({
                   onClick={() => setSelectedWordId(w.id)}
                   className={`cursor-pointer rounded-full border-2 px-5 py-2.5 font-display text-lg font-bold transition-all ${
                     done
-                      ? 'border-[#76BDB5] bg-[#EEF8F4] text-[#4A8254] opacity-55'
+                      ? 'border-[#1D9E57] bg-[#E5F7EC] text-[#147A42] opacity-80'
                       : sel
-                      ? 'border-[#F28B55] bg-[#F28B55] text-white scale-105 shadow-md'
-                      : 'border-[#FFD978] bg-[#FFF4DB] text-[#3B2F2F] hover:border-[#F28B55]'
+                      ? 'border-white bg-[#1261C9] text-white scale-105 shadow-md'
+                      : 'border-[#FFC629] bg-[#FFF8D9] text-[#092B67] shadow-xs hover:border-[#168FE5]'
                   }`}
                 >
                   {w.name}

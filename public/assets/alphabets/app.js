@@ -367,15 +367,176 @@ function slots(box,ctx,{seq,tiles,cols=0,sm=false,say}){
  });
 }
 
-/* match: pairs [[left,right]] */
+const FOX_SVG=`<svg class="ma-fox" viewBox="0 0 130 140" aria-hidden="true">
+ <ellipse cx="66" cy="130" rx="42" ry="7" fill="rgba(9,43,103,0.18)"/>
+ <!-- fluffy tail -->
+ <path d="M88 112 C118 112 126 84 114 66 C106 76 96 86 84 96 Z" fill="#F97316"/>
+ <path d="M114 66 C108 72 104 82 106 90 C114 86 120 76 114 66 Z" fill="#FFFFFF"/>
+ <!-- body -->
+ <ellipse cx="62" cy="104" rx="26" ry="25" fill="#F97316"/>
+ <ellipse cx="60" cy="108" rx="15" ry="17" fill="#FFF7E6"/>
+ <!-- paws -->
+ <ellipse cx="48" cy="126" rx="9" ry="5" fill="#3B2518"/>
+ <ellipse cx="74" cy="126" rx="9" ry="5" fill="#3B2518"/>
+ <!-- ears -->
+ <path d="M36 52 L28 18 L56 38 Z" fill="#F97316"/>
+ <path d="M37 46 L33 27 L49 39 Z" fill="#FFF1DC"/>
+ <path d="M88 52 L96 18 L68 38 Z" fill="#F97316"/>
+ <path d="M87 46 L91 27 L75 39 Z" fill="#FFF1DC"/>
+ <!-- head -->
+ <ellipse cx="62" cy="60" rx="34" ry="27" fill="#F97316"/>
+ <path d="M30 62 C36 82 54 88 62 88 C70 88 88 82 94 62 C82 68 72 64 62 72 C52 64 42 68 30 62 Z" fill="#FFF7E6"/>
+ <!-- happy smiling eyes & nose -->
+ <path d="M46 56 Q52 48 58 56" fill="none" stroke="#3B2518" stroke-width="3.2" stroke-linecap="round"/>
+ <path d="M66 56 Q72 48 78 56" fill="none" stroke="#3B2518" stroke-width="3.2" stroke-linecap="round"/>
+ <ellipse cx="44" cy="66" rx="5" ry="3" fill="#FFB3A3" opacity="0.7"/>
+ <ellipse cx="80" cy="66" rx="5" ry="3" fill="#FFB3A3" opacity="0.7"/>
+ <ellipse cx="62" cy="67" rx="5" ry="3.5" fill="#3B2518"/>
+ <path d="M56 73 Q62 79 68 73" fill="none" stroke="#3B2518" stroke-width="2.4" stroke-linecap="round"/>
+</svg>`;
+
+/* match: Storybook Global Matching UI — blue left cards, gold right cards, animated SVG connecting lines */
 function match(box,ctx,{pairs,say}){
  if(say)ctx.say(say);
+ app.classList.add('tl-quiz-mode','ma-mode');
+ const oldClean=ctx.cleanup;
+ ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','ma-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
+ const lwEl=box.closest('.lw');
+ if(lwEl)lwEl.classList.add('tl-lw-game');
  const right=shuffle(pairs.map(p=>p[1]));
- box.append(el(`<div class="cols" id="m"><div>${pairs.map(p=>`<div class="tl match-source" data-l="${p[0]}">${p[0]}</div>`).join('')}</div><div>${right.map(c=>`<div class="tl slot match-slot" data-l="${c}">${c}</div>`).join('')}</div></div>`));
- box.append(el('<div class="note">Drag a big letter to its small letter, or tap one and then the other.</div>'));
- let n=0;dragTiles($('#m',box),'.tl:not(.slot)','.slot',(t,s)=>{
-  if(Lw(t.dataset.l)===Lw(s.dataset.l)){s.classList.add('filled');s.style.color='';s.style.fontSize='';s.textContent=t.dataset.l+' '+s.dataset.l;t.classList.add('gone');sfx.ok();buzz(10);if(++n===pairs.length)ctx.done()}
-  else{wob(s);ctx.miss(U(t.dataset.l))}})}
+ const total=pairs.length;
+ let matched=0,selLeft=null,selRight=null,msgTimer=0;
+ const connections=[];
+ const wrap=el(`<div class="ma-game">
+  <img src="tap-game/cloud-small.png" class="tl-bg-cloud" alt="" aria-hidden="true">
+  <div class="ma-top-row">
+   <div class="tl-pbar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"><i id="ma-bar" style="width:${Math.max(6,Math.round(1/Math.max(1,total)*100))}%"></i></div>
+   <div class="tl-star-badge" aria-label="Matched pairs"><img src="celebration/star.png?v=2" alt=""><span id="ma-count">0 / ${total}</span></div>
+  </div>
+  <div class="ma-bubble-bar">
+   <div class="tl-bubble ma-bubble">${esc(plain(say||'Match the big letter to the small letter.'))}</div>
+   <span class="tl-float-msg" id="ma-float-msg" aria-live="polite"></span>
+  </div>
+  <div class="ma-stage-row">
+   <div class="ma-panel" id="ma-panel">
+    <svg class="ma-lines" id="ma-lines" aria-hidden="true"></svg>
+    <div class="ma-col ma-col-left" id="ma-left">
+     ${pairs.map(p=>`<button type="button" class="ma-card ma-card-l" data-side="left" data-l="${p[0]}" aria-label="Capital ${p[0]}"><span class="ma-glyph">${p[0]}</span><span class="ma-dot ma-dot-blue" aria-hidden="true"></span></button>`).join('')}
+    </div>
+    <div class="ma-col ma-col-right" id="ma-right">
+     ${right.map(c=>`<button type="button" class="ma-card ma-card-r" data-side="right" data-l="${c}" aria-label="Small ${c}"><span class="ma-dot ma-dot-gold" aria-hidden="true"></span><span class="ma-glyph">${c}</span></button>`).join('')}
+    </div>
+   </div>
+  </div>
+  <div class="ma-hint"><span class="ma-hint-ic" aria-hidden="true">👆</span><span>Drag a big letter to its small letter, or tap one and then the other.</span></div>
+  <div class="ma-chars" aria-hidden="true">
+   <img src="mascot-full.png" class="ma-girl" alt="">
+   <img src="tap-game/books-flowers.png" class="ma-books" alt="">
+   ${FOX_SVG}
+  </div>
+ </div>`);
+ box.append(wrap);
+ const panel=$('#ma-panel',wrap);
+ const svgLines=$('#ma-lines',wrap);
+ const barEl=$('#ma-bar',wrap);
+ const countEl=$('#ma-count',wrap);
+ const msgEl=$('#ma-float-msg',wrap);
+
+ function flashMa(kind,text){
+  clearTimeout(msgTimer);
+  msgEl.textContent=text;
+  msgEl.className='tl-float-msg show '+kind;
+  msgTimer=setTimeout(()=>msgEl.classList.remove('show'),1000);
+ }
+
+ function drawLines(){
+  const pr=panel.getBoundingClientRect();
+  if(!pr.width||!pr.height)return;
+  svgLines.setAttribute('viewBox',`0 0 ${pr.width} ${pr.height}`);
+  svgLines.innerHTML=connections.map(({lEl,rEl})=>{
+   const dl=$('.ma-dot',lEl).getBoundingClientRect();
+   const dr=$('.ma-dot',rEl).getBoundingClientRect();
+   const x1=dl.left+dl.width/2-pr.left;
+   const y1=dl.top+dl.height/2-pr.top;
+   const x2=dr.left+dr.width/2-pr.left;
+   const y2=dr.top+dr.height/2-pr.top;
+   const mx=(x1+x2)/2;
+   return `<path class="ma-line-path" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="#1D9E57" stroke-width="5" stroke-linecap="round"/>`;
+  }).join('');
+ }
+ window.addEventListener('resize',drawLines);
+ const prevClean=ctx.cleanup;
+ ctx.cleanup=()=>{window.removeEventListener('resize',drawLines);prevClean&&prevClean()};
+
+ function clearSelection(){
+  if(selLeft){selLeft.classList.remove('is-sel');selLeft=null}
+  if(selRight){selRight.classList.remove('is-sel');selRight=null}
+ }
+
+ function tryMatch(lEl,rEl){
+  if(!lEl||!rEl||lEl.classList.contains('is-matched')||rEl.classList.contains('is-matched'))return;
+  clearSelection();
+  if(Lw(lEl.dataset.l)===Lw(rEl.dataset.l)){
+   lEl.classList.add('is-matched');
+   rEl.classList.add('is-matched');
+   lEl.disabled=true;
+   rEl.disabled=true;
+   connections.push({lEl,rEl});
+   drawLines();
+   spawnStarBurst(rEl);
+   matched++;
+   barEl.style.width=Math.round((matched/Math.max(1,total))*100)+'%';
+   countEl.textContent=`${matched} / ${total}`;
+   AnswerAudioManager.correct();
+   buzz(10);
+   flashMa('ok',GOOD_MSGS[matched%GOOD_MSGS.length]);
+   if(matched>=total){
+    setTimeout(()=>ctx.done(),780);
+   }
+  }else{
+   lEl.classList.remove('is-wrong');rEl.classList.remove('is-wrong');
+   void lEl.offsetWidth;
+   lEl.classList.add('is-wrong');rEl.classList.add('is-wrong');
+   setTimeout(()=>{lEl.classList.remove('is-wrong');rEl.classList.remove('is-wrong')},460);
+   AnswerAudioManager.wrong();
+   flashMa('no','Try again!');
+   ctx.miss(U(lEl.dataset.l));
+  }
+ }
+
+ panel.addEventListener('click',e=>{
+  const card=e.target.closest('.ma-card');
+  if(!card||card.classList.contains('is-matched'))return;
+  if(card.dataset.side==='left'){
+   if(selLeft===card){clearSelection();return}
+   if(selLeft)selLeft.classList.remove('is-sel');
+   selLeft=card;card.classList.add('is-sel');
+   say_(card.dataset.l,'cap');sfx.tick();
+   if(selRight)tryMatch(selLeft,selRight);
+  }else{
+   if(selRight===card){clearSelection();return}
+   if(selRight)selRight.classList.remove('is-sel');
+   selRight=card;card.classList.add('is-sel');
+   say_(card.dataset.l,'small');sfx.tick();
+   if(selLeft)tryMatch(selLeft,selRight);
+  }
+ });
+
+ // Also support smooth pointer drag from left -> right card
+ let dragFrom=null;
+ panel.addEventListener('pointerdown',e=>{
+  const l=e.target.closest('.ma-card-l');
+  if(l&&!l.classList.contains('is-matched')){dragFrom=l}
+ });
+ panel.addEventListener('pointerup',e=>{
+  if(!dragFrom)return;
+  const from=dragFrom;dragFrom=null;
+  const hit=document.elementFromPoint(e.clientX,e.clientY);
+  const r=hit&&hit.closest('.ma-card-r');
+  if(r&&!r.classList.contains('is-matched')){tryMatch(from,r)}
+ });
+ requestAnimationFrame(drawLines);
+}
 
 /* tour: ONE letter at a time with strict audio sequencing (IDLE -> PLAYING -> AUDIO COMPLETED -> NEXT LETTER) */
 function tour(box,ctx,{items,kind}){

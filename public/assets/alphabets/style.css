@@ -2557,6 +2557,287 @@ canvas.cf {
 }
 
 /* ==========================================================================
+   Global Storybook Matching Activity UI (Blue Left, Gold Right, SVG Lines)
+   ========================================================================== */
+.ma-game {
+  position: relative;
+  width: 100%;
+  min-height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4px 10px 76px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ma-top-row {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(760px, 100%);
+  margin: -44px auto 8px;
+  padding: 0 62px;
+}
+
+.ma-bubble-bar {
+  position: relative;
+  z-index: 4;
+  width: min(720px, 96%);
+  margin: 0 auto 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.ma-bubble {
+  font-size: clamp(18px, 2.5vw, 24px) !important;
+  padding: 10px 26px !important;
+  border-radius: 999px !important;
+}
+
+.ma-stage-row {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ma-panel {
+  position: relative;
+  width: min(680px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(38px, 11vw, 128px);
+  padding: clamp(16px, 2.4vw, 24px) clamp(20px, 4vw, 42px);
+  border-radius: 34px;
+  background: linear-gradient(180deg, rgba(226, 243, 255, 0.92) 0%, rgba(196, 229, 255, 0.88) 100%);
+  border: 3.5px solid #FFFFFF;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 18px 36px -12px rgba(9, 43, 103, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.ma-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ma-line-path {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: maDrawLine 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes maDrawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ma-col {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.4vw, 12px);
+}
+
+.ma-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(50px, 7.6vh, 64px);
+  border-radius: 22px;
+  font: 700 clamp(26px, 3.8vh, 34px) / 1 "Andika", "Fredoka", sans-serif;
+  color: #092B67;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background 160ms ease;
+}
+
+/* Left column: soft blue cards with white borders & blue dot */
+.ma-card-l {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D9EEFF 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 0 #7EB6EC, 0 10px 18px -6px rgba(9, 43, 103, 0.22);
+}
+
+/* Right column: soft cream/yellow cards with golden borders & orange/gold dot */
+.ma-card-r {
+  background: linear-gradient(180deg, #FFFDF0 0%, #FFEFA8 100%);
+  border: 3px solid #FFC629;
+  box-shadow: 0 6px 0 #E0A300, 0 10px 18px -6px rgba(9, 43, 103, 0.2);
+}
+
+.ma-dot {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #FFFFFF;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 6px rgba(9, 43, 103, 0.25);
+  z-index: 4;
+}
+
+.ma-dot-blue {
+  right: -12px;
+  background: radial-gradient(circle at 35% 35%, #5AC3FF, #1261C9);
+}
+
+.ma-dot-gold {
+  left: -12px;
+  background: radial-gradient(circle at 35% 35%, #FFD84D, #F97316);
+}
+
+.ma-card:hover:not(.is-matched) {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.ma-card.is-sel {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px #1261C9, 0 10px 22px rgba(18, 97, 201, 0.38);
+}
+
+.ma-card.is-matched {
+  background: linear-gradient(180deg, #E8FBEF 0%, #BDF0CF 100%);
+  border-color: #1D9E57;
+  color: #147A42;
+  box-shadow: 0 5px 0 #1D9E57;
+  cursor: default;
+}
+
+.ma-card.is-matched .ma-dot {
+  background: #1D9E57;
+}
+
+.ma-card.is-wrong {
+  background: linear-gradient(180deg, #FFE8E8 0%, #FFC5C5 100%);
+  border-color: #EF4444;
+  animation: tlGentleShake 0.42s ease-in-out;
+}
+
+.ma-hint {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 20px 8px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFF3C4 100%);
+  border: 2.5px solid #FFFFFF;
+  color: #092B67;
+  font: 700 14px "Nunito", sans-serif;
+  box-shadow: 0 8px 18px -6px rgba(9, 43, 103, 0.22);
+}
+
+.ma-hint-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.ma-chars {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(180deg, transparent 62%, #68C626 62%, #4BA31A 100%);
+}
+
+.ma-girl {
+  position: absolute;
+  left: clamp(8px, 2vw, 36px);
+  bottom: 8px;
+  width: clamp(90px, 11vw, 138px);
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 16px rgba(9, 43, 103, 0.24));
+}
+
+.ma-books {
+  position: absolute;
+  left: clamp(84px, 12vw, 162px);
+  bottom: 4px;
+  width: clamp(66px, 8vw, 112px);
+  filter: drop-shadow(0 6px 10px rgba(9, 43, 103, 0.2));
+}
+
+.ma-fox {
+  position: absolute;
+  right: clamp(8px, 2.5vw, 42px);
+  bottom: 10px;
+  width: clamp(88px, 10.5vw, 132px);
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(9, 43, 103, 0.24));
+}
+
+@media (max-width: 900px) {
+  .ma-chars {
+    height: 92px;
+  }
+  .ma-girl {
+    width: 68px;
+  }
+  .ma-books {
+    display: none;
+  }
+  .ma-fox {
+    width: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ma-top-row {
+    margin: 2px auto 6px;
+    padding: 0 4px;
+    width: 100%;
+  }
+  .ma-panel {
+    gap: 28px;
+    padding: 14px 16px;
+    border-radius: 26px;
+  }
+  .ma-card {
+    height: 48px;
+    font-size: 24px;
+    border-radius: 16px;
+  }
+  .ma-dot {
+    width: 16px;
+    height: 16px;
+  }
+  .ma-hint {
+    font-size: 12px;
+    padding: 6px 14px 6px 8px;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
    Interactive 3D Cartoon Train — Missing Letters & Sequence Carriages
    ========================================================================== */
 .tr-stage {
