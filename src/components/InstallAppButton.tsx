@@ -141,7 +141,7 @@ export function InstallAppButton({
             </button>
 
             <img
-              src="/assets/icons/icon-192.png"
+              src="/assets/icons/icon-192.png?v=2"
               alt="EdTechra Kids Academy"
               className="mx-auto h-16 w-16 rounded-2xl shadow-md"
             />

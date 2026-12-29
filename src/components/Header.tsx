@@ -81,7 +81,7 @@ export function Header({
         >
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
             <img
-              src="/assets/icons/icon-192.png"
+              src="/assets/icons/icon-192.png?v=2"
               alt="EdTechra Kids Academy logo"
               className="h-full w-full object-contain"
             />
