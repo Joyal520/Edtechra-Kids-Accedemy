@@ -1,4 +1,4 @@
-const V = 'eak-v24';
+const V = 'eak-v25';
 const F = ['index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

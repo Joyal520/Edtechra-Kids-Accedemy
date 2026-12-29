@@ -728,92 +728,128 @@ function trace(box,ctx,{ch,stage}){
  box.appendChild(svg);const tools=el('<div class="tools"><button class="btn ghost" id="show">Show me</button></div>');box.appendChild(tools);$('#show',tools).onclick=demo;
  setTimeout(demo,600);rearm();const old=ctx.cleanup;ctx.cleanup=()=>{cancelAnimationFrame(raf);clearTimeout(idle);old&&old()}}
 
-/* ---------- colouring (interactive crayon brush + full picture-friendly palette, CORS-safe) ---------- */
+/* ---------- colouring (Storybook Sample + Canvas, 9-colour palette, Undo & Done ONLY, CORS-safe) ---------- */
 const CRAYON_PAL=[
  ['#EF4444','Red'],
  ['#F97316','Orange'],
  ['#FACC15','Yellow'],
  ['#22C55E','Green'],
- ['#15803D','Dark green'],
  ['#38BDF8','Sky blue'],
  ['#2563EB','Blue'],
  ['#8B5CF6','Purple'],
  ['#EC4899','Pink'],
- ['#92400E','Brown'],
- ['#94A3B8','Grey'],
- ['#FFFFFF','Eraser']
+ ['#92400E','Brown']
 ];
 function colour(box,ctx,{words}){
- const W=560;let idx=0,strokes=0,cc=CRAYON_PAL[0][0],drawing=false,lastPt=null;const states={};
- box.innerHTML=`<div class="thumbs">${words.map(([w,s],k)=>`<button data-k="${k}" aria-label="${w}"><img src="${wordImg(s,'line')}" alt=""></button>`).join('')}</div>
-  <div class="cv" id="cv" style="touch-action:none;cursor:crosshair"></div>
-  <div class="pal">${CRAYON_PAL.map(([c,name])=>`<button class="sw${c==='#FFFFFF'?' sw-erase':''}" style="--c:${c}" data-c="${c}" aria-label="${name}" title="${name}"></button>`).join('')}</div>
-  <div class="tools">
-   <button class="btn ghost" id="clr" type="button">Clear</button>
-   <button class="btn good" id="fin" disabled>I'm finished!</button>
+ const W=560;let idx=0,fills=0,cc=CRAYON_PAL[0][0],drawing=false,lastPt=null;const states={};
+ app.classList.add('tl-quiz-mode','col-mode');
+ const oldClean=ctx.cleanup;
+ ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','col-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
+ const lwEl=box.closest('.lw');
+ if(lwEl)lwEl.classList.add('tl-lw-game');
+
+ const wrap=el(`<div class="cl-game">
+  <img src="tap-game/cloud-small.png" class="tl-bg-cloud" alt="" aria-hidden="true">
+  <div class="cl-thumbs" role="tablist" aria-label="Choose a picture">
+   ${words.map(([w,s],k)=>`<button type="button" role="tab" data-k="${k}" aria-label="${esc(w)}"><img src="${wordImg(s)}" alt="${esc(w)}"></button>`).join('')}
   </div>
-  <div class="note" id="ct">Pick a colour and paint the picture! Paint 3 spots to finish.</div>`;
- const cv=$('#cv',box);
- const paintDot=(c,x,y,lx,ly)=>{
-  const g=c.getContext('2d');
-  g.lineCap='round';g.lineJoin='round';g.lineWidth=cc==='#FFFFFF'?42:34;
-  if(cc==='#FFFFFF'){
-   g.globalCompositeOperation='destination-out';
-   g.strokeStyle='rgba(0,0,0,1)';g.fillStyle='rgba(0,0,0,1)';
-  }else{
-   g.globalCompositeOperation='source-over';
-   g.strokeStyle=cc;g.fillStyle=cc;
-  }
-  g.beginPath();
-  if(lx===null||ly===null){g.arc(x,y,g.lineWidth/2,0,Math.PI*2);g.fill()}
-  else{g.moveTo(lx,ly);g.lineTo(x,y);g.stroke()}
-  g.globalCompositeOperation='source-over';
- };
+  <div class="cl-main">
+   <div class="cl-sample-card">
+    <span class="cl-sample-pill">Sample</span>
+    <img id="cl-sample-img" src="${wordImg(words[0][1])}" alt="${esc(words[0][0])}">
+   </div>
+   <div class="cl-canvas-card" id="cv" style="touch-action:none"></div>
+  </div>
+  <div class="cl-controls">
+   <button type="button" class="cl-undo" id="cl-undo" aria-label="Undo" title="Undo" disabled>↶</button>
+   <div class="cl-pal" role="group" aria-label="Colour palette">
+    ${CRAYON_PAL.map(([c,name])=>`<button type="button" class="cl-sw" style="--c:${c}" data-c="${c}" aria-label="${name}" title="${name}"></button>`).join('')}
+   </div>
+   <button type="button" class="cl-done" id="fin" disabled><span aria-hidden="true">✓</span><span>Done</span></button>
+  </div>
+  <div class="cl-chars" aria-hidden="true">
+   <img src="mascot-full.png" class="ma-girl" alt="">
+   ${FOX_SVG}
+  </div>
+ </div>`);
+ box.append(wrap);
+
+ const cv=$('#cv',wrap);
+ const sampleImg=$('#cl-sample-img',wrap);
+ const undoBtn=$('#cl-undo',wrap);
+ const finBtn=$('#fin',wrap);
+
  const ptOf=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*W]};
+ const paint=(c,x,y,lx,ly)=>{
+  const g=c.getContext('2d');
+  g.lineCap='round';g.lineJoin='round';g.lineWidth=38;
+  g.strokeStyle=cc;g.fillStyle=cc;
+  g.beginPath();
+  if(lx===null||ly===null){g.arc(x,y,19,0,Math.PI*2);g.fill()}
+  else{g.moveTo(lx,ly);g.lineTo(x,y);g.stroke()}
+ };
+
+ function saveUndo(s){
+  try{
+   s.history.push(s.fc.getContext('2d').getImageData(0,0,W,W));
+   if(s.history.length>20)s.history.shift();
+   undoBtn.disabled=s.history.length===0;
+  }catch(e){}
+ }
+
  function load(k){
-  idx=k;$$('.thumbs button',box).forEach((b,j)=>b.classList.toggle('on',j===k));cv.innerHTML='';
-  if(states[k]){cv.append(states[k].fc,states[k].img);return}
-  const img=new Image();img.src=wordImg(words[k][1],'line');
-  const fc=document.createElement('canvas');fc.width=fc.height=W;
-  states[k]={fc,img};cv.append(fc,img);
- }
- function countStroke(){
-  strokes++;
-  if(strokes>=3){
-   $('#fin',box).disabled=false;
-   $('#ct',box).textContent='Lovely colours! Keep painting or tap finished.';
+  idx=k;
+  $$('.cl-thumbs button',wrap).forEach((b,j)=>b.classList.toggle('on',j===k));
+  sampleImg.src=wordImg(words[k][1]);
+  sampleImg.alt=words[k][0];
+  cv.innerHTML='';
+  if(!states[k]){
+   const img=new Image();img.src=wordImg(words[k][1],'line');img.alt=words[k][0];
+   const fc=document.createElement('canvas');fc.width=fc.height=W;
+   states[k]={fc,img,history:[]};
   }
+  cv.append(states[k].fc,states[k].img);
+  undoBtn.disabled=states[k].history.length===0;
  }
+
  cv.addEventListener('pointerdown',e=>{
   const s=states[idx];if(!s)return;
+  saveUndo(s);
   drawing=true;cv.setPointerCapture(e.pointerId);
   const [x,y]=ptOf(e);lastPt=[x,y];
-  paintDot(s.fc,x,y,null,null);
+  paint(s.fc,x,y,null,null);
   sfx.tick();buzz(6);
-  countStroke();
+  fills++;
+  if(fills>=3){finBtn.disabled=false}
  });
  cv.addEventListener('pointermove',e=>{
   if(!drawing)return;const s=states[idx];if(!s)return;
   const [x,y]=ptOf(e);
-  paintDot(s.fc,x,y,lastPt[0],lastPt[1]);
+  paint(s.fc,x,y,lastPt[0],lastPt[1]);
   lastPt=[x,y];
  });
  const endDraw=()=>{drawing=false;lastPt=null};
  cv.addEventListener('pointerup',endDraw);
  cv.addEventListener('pointercancel',endDraw);
- $('#clr',box).onclick=()=>{
-  const s=states[idx];if(!s)return;
-  s.fc.getContext('2d').clearRect(0,0,W,W);
+
+ undoBtn.onclick=()=>{
+  const s=states[idx];if(!s||!s.history.length)return;
+  const prev=s.history.pop();
+  s.fc.getContext('2d').putImageData(prev,0,0);
+  undoBtn.disabled=s.history.length===0;
   sfx.tick();
  };
- box.addEventListener('click',e=>{
-  const t=e.target.closest('.thumbs button');if(t)load(+t.dataset.k);
-  const c=e.target.closest('.sw');
-  if(c){cc=c.dataset.c;$$('.sw',box).forEach(s=>s.classList.toggle('on',s===c));sfx.tick()}
+
+ wrap.addEventListener('click',e=>{
+  const t=e.target.closest('.cl-thumbs button');if(t)load(+t.dataset.k);
+  const c=e.target.closest('.cl-sw');
+  if(c){cc=c.dataset.c;$$('.cl-sw',wrap).forEach(s=>s.classList.toggle('on',s===c));sfx.tick()}
  });
- $$('.sw',box)[0].classList.add('on');
+
+ $$('.cl-sw',wrap)[0].classList.add('on');
  load(0);
- $('#fin',box).onclick=()=>{
+
+ finBtn.onclick=()=>{
   try{
    const s=states[idx],o=document.createElement('canvas');o.width=o.height=280;
    const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,280,280);
@@ -821,6 +857,7 @@ function colour(box,ctx,{words}){
    x.drawImage(s.img,0,0,280,280);
    S.art.push(o.toDataURL('image/jpeg',.7));S.art=S.art.slice(-9);
   }catch(e){}
+  AnswerAudioManager.correct();
   ctx.done();
  };
 }
