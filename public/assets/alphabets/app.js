@@ -180,14 +180,22 @@ const tl=(c,ok,x={})=>({h:c,cls:'tl',ok,say:N(c),l:U(c),...x});
 const numTile=(n,ok)=>({h:String(n),cls:'tl',ok,say:NUMW[n]});
 const picOpt=(stem,word,ok,l)=>({h:`<img src="${wordImg(stem)}" alt=""><span class="lab">&nbsp;</span>`,cls:'pc pcq',ok,word,say:W(word),l});
 
-/* Reusable Tap the Letter / Quiz UI Helpers */
+/* Reusable Tap the Letter / Letter Recognition UI Helpers */
+const PAW_ICON=`<svg class="tl-paw" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.2" cy="8.2" r="2.2"/><circle cx="10.4" cy="5.4" r="2.2"/><circle cx="15" cy="5.8" r="2.2"/><circle cx="18.6" cy="9.2" r="2.1"/><ellipse cx="12.2" cy="14.6" rx="5.2" ry="4.4"/></svg>`;
+const LETTER_NAMES_RE=/\b(ay|bee|cee|dee|ee|eff|gee|aitch|eye|jay|kay|ell|em|en|oh|pee|queue|are|ess|tee|you|vee|double-u|ex|why|zed)\b/i;
 const formatQuestionHtml=t=>{
  const raw=plain(t);
- return esc(raw).replace(/\b([A-Za-z])(\.?)$/,'<span class="tl-target-ch">$1</span>$2');
+ let h=esc(raw);
+ if(LETTER_NAMES_RE.test(raw)){
+  h=h.replace(LETTER_NAMES_RE,'<span class="tl-target-ch">$1</span>');
+ }else{
+  h=h.replace(/\b([A-Za-z])(\.?)$/,'<span class="tl-target-ch">$1</span>$2');
+ }
+ return h;
 };
 const LearningProgressBar=pct=>`<div class="tl-pbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(4,Math.min(100,pct))}%"></i></div>`;
 const StarRewardCounter=(earned,total)=>`<div class="tl-star-badge" aria-label="${earned} of ${total} stars"><img src="celebration/star.png?v=2" alt=""><span>${earned} / ${total}</span></div>`;
-const QuestionSpeechBubble=html=>`<div class="tl-bubble-wrap"><div class="tl-bubble">${html}</div><span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
+const QuestionSpeechBubble=(html,withSay=true)=>`<div class="tl-bubble-wrap"><div class="tl-bubble">${withSay?'<button type="button" class="tl-say-btn" aria-label="Listen again"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>':''}<span class="tl-bubble-text">${html}</span></div><span class="tl-bubble-rays" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
 const MascotFeedback=()=>`<div class="tl-mascot-wrap" id="tl-mascot"><img src="mascot-full.png" alt="EdTechra mascot" class="tl-mascot-img"><span class="tl-float-msg" id="tl-float-msg" aria-live="polite"></span></div>`;
 function spawnStarBurst(btn){
  const wrap=document.createElement('span');wrap.className='tl-burst';wrap.setAttribute('aria-hidden','true');
@@ -253,16 +261,24 @@ function quiz(box,ctx,{rounds,gen}){
  function show(){
   const r=gen(k);
   const bubbleSlot=$('#tl-bubble-slot',wrap);
-  bubbleSlot.innerHTML=QuestionSpeechBubble(formatQuestionHtml(r.say));
+  bubbleSlot.innerHTML=QuestionSpeechBubble(formatQuestionHtml(r.say),true);
+  const sayBtn=$('.tl-say-btn',bubbleSlot);
+  if(sayBtn)sayBtn.onclick=()=>ctx.say(r.say);
   ctx.say(r.say);
   pbarFill.style.width=Math.max(6,Math.round((k/Math.max(1,rounds))*100))+'%';
   starBadgeSpan.textContent=`${earned} / ${rounds}`;
-  $('.rd',wrap).innerHTML=Array.from({length:rounds},(_,j)=>`<i class="${j<k?'on':j===k?'cur':''}">${j<k?'✓':''}</i>`).join('');
+  $('.rd',wrap).innerHTML=Array.from({length:rounds},(_,j)=>`<i class="${j<k?'on':j===k?'cur':''}"></i>`).join('');
   $('.qp',wrap).innerHTML=r.prompt||'';
   const cols=r.cols||3;
+  const isRecogGrid=cols>=4||r.items.length>=6;
+  wrap.classList.toggle('is-recog-grid',isRecogGrid);
   const qo=$('.qo',wrap);
   qo.className=`qo tl-qo cols-${cols}`+(r.cls?' '+r.cls:'');
-  qo.innerHTML=r.items.map((it,i)=>`<button class="opt tl-ans ${it.cls||'tl'}" data-i="${i}" data-ok="${it.ok?1:0}" ${it.l?`data-l="${it.l}"`:''}>${it.h}</button>`).join('');
+  qo.innerHTML=r.items.map((it,i)=>{
+   const isPic=(it.cls||'').includes('pc');
+   const inner=isPic?it.h:`<span class="tl-chip-char">${it.h}</span>${PAW_ICON}`;
+   return `<button class="opt tl-ans ${isPic?'is-pic':'is-pill'} ${it.cls||'tl'}" data-i="${i}" data-ok="${it.ok?1:0}" ${it.l?`data-l="${it.l}"`:''}>${inner}</button>`;
+  }).join('');
   const need=r.items.filter(i=>i.ok).length;let found=0;let lock=false;let roundMissed=false;
   qo.onclick=async e=>{
    const b=e.target.closest('.opt');
