@@ -2645,11 +2645,51 @@ canvas.cf {
   white-space: nowrap;
 }
 
-.cl-sample-card img {
+.cl-sample-card img,
+.cl-sample-slot,
+.cl-sample-slot svg.mf-svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+.cl-thumbs button svg.mf-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cl-canvas-card svg.mf-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mf-region {
+  cursor: pointer;
+  transition: fill 160ms ease, filter 120ms ease;
+}
+
+.mf-region:hover {
+  filter: brightness(0.95);
+}
+
+.mf-region:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 6px #1877F2);
+}
+
+.mf-region.mf-pop {
+  animation: mfFillPulse 260ms ease-out;
+}
+
+@keyframes mfFillPulse {
+  0% { filter: brightness(1.18); }
+  100% { filter: brightness(1); }
 }
 
 .cl-canvas-card {

@@ -753,7 +753,7 @@ function trace(box,ctx,{ch,stage}){
  box.appendChild(svg);const tools=el('<div class="tools"><button class="btn ghost" id="show">Show me</button></div>');box.appendChild(tools);$('#show',tools).onclick=demo;
  setTimeout(demo,600);rearm();const old=ctx.cleanup;ctx.cleanup=()=>{cancelAnimationFrame(raf);clearTimeout(idle);old&&old()}}
 
-/* ---------- colouring (Storybook Sample + Canvas, 9-colour palette, Undo & Done ONLY, CORS-safe) ---------- */
+/* ---------- Reusable SVG Magic Fill Engine + Picture-Matched Palettes ---------- */
 const CRAYON_PAL=[
  ['#EF4444','Red'],
  ['#F97316','Orange'],
@@ -765,31 +765,66 @@ const CRAYON_PAL=[
  ['#EC4899','Pink'],
  ['#92400E','Brown']
 ];
+function buildMagicFillSvg(art,mode,fillsMap={}){
+ const attrsOf=o=>Object.entries(o).map(([k,v])=>`${k}="${esc(String(v))}"`).join(' ');
+ const regions=art.regions.map(r=>{
+  const fillVal=mode==='sample'?r.sample:(fillsMap[r.id]||'#FFFFFF');
+  const interactive=mode==='canvas'?` data-region="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.id.replace(/_/g,' '))}" class="mf-region"`:'';
+  return `<${r.tag} ${attrsOf(r.attrs)} fill="${fillVal}"${interactive}/>`;
+ }).join('');
+ return `<svg class="mf-svg ${mode==='sample'?'mf-sample':'mf-canvas'}" viewBox="${art.viewBox}" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g class="mf-fills">${regions}</g>
+  <g class="mf-lines" fill="none" stroke="#1F2937" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">${art.lines}</g>
+ </svg>`;
+}
+function getArtKey(word,stem){
+ const arts=window.MAGIC_FILL_ART||{};
+ const s=String(stem||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const w=String(word||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(arts[s])return s;
+ if(arts[w])return w;
+ return null;
+}
+function getPaletteFor(word,stem){
+ const k=getArtKey(word,stem);
+ if(k&&window.MAGIC_FILL_ART[k])return window.MAGIC_FILL_ART[k].palette;
+ const wp=window.WORD_PALETTES||{};
+ const s=String(stem||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const w=String(word||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(wp[s])return wp[s];
+ if(wp[w])return wp[w];
+ return CRAYON_PAL;
+}
+
 function colour(box,ctx,{words}){
- const W=560;let idx=0,fills=0,cc=CRAYON_PAL[0][0],drawing=false,lastPt=null;const states={};
+ const W=560;let idx=0,fillsCount=0,cc=CRAYON_PAL[0][0],drawing=false,lastPt=null;const states={};
  app.classList.add('tl-quiz-mode','col-mode');
  const oldClean=ctx.cleanup;
  ctx.cleanup=()=>{app.classList.remove('tl-quiz-mode','col-mode');AnswerAudioManager.stop();oldClean&&oldClean()};
  const lwEl=box.closest('.lw');
  if(lwEl)lwEl.classList.add('tl-lw-game');
 
+ const thumbHtml=(w,s,k)=>{
+  const ak=getArtKey(w,s);
+  const inner=ak?buildMagicFillSvg(window.MAGIC_FILL_ART[ak],'sample'):`<img src="${wordImg(s)}" alt="${esc(w)}">`;
+  return `<button type="button" role="tab" data-k="${k}" aria-label="${esc(w)}">${inner}</button>`;
+ };
+
  const wrap=el(`<div class="cl-game">
   <img src="tap-game/cloud-small.png" class="tl-bg-cloud" alt="" aria-hidden="true">
   <div class="cl-thumbs" role="tablist" aria-label="Choose a picture">
-   ${words.map(([w,s],k)=>`<button type="button" role="tab" data-k="${k}" aria-label="${esc(w)}"><img src="${wordImg(s)}" alt="${esc(w)}"></button>`).join('')}
+   ${words.map(([w,s],k)=>thumbHtml(w,s,k)).join('')}
   </div>
   <div class="cl-main">
    <div class="cl-sample-card">
     <span class="cl-sample-pill">Sample</span>
-    <img id="cl-sample-img" src="${wordImg(words[0][1])}" alt="${esc(words[0][0])}">
+    <div id="cl-sample-slot" class="cl-sample-slot"></div>
    </div>
-   <div class="cl-canvas-card" id="cv" style="touch-action:none"></div>
+   <div class="cl-canvas-card" id="cv" style="touch-action:manipulation"></div>
   </div>
   <div class="cl-controls">
    <button type="button" class="cl-undo" id="cl-undo" aria-label="Undo" title="Undo" disabled>↶</button>
-   <div class="cl-pal" role="group" aria-label="Colour palette">
-    ${CRAYON_PAL.map(([c,name])=>`<button type="button" class="cl-sw" style="--c:${c}" data-c="${c}" aria-label="${name}" title="${name}"></button>`).join('')}
-   </div>
+   <div class="cl-pal" id="cl-pal" role="group" aria-label="Colour palette"></div>
    <button type="button" class="cl-done" id="fin" disabled><span aria-hidden="true">✓</span><span>Done</span></button>
   </div>
   <div class="cl-chars" aria-hidden="true">
@@ -800,7 +835,8 @@ function colour(box,ctx,{words}){
  box.append(wrap);
 
  const cv=$('#cv',wrap);
- const sampleImg=$('#cl-sample-img',wrap);
+ const sampleSlot=$('#cl-sample-slot',wrap);
+ const palEl=$('#cl-pal',wrap);
  const undoBtn=$('#cl-undo',wrap);
  const finBtn=$('#fin',wrap);
 
@@ -814,7 +850,12 @@ function colour(box,ctx,{words}){
   else{g.moveTo(lx,ly);g.lineTo(x,y);g.stroke()}
  };
 
- function saveUndo(s){
+ function renderPalette(pal){
+  cc=pal[0][0];
+  palEl.innerHTML=pal.map(([c,name],i)=>`<button type="button" class="cl-sw${i===0?' on':''}" style="--c:${c}" data-c="${c}" aria-label="${esc(name)}" title="${esc(name)}"></button>`).join('');
+ }
+
+ function saveCanvasUndo(s){
   try{
    s.history.push(s.fc.getContext('2d').getImageData(0,0,W,W));
    if(s.history.length>20)s.history.shift();
@@ -822,33 +863,96 @@ function colour(box,ctx,{words}){
   }catch(e){}
  }
 
+ function updateDoneEnabled(s){
+  if(s.kind==='svg'){
+   const filled=Object.values(s.fills).filter(Boolean).length;
+   if(filled>=3||fillsCount>=3)finBtn.disabled=false;
+  }else if(fillsCount>=3){
+   finBtn.disabled=false;
+  }
+ }
+
+ function bindSvgCanvas(s){
+  cv.innerHTML=buildMagicFillSvg(s.art,'canvas',s.fills);
+  const svg=$('svg.mf-canvas',cv);
+  if(!svg)return;
+  const fillRegion=target=>{
+   if(!target)return;
+   const rid=target.getAttribute('data-region');
+   if(!rid)return;
+   const prev=s.fills[rid]||'#FFFFFF';
+   if(prev===cc)return;
+   s.history.push({...s.fills});
+   if(s.history.length>40)s.history.shift();
+   s.fills[rid]=cc;
+   target.setAttribute('fill',cc);
+   target.classList.remove('mf-pop');
+   void target.offsetWidth;
+   target.classList.add('mf-pop');
+   undoBtn.disabled=s.history.length===0;
+   sfx.tick();buzz(8);
+   fillsCount++;
+   updateDoneEnabled(s);
+  };
+  svg.addEventListener('pointerdown',e=>{
+   const region=e.target.closest('[data-region]');
+   if(region){
+    e.preventDefault();
+    fillRegion(region);
+   }
+  });
+  svg.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){
+    const region=e.target.closest('[data-region]');
+    if(region){e.preventDefault();fillRegion(region)}
+   }
+  });
+ }
+
  function load(k){
   idx=k;
+  const [word,stem]=words[k];
+  const ak=getArtKey(word,stem);
+  const pal=getPaletteFor(word,stem);
+  renderPalette(pal);
   $$('.cl-thumbs button',wrap).forEach((b,j)=>b.classList.toggle('on',j===k));
-  sampleImg.src=wordImg(words[k][1]);
-  sampleImg.alt=words[k][0];
-  cv.innerHTML='';
-  if(!states[k]){
-   const img=new Image();img.src=wordImg(words[k][1],'line');img.alt=words[k][0];
-   const fc=document.createElement('canvas');fc.width=fc.height=W;
-   states[k]={fc,img,history:[]};
+
+  if(ak){
+   const art=window.MAGIC_FILL_ART[ak];
+   sampleSlot.innerHTML=buildMagicFillSvg(art,'sample');
+   cv.style.touchAction='manipulation';
+   if(!states[k]){
+    states[k]={kind:'svg',art,fills:{},history:[]};
+   }
+   bindSvgCanvas(states[k]);
+   undoBtn.disabled=states[k].history.length===0;
+   updateDoneEnabled(states[k]);
+  }else{
+   sampleSlot.innerHTML=`<img id="cl-sample-img" src="${wordImg(stem)}" alt="${esc(word)}">`;
+   cv.style.touchAction='none';
+   cv.innerHTML='';
+   if(!states[k]){
+    const img=new Image();img.src=wordImg(stem,'line');img.alt=word;
+    const fc=document.createElement('canvas');fc.width=fc.height=W;
+    states[k]={kind:'canvas',fc,img,history:[]};
+   }
+   cv.append(states[k].fc,states[k].img);
+   undoBtn.disabled=states[k].history.length===0;
   }
-  cv.append(states[k].fc,states[k].img);
-  undoBtn.disabled=states[k].history.length===0;
  }
 
  cv.addEventListener('pointerdown',e=>{
-  const s=states[idx];if(!s)return;
-  saveUndo(s);
+  const s=states[idx];if(!s||s.kind==='svg')return;
+  saveCanvasUndo(s);
   drawing=true;cv.setPointerCapture(e.pointerId);
   const [x,y]=ptOf(e);lastPt=[x,y];
   paint(s.fc,x,y,null,null);
   sfx.tick();buzz(6);
-  fills++;
-  if(fills>=3){finBtn.disabled=false}
+  fillsCount++;
+  updateDoneEnabled(s);
  });
  cv.addEventListener('pointermove',e=>{
-  if(!drawing)return;const s=states[idx];if(!s)return;
+  if(!drawing)return;const s=states[idx];if(!s||s.kind==='svg')return;
   const [x,y]=ptOf(e);
   paint(s.fc,x,y,lastPt[0],lastPt[1]);
   lastPt=[x,y];
@@ -860,27 +964,40 @@ function colour(box,ctx,{words}){
  undoBtn.onclick=()=>{
   const s=states[idx];if(!s||!s.history.length)return;
   const prev=s.history.pop();
-  s.fc.getContext('2d').putImageData(prev,0,0);
+  if(s.kind==='svg'){
+   s.fills=prev;
+   const svg=$('svg.mf-canvas',cv);
+   if(svg){
+    s.art.regions.forEach(r=>{
+     const elR=svg.querySelector(`[data-region="${r.id}"]`);
+     if(elR)elR.setAttribute('fill',s.fills[r.id]||'#FFFFFF');
+    });
+   }
+  }else{
+   s.fc.getContext('2d').putImageData(prev,0,0);
+  }
   undoBtn.disabled=s.history.length===0;
   sfx.tick();
  };
 
  wrap.addEventListener('click',e=>{
-  const t=e.target.closest('.cl-thumbs button');if(t)load(+t.dataset.k);
+  const t=e.target.closest('.cl-thumbs button');if(t){load(+t.dataset.k);return}
   const c=e.target.closest('.cl-sw');
   if(c){cc=c.dataset.c;$$('.cl-sw',wrap).forEach(s=>s.classList.toggle('on',s===c));sfx.tick()}
  });
 
- $$('.cl-sw',wrap)[0].classList.add('on');
  load(0);
 
  finBtn.onclick=()=>{
   try{
-   const s=states[idx],o=document.createElement('canvas');o.width=o.height=280;
-   const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,280,280);
-   x.drawImage(s.fc,0,0,280,280);x.globalCompositeOperation='multiply';
-   x.drawImage(s.img,0,0,280,280);
-   S.art.push(o.toDataURL('image/jpeg',.7));S.art=S.art.slice(-9);
+   const s=states[idx];
+   if(s&&s.kind==='canvas'){
+    const o=document.createElement('canvas');o.width=o.height=280;
+    const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,280,280);
+    x.drawImage(s.fc,0,0,280,280);x.globalCompositeOperation='multiply';
+    x.drawImage(s.img,0,0,280,280);
+    S.art.push(o.toDataURL('image/jpeg',.7));S.art=S.art.slice(-9);
+   }
   }catch(e){}
   AnswerAudioManager.correct();
   ctx.done();
