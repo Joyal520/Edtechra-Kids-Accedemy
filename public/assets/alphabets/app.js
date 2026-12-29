@@ -828,8 +828,8 @@ function colour(box,ctx,{words}){
    <button type="button" class="cl-done" id="fin" disabled><span aria-hidden="true">✓</span><span>Done</span></button>
   </div>
   <div class="cl-chars" aria-hidden="true">
-   <img src="mascot-full.png" class="ma-girl" alt="">
-   ${FOX_SVG}
+   <img src="colour-game/girl-painting.png" class="cl-girl" alt="">
+   <img src="colour-game/fox-painting.png" class="cl-fox" alt="">
   </div>
  </div>`);
  box.append(wrap);

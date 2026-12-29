@@ -2823,6 +2823,28 @@ canvas.cf {
   background: linear-gradient(180deg, transparent 62%, #68C626 62%, #4BA31A 100%);
 }
 
+.cl-girl {
+  position: absolute;
+  left: clamp(8px, 2vw, 28px);
+  bottom: 8px;
+  width: clamp(118px, 14vw, 185px);
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 14px rgba(10, 40, 20, 0.24));
+}
+
+.cl-fox {
+  position: absolute;
+  right: clamp(8px, 2vw, 28px);
+  bottom: 8px;
+  width: clamp(106px, 12.5vw, 162px);
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 14px rgba(10, 40, 20, 0.24));
+}
+
 @media (max-width: 720px) {
   .cl-thumbs {
     margin-top: 2px;
@@ -2852,11 +2874,15 @@ canvas.cf {
   .cl-chars {
     height: 76px;
   }
-  .cl-chars .ma-girl {
-    width: 62px;
+  .cl-girl {
+    width: 72px;
+    left: 4px;
+    bottom: 4px;
   }
-  .cl-chars .ma-fox {
+  .cl-fox {
     width: 66px;
+    right: 4px;
+    bottom: 4px;
   }
 }
 
