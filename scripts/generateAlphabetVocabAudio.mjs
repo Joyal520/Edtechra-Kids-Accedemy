@@ -17,8 +17,8 @@ import { createR2Client, getPublicUrl, uploadFileToR2 } from '../server/r2Client
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 const API_KEY = process.env.ELEVENLABS_API_KEY;
-// Default: Charlotte (warm, clear British English female voice)
-const VOICE_ID = process.env.ELEVENLABS_VOICE_ID || 'XB0fDUnXU5powFXDhCwa';
+// Default: Alice (warm, clear British English female premade voice)
+const VOICE_ID = process.env.ELEVENLABS_VOICE_ID || 'Xb7hH8MSUJpSbSDYk0k2';
 const MODEL_ID = process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
 
 const args = new Set(process.argv.slice(2));

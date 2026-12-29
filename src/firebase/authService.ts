@@ -19,7 +19,8 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { auth, db } from './config';
-import type { UserDocument } from '../types/auth';
+import { DEFAULT_AVATAR_URL } from '../data/avatarCatalog';
+import { classifyAgeGroup, type StudentDocument, type UserDocument } from '../types/auth';
 
 export interface ParentSignupInput {
   fullName: string;
@@ -27,6 +28,11 @@ export interface ParentSignupInput {
   password: string;
   country: string;
   phoneNumber?: string;
+}
+
+export interface ParentGoogleSignupInput {
+  childName: string;
+  childAge: number;
 }
 
 export interface TeacherSignupInput {
@@ -188,6 +194,65 @@ export async function registerTeacherWithGoogle(
 
   await batch.commit();
   return userDoc;
+}
+
+export async function registerParentWithGoogle(
+  input: ParentGoogleSignupInput
+): Promise<{ userDoc: UserDocument; studentDoc?: StudentDocument; isExisting: boolean }> {
+  const { auth: fbAuth, db: fbDb } = requireFirebase();
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  const cred = await signInWithPopup(fbAuth, provider);
+  const user = cred.user;
+
+  const existing = await fetchUserProfile(user.uid);
+  if (existing) {
+    return { userDoc: existing, isExisting: true };
+  }
+
+  const cleanChildName = input.childName.trim();
+  const age = Math.min(10, Math.max(5, Math.round(Number(input.childAge))));
+  const ageGroup = classifyAgeGroup(age);
+  const parentName = user.displayName?.trim() || `${cleanChildName}'s Parent`;
+  const studentId = `${user.uid}_child1`;
+  const safeSlug = cleanChildName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '')
+    .slice(0, 24) || 'learner';
+  const loginIdentifier = `${safeSlug}_${user.uid.slice(0, 6)}`.slice(0, 80);
+
+  const userDoc: UserDocument = {
+    uid: user.uid,
+    fullName: parentName,
+    email: (user.email || '').toLowerCase(),
+    role: 'parent',
+    accountStatus: 'active',
+    country: 'Unspecified',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  const studentDoc: StudentDocument = {
+    id: studentId,
+    parentIds: [user.uid],
+    fullName: cleanChildName,
+    preferredName: cleanChildName,
+    age,
+    ageGroup,
+    avatar: DEFAULT_AVATAR_URL,
+    loginIdentifier,
+    status: 'active',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  const batch = writeBatch(fbDb);
+  batch.set(doc(fbDb, 'users', user.uid), userDoc);
+  batch.set(doc(fbDb, 'students', studentId), studentDoc);
+  await batch.commit();
+
+  return { userDoc, studentDoc, isExisting: false };
 }
 
 export async function loginWithGoogle(roleForNewUser: 'parent' | 'teacher' = 'parent'): Promise<UserDocument> {

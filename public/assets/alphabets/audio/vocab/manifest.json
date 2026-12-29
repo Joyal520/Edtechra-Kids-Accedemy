@@ -1,0 +1,604 @@
+{
+  "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+  "modelId": "eleven_multilingual_v2",
+  "letters": {
+    "A": [
+      {
+        "word": "Apple",
+        "slug": "apple",
+        "imgSlug": "apple",
+        "file": "w_apple.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_apple.mp3"
+      },
+      {
+        "word": "Ant",
+        "slug": "ant",
+        "imgSlug": "ant",
+        "file": "w_ant.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_ant.mp3"
+      },
+      {
+        "word": "Alligator",
+        "slug": "alligator",
+        "imgSlug": "alligator",
+        "file": "w_alligator.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_alligator.mp3"
+      }
+    ],
+    "B": [
+      {
+        "word": "Ball",
+        "slug": "ball",
+        "imgSlug": "ball",
+        "file": "w_ball.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_ball.mp3"
+      },
+      {
+        "word": "Banana",
+        "slug": "banana",
+        "imgSlug": "banana",
+        "file": "w_banana.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_banana.mp3"
+      },
+      {
+        "word": "Bird",
+        "slug": "bird",
+        "imgSlug": "bird",
+        "file": "w_bird.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_bird.mp3"
+      }
+    ],
+    "C": [
+      {
+        "word": "Cake",
+        "slug": "cake",
+        "imgSlug": "cake",
+        "file": "w_cake.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_cake.mp3"
+      },
+      {
+        "word": "Car",
+        "slug": "car",
+        "imgSlug": "car",
+        "file": "w_car.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_car.mp3"
+      },
+      {
+        "word": "Cat",
+        "slug": "cat",
+        "imgSlug": "cat",
+        "file": "w_cat.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_cat.mp3"
+      }
+    ],
+    "D": [
+      {
+        "word": "Dog",
+        "slug": "dog",
+        "imgSlug": "dog",
+        "file": "w_dog.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_dog.mp3"
+      },
+      {
+        "word": "Drum",
+        "slug": "drum",
+        "imgSlug": "drum",
+        "file": "w_drum.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_drum.mp3"
+      },
+      {
+        "word": "Duck",
+        "slug": "duck",
+        "imgSlug": "duck",
+        "file": "w_duck.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_duck.mp3"
+      }
+    ],
+    "E": [
+      {
+        "word": "Eagle",
+        "slug": "eagle",
+        "imgSlug": "eagle",
+        "file": "w_eagle.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_eagle.mp3"
+      },
+      {
+        "word": "Egg",
+        "slug": "egg",
+        "imgSlug": "egg",
+        "file": "w_egg.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_egg.mp3"
+      },
+      {
+        "word": "Elephant",
+        "slug": "elephant",
+        "imgSlug": "elephant",
+        "file": "w_elephant.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_elephant.mp3"
+      }
+    ],
+    "F": [
+      {
+        "word": "Fish",
+        "slug": "fish",
+        "imgSlug": "fish",
+        "file": "w_fish.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_fish.mp3"
+      },
+      {
+        "word": "Flower",
+        "slug": "flower",
+        "imgSlug": "flower",
+        "file": "w_flower.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_flower.mp3"
+      },
+      {
+        "word": "Frog",
+        "slug": "frog",
+        "imgSlug": "frog",
+        "file": "w_frog.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_frog.mp3"
+      }
+    ],
+    "G": [
+      {
+        "word": "Goat",
+        "slug": "goat",
+        "imgSlug": "goat",
+        "file": "w_goat.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_goat.mp3"
+      },
+      {
+        "word": "Grapes",
+        "slug": "grapes",
+        "imgSlug": "grapes",
+        "file": "w_grapes.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_grapes.mp3"
+      },
+      {
+        "word": "Guitar",
+        "slug": "guitar",
+        "imgSlug": "guitar",
+        "file": "w_guitar.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_guitar.mp3"
+      }
+    ],
+    "H": [
+      {
+        "word": "Hat",
+        "slug": "hat",
+        "imgSlug": "hat",
+        "file": "w_hat.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_hat.mp3"
+      },
+      {
+        "word": "Horse",
+        "slug": "horse",
+        "imgSlug": "horse",
+        "file": "w_horse.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_horse.mp3"
+      },
+      {
+        "word": "House",
+        "slug": "house",
+        "imgSlug": "house",
+        "file": "w_house.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_house.mp3"
+      }
+    ],
+    "I": [
+      {
+        "word": "Ice cream",
+        "slug": "ice_cream",
+        "imgSlug": "ice_cream",
+        "file": "w_ice_cream.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_ice_cream.mp3"
+      },
+      {
+        "word": "Igloo",
+        "slug": "igloo",
+        "imgSlug": "igloo",
+        "file": "w_igloo.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_igloo.mp3"
+      },
+      {
+        "word": "Insect",
+        "slug": "insect",
+        "imgSlug": "insect",
+        "file": "w_insect.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_insect.mp3"
+      }
+    ],
+    "J": [
+      {
+        "word": "Jaguar",
+        "slug": "jaguar",
+        "imgSlug": "jaguar",
+        "file": "w_jaguar.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_jaguar.mp3"
+      },
+      {
+        "word": "Jellyfish",
+        "slug": "jellyfish",
+        "imgSlug": "jellyfish",
+        "file": "w_jellyfish.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_jellyfish.mp3"
+      },
+      {
+        "word": "Jug",
+        "slug": "jug",
+        "imgSlug": "jug",
+        "file": "w_jug.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_jug.mp3"
+      }
+    ],
+    "K": [
+      {
+        "word": "Kangaroo",
+        "slug": "kangaroo",
+        "imgSlug": "kangaroo",
+        "file": "w_kangaroo.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_kangaroo.mp3"
+      },
+      {
+        "word": "Key",
+        "slug": "key",
+        "imgSlug": "key",
+        "file": "w_key.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_key.mp3"
+      },
+      {
+        "word": "Kite",
+        "slug": "kite",
+        "imgSlug": "kite",
+        "file": "w_kite.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_kite.mp3"
+      }
+    ],
+    "L": [
+      {
+        "word": "Lamp",
+        "slug": "lamp",
+        "imgSlug": "lamp",
+        "file": "w_lamp.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_lamp.mp3"
+      },
+      {
+        "word": "Leaf",
+        "slug": "leaf",
+        "imgSlug": "leaf",
+        "file": "w_leaf.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_leaf.mp3"
+      },
+      {
+        "word": "Lion",
+        "slug": "lion",
+        "imgSlug": "lion",
+        "file": "w_lion.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_lion.mp3"
+      }
+    ],
+    "M": [
+      {
+        "word": "Mango",
+        "slug": "mango",
+        "imgSlug": "mango",
+        "file": "w_mango.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_mango.mp3"
+      },
+      {
+        "word": "Monkey",
+        "slug": "monkey",
+        "imgSlug": "monkey",
+        "file": "w_monkey.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_monkey.mp3"
+      },
+      {
+        "word": "Moon",
+        "slug": "moon",
+        "imgSlug": "moon",
+        "file": "w_moon.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_moon.mp3"
+      }
+    ],
+    "N": [
+      {
+        "word": "Nest",
+        "slug": "nest",
+        "imgSlug": "nest",
+        "file": "w_nest.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_nest.mp3"
+      },
+      {
+        "word": "Nose",
+        "slug": "nose",
+        "imgSlug": "nose",
+        "file": "w_nose.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_nose.mp3"
+      },
+      {
+        "word": "Notebook",
+        "slug": "notebook",
+        "imgSlug": "notebook",
+        "file": "w_notebook.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_notebook.mp3"
+      }
+    ],
+    "O": [
+      {
+        "word": "Octopus",
+        "slug": "octopus",
+        "imgSlug": "octopus",
+        "file": "w_octopus.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_octopus.mp3"
+      },
+      {
+        "word": "Orange",
+        "slug": "orange",
+        "imgSlug": "orange",
+        "file": "w_orange.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_orange.mp3"
+      },
+      {
+        "word": "Owl",
+        "slug": "owl",
+        "imgSlug": "owl",
+        "file": "w_owl.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_owl.mp3"
+      }
+    ],
+    "P": [
+      {
+        "word": "Parrot",
+        "slug": "parrot",
+        "imgSlug": "parrot",
+        "file": "w_parrot.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_parrot.mp3"
+      },
+      {
+        "word": "Pencil",
+        "slug": "pencil",
+        "imgSlug": "pencil",
+        "file": "w_pencil.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_pencil.mp3"
+      },
+      {
+        "word": "Penguin",
+        "slug": "penguin",
+        "imgSlug": "penguin",
+        "file": "w_penguin.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_penguin.mp3"
+      }
+    ],
+    "Q": [
+      {
+        "word": "Queen",
+        "slug": "queen",
+        "imgSlug": "queen",
+        "file": "w_queen.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_queen.mp3"
+      },
+      {
+        "word": "Question mark",
+        "slug": "question_mark",
+        "imgSlug": "question_mark",
+        "file": "w_question_mark.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_question_mark.mp3"
+      },
+      {
+        "word": "Quilt",
+        "slug": "quilt",
+        "imgSlug": "quilt",
+        "file": "w_quilt.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_quilt.mp3"
+      }
+    ],
+    "R": [
+      {
+        "word": "Rabbit",
+        "slug": "rabbit",
+        "imgSlug": "rabbit",
+        "file": "w_rabbit.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_rabbit.mp3"
+      },
+      {
+        "word": "Rainbow",
+        "slug": "rainbow",
+        "imgSlug": "rainbow",
+        "file": "w_rainbow.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_rainbow.mp3"
+      },
+      {
+        "word": "Robot",
+        "slug": "robot",
+        "imgSlug": "robot",
+        "file": "w_robot.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_robot.mp3"
+      }
+    ],
+    "S": [
+      {
+        "word": "Snake",
+        "slug": "snake",
+        "imgSlug": "snake",
+        "file": "w_snake.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_snake.mp3"
+      },
+      {
+        "word": "Star",
+        "slug": "star",
+        "imgSlug": "star",
+        "file": "w_star.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_star.mp3"
+      },
+      {
+        "word": "Sun",
+        "slug": "sun",
+        "imgSlug": "sun",
+        "file": "w_sun.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_sun.mp3"
+      }
+    ],
+    "T": [
+      {
+        "word": "Tiger",
+        "slug": "tiger",
+        "imgSlug": "tiger",
+        "file": "w_tiger.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_tiger.mp3"
+      },
+      {
+        "word": "Train",
+        "slug": "train",
+        "imgSlug": "train",
+        "file": "w_train.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_train.mp3"
+      },
+      {
+        "word": "Turtle",
+        "slug": "turtle",
+        "imgSlug": "turtle",
+        "file": "w_turtle.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_turtle.mp3"
+      }
+    ],
+    "U": [
+      {
+        "word": "Umbrella",
+        "slug": "umbrella",
+        "imgSlug": "umbrella",
+        "file": "w_umbrella.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_umbrella.mp3"
+      },
+      {
+        "word": "Unicorn",
+        "slug": "unicorn",
+        "imgSlug": "unicorn",
+        "file": "w_unicorn.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_unicorn.mp3"
+      },
+      {
+        "word": "Uniform",
+        "slug": "uniform",
+        "imgSlug": "uniform",
+        "file": "w_uniform.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_uniform.mp3"
+      }
+    ],
+    "V": [
+      {
+        "word": "Van",
+        "slug": "van",
+        "imgSlug": "van",
+        "file": "w_van.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_van.mp3"
+      },
+      {
+        "word": "Vase",
+        "slug": "vase",
+        "imgSlug": "vase",
+        "file": "w_vase.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_vase.mp3"
+      },
+      {
+        "word": "Violin",
+        "slug": "violin",
+        "imgSlug": "violin",
+        "file": "w_violin.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_violin.mp3"
+      }
+    ],
+    "W": [
+      {
+        "word": "Watch",
+        "slug": "watch",
+        "imgSlug": "watch",
+        "file": "w_watch.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_watch.mp3"
+      },
+      {
+        "word": "Watermelon",
+        "slug": "watermelon",
+        "imgSlug": "watermelon",
+        "file": "w_watermelon.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_watermelon.mp3"
+      },
+      {
+        "word": "Whale",
+        "slug": "whale",
+        "imgSlug": "whale",
+        "file": "w_whale.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_whale.mp3"
+      }
+    ],
+    "X": [
+      {
+        "word": "Box with X",
+        "slug": "box_with_x",
+        "imgSlug": "box_with_x",
+        "file": "w_box_with_x.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_box_with_x.mp3"
+      },
+      {
+        "word": "X-ray",
+        "slug": "x_ray",
+        "imgSlug": "x_ray_hand",
+        "file": "w_x_ray.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_x_ray.mp3"
+      },
+      {
+        "word": "Xylophone",
+        "slug": "xylophone",
+        "imgSlug": "xylophone",
+        "file": "w_xylophone.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_xylophone.mp3"
+      }
+    ],
+    "Y": [
+      {
+        "word": "Yacht",
+        "slug": "yacht",
+        "imgSlug": "yacht",
+        "file": "w_yacht.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_yacht.mp3"
+      },
+      {
+        "word": "Yak",
+        "slug": "yak",
+        "imgSlug": "yak",
+        "file": "w_yak.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_yak.mp3"
+      },
+      {
+        "word": "Yo-yo",
+        "slug": "yo_yo",
+        "imgSlug": "yo_yo",
+        "file": "w_yo_yo.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_yo_yo.mp3"
+      }
+    ],
+    "Z": [
+      {
+        "word": "Zebra",
+        "slug": "zebra",
+        "imgSlug": "zebra",
+        "file": "w_zebra.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_zebra.mp3"
+      },
+      {
+        "word": "Zipper",
+        "slug": "zipper",
+        "imgSlug": "zipper",
+        "file": "w_zipper.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_zipper.mp3"
+      },
+      {
+        "word": "Zoo",
+        "slug": "zoo",
+        "imgSlug": "zoo_entrance",
+        "file": "w_zoo.mp3",
+        "url": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/w_zoo.mp3"
+      }
+    ]
+  }
+}
