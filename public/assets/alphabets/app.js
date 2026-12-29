@@ -22,7 +22,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const pick=(a,n)=>shuffle(a).slice(0,n);
 const wait=ms=>new Promise(r=>setTimeout(r,window.__fast?15:ms));
 const NS='http://www.w3.org/2000/svg';
-let S={done:{},weak:{},streak:0,last:'',cards:[],art:[],mute:false,unlockAll:false,name:'',cert:null,welcomed:false};
+let S={done:{},weak:{},streak:0,last:'',cards:[],art:[],mute:false,unlockAll:false,name:'',cert:null,welcomed:false,resume:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('eak3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('eak3',JSON.stringify(S))}catch(e){try{S.art=S.art.slice(-3);localStorage.setItem('eak3',JSON.stringify(S))}catch(e2){}}};
 
@@ -1281,7 +1281,8 @@ function home(){cur.fn=home;const nx=nextLesson();const nm=S.name?esc(S.name):''
  const pracBtn=doneN>=2?`<button class="aa-prac-card" data-a="practice"><span class="pi">${NI.practice.replace('currentColor','#1261C9')}</span><span><b>Quick Practice</b><span>${weak?'Polish tricky letters':'Mix of what you know'}</span></span><span class="aa-prac-go">Play →</span></button>`:'';
  const units=UNITS.map(u=>{const [c,cd]=UC[u.n];const dn=u.lessons.filter(l=>S.done[l.id]).length;
   const nodes=u.lessons.map((l,i)=>{const d=S.done[l.id];const open=isOpen({...l,unit:u,idx:i});const isNext=nx&&nx.id===l.id;const off=Math.round(Math.sin(i*1.15)*62);const lcl=l.letter!==undefined?lc(l.letter):[c,cd];
-   return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?'<span class="go">▶ START</span>':''}</button><div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
+   const hasResume=!!(S.resume&&S.resume[l.id]>0&&!d);
+   return `<div class="node ${open?'':'locked'} ${isNext?'next':''} ${d?'done':''}" style="transform:translateX(${off}px)"><button class="nb ${l.letter!==undefined?'let':''}" style="--c:${lcl[0]};--cd:${lcl[1]}" data-l="${l.id}" aria-label="${esc(l.title)}">${!open?ic.lock:l.letter!==undefined?LET[l.letter]+Lw(LET[l.letter]):i+1}${isNext?`<span class="go">${hasResume?'▶ CONTINUE':'▶ START'}</span>`:''}</button><div class="cap">${l.letter!==undefined?'':esc(l.title)}</div><div class="stars">${d?starsTxt(d.stars):''}</div></div>`}).join('');
   return `<section class="us" style="--c:${c};--cd:${cd}"><div class="unit"><img src="${wordImg(u.img)}" alt=""><div style="min-width:0;flex:1"><small>Unit ${u.n} • ${dn} of ${u.lessons.length} done</small><h2>${esc(u.title)}</h2><div class="upb"><i style="width:${Math.round(dn/u.lessons.length*100)}%"></i></div></div></div><div class="map">${nodes}</div></section>`}).join('');
  shell('home',`<section class="aa-dash-hero">
    <img src="celebration/butterfly-left.png" class="aa-deco-bf1" alt="" aria-hidden="true">
@@ -1435,7 +1436,11 @@ function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',n
 function runLesson(l,opts={}){
  try{window.parent&&window.parent!==window&&window.parent.postMessage({type:'EDTECHRA_RESUME',route:'/english/alphabets',sectionLabel:'Alphabet Adventure',activityLabel:l.title||'Lesson',itemId:l.id},window.location.origin)}catch(e){}
  const col=opts.col||lcol(l);setCol(col);
- const steps=opts.steps||l.steps();const miss={};let total_=0,step=0,locked=false,ctx=null,partMiss=[];
+ const steps=opts.steps||l.steps();const miss={};let total_=0,locked=false,ctx=null,partMiss=[];
+ if(!S.resume||typeof S.resume!=='object')S.resume={};
+ const savedStep=(!opts.practice&&!opts.restart&&Number.isInteger(S.resume[l.id]))?S.resume[l.id]:0;
+ let step=Math.max(0,Math.min(savedStep,steps.length-1));
+ if(step>0){toast(`Continuing from activity ${step+1} of ${steps.length}`)}
  let lastSay='';window.__say=()=>speak(lastSay);
  function mountShell(){
   focus(`<div class="ltop"><button class="icon" data-a="home" aria-label="Close lesson">${ic.back}</button><div class="bar"><i></i></div><button class="icon" data-a="say" aria-label="Hear it again">${ic.spk}</button></div>
@@ -1462,6 +1467,12 @@ function runLesson(l,opts={}){
      finish();
      return;
     }
+    // Persist next activity immediately so leaving or refreshing resumes right here
+    if(!opts.practice){
+     S.resume=S.resume||{};
+     S.resume[l.id]=step+1;
+     save();
+    }
     // Student-controlled step celebration: waits indefinitely until student clicks Next Activity!
     const nextStepTitle=steps[step+1]?.id||'Next Activity';
     celebrationScreen({
@@ -1483,6 +1494,7 @@ function runLesson(l,opts={}){
  function finish(){const stars=total_<=2?3:total_<=6?2:1;
   if(opts.practice){for(const k in S.weak)if(S.weak[k]>0&&total_<=2)S.weak[k]=Math.max(0,S.weak[k]-1);streak();save();return practiceDone(stars)}
   const prev=S.done[l.id];S.done[l.id]={stars:Math.max(prev?prev.stars:0,stars),miss};
+  if(S.resume&&l.id in S.resume)delete S.resume[l.id];
   let newCards=[];if(l.letter!==undefined){newCards=VOC[LET[l.letter]].map(w=>w[1]).filter(c=>!S.cards.includes(c));S.cards.push(...newCards)}
   if(l.challenge)S.cert={scores:partMiss.map(m=>m<=0?3:m<=1?2:1),date:todayKey()};
   streak();save();reward(l,stars,newCards)}
@@ -1584,7 +1596,7 @@ app.addEventListener('click',e=>{const a=e.target.closest('[data-a]');const n=e.
  if(k==='say')return window.__say&&window.__say();
  if(k==='mute'){S.mute=!S.mute;save();try{speechSynthesis.cancel()}catch(e){}if(curAud)try{curAud.pause()}catch(e){}return(cur.fn||home)()}
  if(k==='reset1'){$('#rz').innerHTML='<p class="note" style="text-align:left">Delete all progress, stickers and pictures?</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn bad" data-a="reset2">Yes, delete</button><button class="btn ghost" data-a="parent">Keep</button></div>';return}
- if(k==='reset2'){S={done:{},weak:{},streak:0,last:'',cards:[],art:[],mute:S.mute,unlockAll:false,name:'',cert:null,welcomed:false};save();return welcome()}});
+ if(k==='reset2'){S={done:{},weak:{},streak:0,last:'',cards:[],art:[],mute:S.mute,unlockAll:false,name:'',cert:null,welcomed:false,resume:{}};save();return welcome()}});
 window.addEventListener('message',e=>{
  if(e.origin!==window.location.origin)return;
  if(e.data&&e.data.type==='EDTECHRA_NAV_HOME'){
