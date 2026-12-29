@@ -73,14 +73,39 @@ async function playSeq(ids,tok,fb){for(let i=0;i<ids.length;i++){if(tok!==spTok)
   const ok=await new Promise(res=>{const a=new Audio(AUDIO?AUDIO[id]:`${audBase}${id}.mp3${id.startsWith('n_')?'?v=7':''}`);a.preload='auto';try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}a.playbackRate=id.startsWith('p')?0.92:0.96;curAud=a;const fin=v=>{if(curAud===a)curAud=null;res(v)};a.onended=()=>fin(true);a.onerror=()=>fin(false);a.play().catch(()=>fin(false))});
   if(!ok){if(i===0&&tok===spTok)await fb();return}
   if(i<ids.length-1&&tok===spTok)await wait(160)}}
+const vocabAudBase='https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/alphabet/vocab/';
+const vocabAudCache=new Map();
+async function playVocabWord(word,tok,rate){
+ const s=slug(word);
+ const url=`${vocabAudBase}w_${s}.mp3`;
+ // Try ElevenLabs R2 MP3 first; fall back cleanly to en-GB speechSynthesis if not yet generated/uploaded
+ if(vocabAudCache.get(s)!=='missing'){
+  const ok=await new Promise(res=>{
+   const a=new Audio(url);
+   a.preload='auto';
+   try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+   curAud=a;
+   const fin=v=>{if(curAud===a)curAud=null;res(v)};
+   a.onended=()=>fin(true);
+   a.onerror=()=>{vocabAudCache.set(s,'missing');fin(false)};
+   a.play().catch(()=>fin(false));
+  });
+  if(ok)return;
+ }
+ if(tok===spTok)await ttsAsync(word,rate);
+}
 function speakAsync(t,rate=.78){
  if(S.mute||!t)return Promise.resolve();
  const tok=++spTok;
  try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
  if(curAud){try{curAud.pause()}catch(e){}curAud=null}
  const sg=segs(t);if(window.__segs)sg.forEach(s=>window.__segs.add(s.k+'|'+s.v));
- // R2 w_*.mp3 files are alphabetically shifted off-by-one (e.g. w_ant.mp3 says "apple", w_alligator.mp3 says "ant").
- // Use verified British English TTS for word ('w') segments so picture pronunciations always match their picture.
+ // For single vocabulary words ('w'), play ElevenLabs MP3 from R2 (vocab/ prefix, never the old shifted w_*.mp3 files)
+ // with automatic en-GB speechSynthesis fallback until all 78 MP3s are generated.
+ if(sg.length===1&&sg[0].k==='w'){
+  activeAudPromise=playVocabWord(sg[0].v,tok,rate).catch(()=>{});
+  return activeAudPromise;
+ }
  const hasWordSeg=sg.some(s=>s.k==='w');
  const ids=sg.map(s=>s.k==='n'?'n_'+s.v:s.k==='w'?'w_'+slug(s.v):PHR[s.v]);
  const p=(!hasWordSeg&&HAS_AUDIO&&ids.length&&ids.every(Boolean))?playSeq(ids,tok,()=>ttsAsync(t,rate)):ttsAsync(t,rate);
