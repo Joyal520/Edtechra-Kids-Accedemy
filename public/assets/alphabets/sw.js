@@ -1,4 +1,4 @@
-const V = 'eak-v37';
+const V = 'eak-v38';
 const F = ['index.html', 'style.css', 'magicFillEngine.js', 'magicFillArt.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -18,7 +18,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (u.origin !== self.location.origin) return;
-  if (u.pathname.endsWith('.html') || u.pathname.endsWith('.js') || u.pathname.endsWith('.css')) {
+  if (u.pathname.endsWith('.html') || u.pathname.endsWith('.js') || u.pathname.endsWith('.css') || u.pathname.endsWith('.json')) {
     e.respondWith(
       fetch(e.request)
         .then((res) => {

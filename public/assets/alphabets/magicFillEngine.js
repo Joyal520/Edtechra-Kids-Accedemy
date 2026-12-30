@@ -13,7 +13,7 @@
   function loadManifest() {
     if (manifestCache) return Promise.resolve(manifestCache);
     if (!manifestPromise) {
-      manifestPromise = fetch(BASE + 'manifest.json')
+      manifestPromise = fetch(BASE + 'manifest.json?v=38')
         .then((r) => {
           if (!r.ok) throw new Error('Manifest load failed: ' + r.status);
           return r.json();
