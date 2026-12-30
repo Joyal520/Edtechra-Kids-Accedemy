@@ -124,10 +124,55 @@
     return lab[y * sizeN + x] || 0;
   }
 
+  function normalizeHex(hex) {
+    if (!hex || typeof hex !== 'string') return null;
+    const h = hex.trim().toLowerCase();
+    return /^#[0-9a-f]{6}$/.test(h) ? h : null;
+  }
+
+  function colorName(hex) {
+    const h = normalizeHex(hex);
+    if (!h) return String(hex || 'Colour');
+    const r = parseInt(h.slice(1, 3), 16) / 255;
+    const g = parseInt(h.slice(3, 5), 16) / 255;
+    const b = parseInt(h.slice(5, 7), 16) / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    const d = max - min;
+    if (l >= 0.94 && d < 0.08) return 'White';
+    if (l <= 0.14 && d < 0.12) return 'Black';
+    if (d < 0.09) return l > 0.65 ? 'Light grey' : l > 0.35 ? 'Grey' : 'Dark grey';
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let hue = 0;
+    if (max === r) hue = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if (max === g) hue = ((b - r) / d + 2) * 60;
+    else hue = ((r - g) / d + 4) * 60;
+    const prefix = l >= 0.72 ? 'Light ' : l <= 0.30 ? 'Dark ' : '';
+    let base = 'colour';
+    if (hue < 15 || hue >= 345) base = l > 0.66 ? 'pink' : 'red';
+    else if (hue < 42) base = l < 0.45 && s < 0.78 ? 'brown' : 'orange';
+    else if (hue < 66) base = l < 0.42 ? 'brown' : l > 0.75 ? 'cream' : 'yellow';
+    else if (hue < 86) base = 'yellow-green';
+    else if (hue < 165) base = 'green';
+    else if (hue < 200) base = 'teal';
+    else if (hue < 252) base = 'blue';
+    else if (hue < 292) base = 'purple';
+    else base = 'pink';
+    const label = (base === 'cream' || (base === 'pink' && l > 0.66)) ? base : prefix + base;
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
   function paletteFor(item) {
-    const list = [...(item.p || [])];
-    for (const c of EXTRA) {
-      if (!list.includes(c) && list.length < 10) list.push(c);
+    const seen = new Set();
+    const list = [];
+    for (const raw of (item && item.p) || []) {
+      const hex = normalizeHex(raw);
+      if (hex && !seen.has(hex)) {
+        seen.add(hex);
+        list.push(hex);
+      }
+      if (list.length >= 12) break;
     }
     return list;
   }
@@ -157,13 +202,13 @@
   window.MagicFillEngine = {
     N,
     BASE,
-    EXTRA,
     loadManifest,
     loadImage,
     labelRegions,
     render,
     hitTest,
     paletteFor,
+    colorName,
     itemsForLetter,
     resolveItemsForWords,
   };

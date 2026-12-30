@@ -2567,9 +2567,10 @@ canvas.cf {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 2px 10px 84px;
-  gap: 10px;
-  overflow: hidden;
+  padding: 10px 10px 92px;
+  gap: 12px;
+  overflow-x: clip;
+  overflow-y: visible;
   z-index: 1;
 }
 
@@ -2577,24 +2578,35 @@ canvas.cf {
   position: relative;
   z-index: 4;
   display: flex;
-  gap: 10px;
-  margin-top: -36px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2px;
+  padding: 6px 10px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .cl-thumbs button {
-  width: 50px;
-  height: 50px;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
   border-radius: 16px;
   background: #FFFFFF;
   border: 3px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 6px 14px rgba(9, 43, 103, 0.22);
-  padding: 3px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
   transition: transform 150ms ease, border-color 150ms ease;
 }
 
 .cl-thumbs button.on {
   border-color: #FFC629;
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .cl-thumbs img {
@@ -2779,15 +2791,17 @@ canvas.cf {
   background: rgba(255, 255, 255, 0.94);
   border: 3px solid #FFFFFF;
   box-shadow: 0 10px 22px -6px rgba(9, 43, 103, 0.25);
+  max-width: min(680px, calc(100vw - 24px));
 }
 
 .cl-sw {
+  flex: 0 0 auto;
   width: 38px;
   height: 38px;
   border-radius: 50%;
   background: var(--c);
   border: 3px solid #FFFFFF;
-  box-shadow: 0 0 0 1.5px rgba(9, 43, 103, 0.16);
+  box-shadow: 0 0 0 1.5px rgba(9, 43, 103, 0.22);
   cursor: pointer;
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
@@ -2856,8 +2870,20 @@ canvas.cf {
 }
 
 @media (max-width: 720px) {
+  .cl-game {
+    padding: 8px 8px 84px;
+    gap: 10px;
+  }
   .cl-thumbs {
     margin-top: 2px;
+    gap: 10px;
+    padding: 6px 6px;
+  }
+  .cl-thumbs button {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
   }
   .cl-main {
     flex-direction: column;
@@ -2875,7 +2901,7 @@ canvas.cf {
     border-radius: 24px;
     gap: 8px;
     padding: 8px 10px;
-    max-width: 280px;
+    max-width: min(336px, calc(100vw - 24px));
   }
   .cl-sw {
     width: 36px;
@@ -3129,9 +3155,11 @@ canvas.cf {
 .ma-fox {
   position: absolute;
   right: clamp(8px, 2.5vw, 42px);
-  bottom: 10px;
-  width: clamp(88px, 10.5vw, 132px);
+  bottom: 6px;
+  width: clamp(92px, 11vw, 142px);
   height: auto;
+  object-fit: contain;
+  object-position: center bottom;
   filter: drop-shadow(0 8px 14px rgba(9, 43, 103, 0.24));
 }
 
@@ -3146,7 +3174,8 @@ canvas.cf {
     display: none;
   }
   .ma-fox {
-    width: 72px;
+    width: 76px;
+    bottom: 4px;
   }
 }
 

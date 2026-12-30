@@ -86,7 +86,7 @@ const vocabAudBase='https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra
 const vocabAudCache=new Map();
 async function playVocabWord(word,tok,rate){
  const s=slug(word);
- const url=`${vocabAudBase}w_${s}.mp3`;
+ const url=`${vocabAudBase}w_${s}.mp3?v=2`;
  // Try ElevenLabs R2 MP3 first; fall back cleanly to en-GB speechSynthesis if not yet generated/uploaded
  if(vocabAudCache.get(s)!=='missing'){
   const ok=await new Promise(res=>{
@@ -482,7 +482,7 @@ function match(box,ctx,{pairs,say}){
   <div class="ma-chars" aria-hidden="true">
    <img src="mascot-full.png" class="ma-girl" alt="">
    <img src="tap-game/books-flowers.png" class="ma-books" alt="">
-   ${FOX_SVG}
+   <img src="tap-game/fox-matching.png?v=1" class="ma-fox" alt="">
   </div>
  </div>`);
  box.append(wrap);
@@ -828,7 +828,7 @@ function colour(box,ctx,{words}){
    <button type="button" class="cl-done" id="fin" disabled><span aria-hidden="true">✓</span><span>Done</span></button>
   </div>
   <div class="cl-chars" aria-hidden="true">
-   <img src="colour-game/girl-painting.png" class="cl-girl" alt="">
+   <img src="colour-game/girl-painting.png?v=32" class="cl-girl" alt="">
    <img src="colour-game/fox-painting.png" class="cl-fox" alt="">
   </div>
  </div>`);
@@ -843,7 +843,7 @@ function colour(box,ctx,{words}){
 
  function renderPalette(pal){
   cc=pal[0]||'#e53935';
-  palEl.innerHTML=pal.map((c,i)=>`<button type="button" class="cl-sw${i===0?' on':''}" style="--c:${c}" data-c="${c}" aria-label="Colour ${esc(c)}" title="${esc(c)}"></button>`).join('');
+  palEl.innerHTML=pal.map((c,i)=>{const lbl=E.colorName?E.colorName(c):c;return `<button type="button" class="cl-sw${i===0?' on':''}" style="--c:${c}" data-c="${c}" aria-label="${esc(lbl)}" title="${esc(lbl)}"></button>`;}).join('');
  }
 
  function updateButtons(){
