@@ -1225,7 +1225,7 @@ function home(){cur.fn=home;const nx=nextLesson();const nm=S.name?esc(S.name):''
   return `<section class="us" style="--c:${c};--cd:${cd}"><div class="unit"><img src="${wordImg(u.img)}" alt=""><div style="min-width:0;flex:1"><small>Unit ${u.n} • ${dn} of ${u.lessons.length} done</small><h2>${esc(u.title)}</h2><div class="upb"><i style="width:${Math.round(dn/u.lessons.length*100)}%"></i></div></div></div><div class="map">${nodes}</div></section>`}).join('');
  shell('home',`<section class="aa-dash-hero">
    <img src="celebration/butterfly-left.png" class="aa-deco-bf1" alt="" aria-hidden="true">
-   <img src="celebration/butterfly-right.png" class="aa-deco-bf2" alt="" aria-hidden="true">
+   <img src="celebration/butterfly-right.png?v=3" class="aa-deco-bf2" alt="" aria-hidden="true">
    <img src="tap-game/cloud-small.png" class="aa-deco-cloud" alt="" aria-hidden="true">
    <div class="aa-dash-topbar">
     <div class="aa-dash-greeting">${nm?`Hi, ${nm}!`:'Welcome Explorer!'}</div>
@@ -1336,7 +1336,7 @@ const CEL_RIBBON_SVG=`<svg class="cel-ribbon-svg" viewBox="0 0 860 175" preserve
  </g>
 </svg>`;
 
-const celStars=n=>`<div class="cel-stars" aria-label="${n} out of 3 stars">${[0,1,2].map(k=>`<img src="celebration/star.png?v=2" alt="" class="cel-star ${k<n?'on':'off'}" style="animation-delay:${0.18+k*0.16}s">`).join('')}</div>`;
+const celStars=n=>`<div class="cel-stars" aria-label="${n} out of 3 stars">${[0,1,2].map(k=>`<img src="celebration/star.png?v=3" alt="" class="cel-star ${k<n?'on':'off'}" style="animation-delay:${0.18+k*0.16}s">`).join('')}</div>`;
 
 function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',nextHtml='',backLabel='Back to Map',onCert=false}){
  const sparkles=Array.from({length:10},(_,i)=>`<span class="cel-sparkle sp-${i+1}" aria-hidden="true">✦</span>`).join('');
@@ -1347,10 +1347,10 @@ function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',n
   <div class="cel-confetti-layer" aria-hidden="true">${confettiPieces}</div>
   ${sparkles}
   <img src="celebration/butterfly-left.png" class="cel-deco cel-bf-l" alt="" aria-hidden="true">
-  <img src="celebration/butterfly-right.png" class="cel-deco cel-bf-r" alt="" aria-hidden="true">
-  <img src="celebration/bird.png" class="cel-deco cel-bird" alt="" aria-hidden="true">
+  <img src="celebration/butterfly-right.png?v=3" class="cel-deco cel-bf-r" alt="" aria-hidden="true">
+  <img src="celebration/bird.png?v=3" class="cel-deco cel-bird" alt="" aria-hidden="true">
   <div class="cel-content">
-   <img src="celebration/mascot.png" class="cel-mascot" alt="Celebrating mascot">
+   <img src="celebration/mascot.png?v=3" class="cel-mascot" alt="Celebrating mascot">
    <div class="cel-banner">
     ${CEL_RIBBON_SVG}
     <h1 class="cel-title">${esc(title)}</h1>
@@ -1365,7 +1365,7 @@ function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',n
    </div>
   </div>
   <div class="cel-ground" aria-hidden="true"></div>
-  <img src="celebration/books.png" class="cel-books" alt="" aria-hidden="true">
+  <img src="celebration/books.png?v=3" class="cel-books" alt="" aria-hidden="true">
   <img src="celebration/grass.png" class="cel-grass" alt="" aria-hidden="true">
  </div>`;
  window.scrollTo(0,0);
