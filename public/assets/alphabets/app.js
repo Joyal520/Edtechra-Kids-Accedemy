@@ -868,7 +868,7 @@ function colour(box,ctx,{words}){
   sampleSlot.innerHTML=`<img id="cl-sample-img" src="${E.BASE+d.r}" alt="${esc(d.n)}">`;
   renderPalette(E.paletteFor(d));
   try{
-   const im=await E.loadImage(E.BASE+d.o);
+   const im=await E.loadImage(E.BASE+d.o+'?v=2');
    if(t!==token)return;
    pic=d;
    lineImg=im;
