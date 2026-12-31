@@ -27,14 +27,18 @@ rules_version = '2';
 //   - fullName: string (required, 1..120 chars) - Display/full name
 //   - email: string (required, valid email, <=254 chars) - User email (PII)
 //   - role: string (required, 'parent' | 'teacher' | 'student' | 'admin') - Account role
-//     * Self-create restricted to 'parent' or 'teacher' ONLY.
+//     * Self-create restricted to 'parent', 'student', or 'teacher' ONLY (never 'admin').
 //     * Immutable for non-admins on update.
 //   - accountStatus: string (required, 'active' | 'pending_approval' | 'suspended')
-//     * Self-create: 'teacher' -> 'pending_approval', 'parent' -> 'active'.
+//     * Self-create: 'teacher' -> 'pending_approval', 'parent' | 'student' -> 'active'.
 //     * Immutable for non-admins on update.
 //   - country: string (required, 1..100 chars) - Country name/code
 //   - phoneNumber: string (optional, 0..30 chars) - Contact phone (PII)
 //   - avatar: string (optional, 0..200000 chars) - Avatar URL, empty string, or cropped data URL (<=200 KB)
+//   - childName: string (optional, 0..100 chars) - Parent onboarding child name
+//   - childAge: int (optional, 3..14) - Parent onboarding child age
+//   - studentAge: int (optional, 3..14) - Student self-onboarding age
+//   - onboardingCompleted: bool (optional) - Onboarding completion flag
 //   - createdAt: timestamp (optional, immutable on update)
 //   - updatedAt: timestamp (optional)
 //
@@ -45,7 +49,7 @@ rules_version = '2';
 //   - parentIds: list<string> (required, 1..5 UIDs) - Owning parent UIDs
 //   - fullName: string (required, 1..100 chars) - Student full name
 //   - preferredName: string (optional, 0..60 chars) - Student nickname
-//   - age: int (required, 5..10) - Student age
+//   - age: int (required, 3..14) - Student age
 //   - ageGroup: string (required, 'level-1' | 'level-2' | 'level-3')
 //   - avatar: string (required, 1..200000 chars) - Avatar key/URL or cropped data URL (<=200 KB)
 //   - preferredLanguage: string (optional, 0..30 chars)
@@ -194,6 +198,19 @@ service cloud.firestore {
       return !(field in data) || data[field] is timestamp;
     }
 
+    // Validate an optional integer field's type and range bounds
+    function isValidOptionalInt(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             (data[field] is int &&
+              data[field] >= minVal &&
+              data[field] <= maxVal);
+    }
+
+    // Validate an optional boolean field
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
     // Validate email format and max length
     function isValidEmail(email) {
       return email is string &&
@@ -250,7 +267,8 @@ service cloud.firestore {
     function isValidUser(data, userId) {
       return hasOnlyAllowedFields(data, [
                'uid', 'fullName', 'email', 'role', 'accountStatus',
-               'country', 'phoneNumber', 'avatar', 'createdAt', 'updatedAt'
+               'country', 'phoneNumber', 'avatar', 'childName', 'childAge',
+               'studentAge', 'onboardingCompleted', 'createdAt', 'updatedAt'
              ]) &&
              hasRequiredFields(data, [
                'uid', 'fullName', 'email', 'role', 'accountStatus', 'country'
@@ -264,6 +282,10 @@ service cloud.firestore {
              isValidString(data, 'country', 1, 100) &&
              isValidOptionalString(data, 'phoneNumber', 0, 30) &&
              isValidOptionalString(data, 'avatar', 0, 200000) &&
+             isValidOptionalString(data, 'childName', 0, 100) &&
+             isValidOptionalInt(data, 'childAge', 3, 14) &&
+             isValidOptionalInt(data, 'studentAge', 3, 14) &&
+             isValidOptionalBool(data, 'onboardingCompleted') &&
              isValidOptionalTimestamp(data, 'createdAt') &&
              isValidOptionalTimestamp(data, 'updatedAt');
     }
@@ -284,8 +306,8 @@ service cloud.firestore {
              isValidString(data, 'fullName', 1, 100) &&
              isValidOptionalString(data, 'preferredName', 0, 60) &&
              data.age is int &&
-             data.age >= 5 &&
-             data.age <= 10 &&
+             data.age >= 3 &&
+             data.age <= 14 &&
              data.ageGroup in ['level-1', 'level-2', 'level-3'] &&
              isValidString(data, 'avatar', 1, 200000) &&
              isValidOptionalString(data, 'preferredLanguage', 0, 30) &&
@@ -414,7 +436,7 @@ service cloud.firestore {
 
     // 2. Users collection (contains PII: email, optional phoneNumber)
     // Owner can get own doc; admin can get/list/update.
-    // Self-create limited strictly to parent (active) or teacher (pending_approval).
+    // Self-create limited strictly to parent/student (active) or teacher (pending_approval).
     // Users cannot escalate `role` or self-approve `accountStatus`.
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
@@ -422,11 +444,11 @@ service cloud.firestore {
 
       allow create: if isOwner(userId) &&
                        isValidUser(request.resource.data, userId) &&
-                       request.resource.data.role in ['parent', 'teacher'] &&
+                       request.resource.data.role in ['parent', 'student', 'teacher'] &&
                        (
                          (request.resource.data.role == 'teacher' &&
                           request.resource.data.accountStatus == 'pending_approval') ||
-                         (request.resource.data.role == 'parent' &&
+                         (request.resource.data.role in ['parent', 'student'] &&
                           request.resource.data.accountStatus == 'active')
                        );
 
@@ -451,8 +473,8 @@ service cloud.firestore {
       allow create: if isAuthenticated() &&
                        isValidStudent(request.resource.data) &&
                        request.auth.uid in request.resource.data.parentIds &&
-                       request.resource.data.age >= 5 &&
-                       request.resource.data.age <= 10;
+                       request.resource.data.age >= 3 &&
+                       request.resource.data.age <= 14;
 
       allow update: if isAuthenticated() &&
                        isValidStudent(request.resource.data) &&

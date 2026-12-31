@@ -1,17 +1,29 @@
 import { useState } from 'react';
-import { ArrowLeft, GraduationCap, Loader2, LogIn, Users } from 'lucide-react';
 import {
+  ArrowLeft,
+  BookOpen,
+  CheckCircle2,
+  GraduationCap,
+  Loader2,
+  LogIn,
+  Users,
+} from 'lucide-react';
+import {
+  formatAuthError,
   loginWithEmail,
   loginWithGoogle,
   registerParentWithGoogle,
+  registerStudentWithGoogle,
   registerTeacherWithGoogle,
   sendResetPassword,
 } from '../firebase/authService';
 import { useAuth } from './AuthContext';
 
-type PortalMode = 'choose' | 'parent' | 'teacher' | 'login' | 'forgot';
+type RoleChoice = 'parent' | 'student' | 'teacher';
+type PortalMode = 'onboarding' | 'login' | 'forgot';
 
-const AGE_OPTIONS = [5, 6, 7, 8, 9, 10] as const;
+const MIN_AGE = 3;
+const MAX_AGE = 14;
 
 function GoogleIcon() {
   return (
@@ -37,23 +49,37 @@ function GoogleIcon() {
 }
 
 interface AuthPortalProps {
-  onSuccess: () => void;
+  onSuccess: (role?: RoleChoice) => void;
   onBackHome: () => void;
+}
+
+function isValidAgeStr(val: string): boolean {
+  if (!val.trim()) return false;
+  const n = Number(val);
+  return Number.isInteger(n) && n >= MIN_AGE && n <= MAX_AGE;
 }
 
 export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
   const { refreshProfile, setActiveStudent } = useAuth();
-  const [mode, setMode] = useState<PortalMode>('choose');
+  const [mode, setMode] = useState<PortalMode>('onboarding');
+  const [selectedRole, setSelectedRole] = useState<RoleChoice | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
 
-  // Parent fields (simplified: name + age only)
+  // Parent fields (Child's Name + Child's Age)
   const [childName, setChildName] = useState('');
-  const [childAge, setChildAge] = useState<string>('');
+  const [childAge, setChildAge] = useState('');
+  const [parentTouched, setParentTouched] = useState({ name: false, age: false });
 
-  // Teacher field (simplified: name only)
+  // Student fields (Student's Name + Student's Age)
+  const [studentName, setStudentName] = useState('');
+  const [studentAge, setStudentAge] = useState('');
+  const [studentTouched, setStudentTouched] = useState({ name: false, age: false });
+
+  // Teacher field (Teacher's Name only — no age)
   const [teacherName, setTeacherName] = useState('');
+  const [teacherTouched, setTeacherTouched] = useState(false);
 
   // Existing-user email login fallback
   const [email, setEmail] = useState('');
@@ -64,76 +90,78 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
     setInfo(null);
   };
 
-  const handleParentGoogleSignup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    resetMessages();
-    const cleanName = childName.trim();
-    const ageNum = Number(childAge);
+  // Validation checks
+  const isParentValid = childName.trim().length > 0 && isValidAgeStr(childAge);
+  const isStudentValid = studentName.trim().length > 0 && isValidAgeStr(studentAge);
+  const isTeacherValid = teacherName.trim().length > 0;
 
-    if (!cleanName) {
-      setError("Please enter your child's name.");
-      return;
-    }
-    if (!childAge || Number.isNaN(ageNum) || ageNum < 5 || ageNum > 10) {
-      setError("Please select your child's age (5 to 10).");
-      return;
-    }
+  const canContinueWithGoogle =
+    selectedRole === 'parent'
+      ? isParentValid
+      : selectedRole === 'student'
+      ? isStudentValid
+      : selectedRole === 'teacher'
+      ? isTeacherValid
+      : false;
 
-    setBusy(true);
+  const markOnboardingSeen = () => {
     try {
-      const result = await registerParentWithGoogle({
-        childName: cleanName,
-        childAge: ageNum,
-      });
-      if (result.studentDoc) {
-        setActiveStudent(result.studentDoc);
-      }
-      await refreshProfile();
-      onSuccess();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-up failed. Please try again.');
-    } finally {
-      setBusy(false);
+      localStorage.setItem('edtechra_onboarding_seen_v1', '1');
+    } catch {
+      // ignore
     }
   };
 
-  const handleTeacherGoogleSignup = async (e: React.FormEvent) => {
+  const handleContinueWithGoogle = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy || !selectedRole || !canContinueWithGoogle) return;
     resetMessages();
-    const cleanName = teacherName.trim();
-
-    if (!cleanName) {
-      setError('Please enter your name.');
-      return;
-    }
-
     setBusy(true);
+
     try {
-      await registerTeacherWithGoogle({
-        fullName: cleanName,
-        country: 'Unspecified',
-        subjects: ['English'],
-        ageGroups: ['5–6'],
-        intendedUsage: 'School Classroom',
-      });
+      if (selectedRole === 'parent') {
+        const result = await registerParentWithGoogle({
+          childName: childName.trim(),
+          childAge: Number(childAge),
+        });
+        if (result.studentDoc) setActiveStudent(result.studentDoc);
+      } else if (selectedRole === 'student') {
+        const result = await registerStudentWithGoogle({
+          studentName: studentName.trim(),
+          studentAge: Number(studentAge),
+        });
+        if (result.studentDoc) setActiveStudent(result.studentDoc);
+      } else {
+        await registerTeacherWithGoogle({
+          fullName: teacherName.trim(),
+          country: 'Unspecified',
+          subjects: ['English'],
+          ageGroups: ['5–6'],
+          intendedUsage: 'School Classroom',
+        });
+      }
+      markOnboardingSeen();
       await refreshProfile();
-      onSuccess();
+      onSuccess(selectedRole);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-up failed. Please try again.');
+      setError(formatAuthError(err));
     } finally {
       setBusy(false);
     }
   };
 
   const handleExistingGoogleSignIn = async () => {
+    if (busy) return;
     resetMessages();
     setBusy(true);
     try {
-      await loginWithGoogle('parent');
+      const existingProfile = await loginWithGoogle('parent');
+      markOnboardingSeen();
       await refreshProfile();
-      onSuccess();
+      const r = existingProfile.role;
+      onSuccess(r === 'parent' || r === 'student' || r === 'teacher' ? r : undefined);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-in failed.');
+      setError(formatAuthError(err));
     } finally {
       setBusy(false);
     }
@@ -141,14 +169,17 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
 
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     resetMessages();
     setBusy(true);
     try {
-      await loginWithEmail(email, password);
+      const existingProfile = await loginWithEmail(email, password);
+      markOnboardingSeen();
       await refreshProfile();
-      onSuccess();
+      const r = existingProfile?.role;
+      onSuccess(r === 'parent' || r === 'student' || r === 'teacher' ? r : undefined);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to sign in.');
+      setError(formatAuthError(err));
     } finally {
       setBusy(false);
     }
@@ -156,13 +187,14 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
 
   const handleForgot = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     resetMessages();
     setBusy(true);
     try {
       await sendResetPassword(email);
       setInfo('Password reset email sent. Check your inbox.');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not send reset email.');
+      setError(formatAuthError(err));
     } finally {
       setBusy(false);
     }
@@ -170,28 +202,67 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
 
   const handleBack = () => {
     resetMessages();
-    if (mode === 'choose') {
-      onBackHome();
-    } else if (mode === 'forgot') {
+    if (mode === 'forgot') {
       setMode('login');
+    } else if (mode === 'login') {
+      setMode('onboarding');
     } else {
-      setMode('choose');
+      markOnboardingSeen();
+      onBackHome();
     }
   };
 
+  const ROLE_CARDS: Array<{
+    id: RoleChoice;
+    title: string;
+    desc: string;
+    icon: typeof Users;
+    accent: string;
+    selectedBg: string;
+    selectedBorder: string;
+  }> = [
+    {
+      id: 'parent',
+      title: 'Parent',
+      desc: "Set up and follow your child's learning",
+      icon: Users,
+      accent: 'bg-[#1877F2]',
+      selectedBg: 'bg-[#EDF5FF]',
+      selectedBorder: 'border-[#1877F2] ring-4 ring-[#1877F2]/20',
+    },
+    {
+      id: 'student',
+      title: 'Student',
+      desc: 'Explore alphabets, phonics, words & games',
+      icon: BookOpen,
+      accent: 'bg-[#1D9E57]',
+      selectedBg: 'bg-[#ECFDF3]',
+      selectedBorder: 'border-[#1D9E57] ring-4 ring-[#1D9E57]/20',
+    },
+    {
+      id: 'teacher',
+      title: 'Teacher',
+      desc: 'Manage classrooms & educator resources',
+      icon: GraduationCap,
+      accent: 'bg-[#F59E0B]',
+      selectedBg: 'bg-[#FFFBEB]',
+      selectedBorder: 'border-[#F59E0B] ring-4 ring-[#F59E0B]/20',
+    },
+  ];
+
   return (
-    <div className="min-h-[calc(100dvh-76px)] bg-[linear-gradient(180deg,#E8F4FF_0%,#F4FAFF_55%,#FFFFFF_100%)] px-4 py-8 sm:py-14">
-      <div className="mx-auto max-w-xl">
+    <div className="min-h-[calc(100dvh-76px)] overflow-x-hidden bg-[linear-gradient(180deg,#E8F4FF_0%,#F4FAFF_55%,#FFFFFF_100%)] px-4 py-8 sm:py-12">
+      <div className="mx-auto max-w-2xl">
         <button
           type="button"
           onClick={handleBack}
           className="mb-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#BBD8F7] bg-white px-4 py-2 text-sm font-bold text-[#0B3F8A] shadow-sm transition hover:bg-[#F0F7FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2]"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>{mode === 'choose' ? 'Back to Homepage' : 'Change role'}</span>
+          <span>{mode === 'onboarding' ? 'Back to Homepage' : 'Back'}</span>
         </button>
 
-        <div className="rounded-[28px] border border-[#CFE3F8] bg-white p-6 shadow-[0_18px_48px_rgba(11,63,138,0.10)] sm:p-10">
+        <div className="rounded-[28px] border border-[#CFE3F8] bg-white p-5 shadow-[0_18px_48px_rgba(11,63,138,0.10)] sm:p-9">
           {error && (
             <div
               role="alert"
@@ -209,52 +280,218 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
             </div>
           )}
 
-          {mode === 'choose' && (
-            <div className="text-center">
-              <h1 className="font-display text-3xl font-bold tracking-tight text-[#0B3F8A] sm:text-4xl">
-                Create your account
-              </h1>
-              <p className="mx-auto mt-2 max-w-md text-sm font-medium text-[#475569] sm:text-base">
-                Pick who is signing up. It takes less than a minute with Google.
-              </p>
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    resetMessages();
-                    setMode('parent');
-                  }}
-                  className="group flex cursor-pointer flex-col items-center rounded-[24px] border-2 border-[#BBD8F7] bg-[#F0F7FF] px-5 py-7 text-center transition hover:-translate-y-0.5 hover:border-[#1877F2] hover:shadow-[0_10px_28px_rgba(24,119,242,0.16)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2]"
-                >
-                  <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1877F2] text-white shadow-[0_8px_18px_rgba(24,119,242,0.32)] transition group-hover:scale-105">
-                    <Users className="h-8 w-8" />
-                  </span>
-                  <span className="font-display text-2xl font-bold text-[#0B3F8A]">Parent</span>
-                  <span className="mt-1.5 text-xs font-semibold text-[#475569]">
-                    Set up your child&apos;s learning profile
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    resetMessages();
-                    setMode('teacher');
-                  }}
-                  className="group flex cursor-pointer flex-col items-center rounded-[24px] border-2 border-[#FDE68A] bg-[#FFFBEB] px-5 py-7 text-center transition hover:-translate-y-0.5 hover:border-[#F59E0B] hover:shadow-[0_10px_28px_rgba(245,158,11,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
-                >
-                  <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F59E0B] text-white shadow-[0_8px_18px_rgba(245,158,11,0.32)] transition group-hover:scale-105">
-                    <GraduationCap className="h-8 w-8" />
-                  </span>
-                  <span className="font-display text-2xl font-bold text-[#0B3F8A]">Teacher</span>
-                  <span className="mt-1.5 text-xs font-semibold text-[#475569]">
-                    Create your educator account
-                  </span>
-                </button>
+          {mode === 'onboarding' && (
+            <div>
+              <div className="text-center">
+                <h1 className="font-display text-2xl font-bold tracking-tight text-[#0B3F8A] sm:text-3xl">
+                  How are you using EdTechra Kids Academy?
+                </h1>
+                <p className="mx-auto mt-2 max-w-md text-sm font-medium text-[#475569] sm:text-base">
+                  Choose your role to personalise your experience, then continue with Google.
+                </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-[#E2EEF9] pt-6">
+              {/* 3 Touch-Friendly Role Cards */}
+              <div
+                role="radiogroup"
+                aria-label="Choose your role"
+                className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3"
+              >
+                {ROLE_CARDS.map((card) => {
+                  const Icon = card.icon;
+                  const active = selectedRole === card.id;
+                  return (
+                    <button
+                      key={card.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => {
+                        resetMessages();
+                        setSelectedRole(card.id);
+                      }}
+                      className={`relative flex cursor-pointer flex-col items-center rounded-[22px] border-2 px-4 py-5 text-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2] ${
+                        active
+                          ? `${card.selectedBg} ${card.selectedBorder} -translate-y-0.5 shadow-md`
+                          : 'border-[#DCEAF9] bg-[#F9FCFF] hover:-translate-y-0.5 hover:border-[#93C5FD]'
+                      }`}
+                    >
+                      {active && (
+                        <CheckCircle2 className="absolute top-3 right-3 h-5 w-5 text-[#0B3F8A]" />
+                      )}
+                      <span
+                        className={`mb-3 flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-md ${card.accent}`}
+                      >
+                        <Icon className="h-7 w-7" />
+                      </span>
+                      <span className="font-display text-xl font-bold text-[#0B3F8A]">
+                        {card.title}
+                      </span>
+                      <span className="mt-1 text-xs font-semibold text-[#475569] leading-snug">
+                        {card.desc}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Role-Specific Registration Fields */}
+              {selectedRole && (
+                <form
+                  onSubmit={handleContinueWithGoogle}
+                  noValidate
+                  className="mt-6 space-y-4 rounded-2xl border border-[#DCEAF9] bg-[#F8FBFF] p-5"
+                >
+                  {selectedRole === 'parent' && (
+                    <>
+                      <div className="space-y-1.5">
+                        <label htmlFor="child-name" className="block text-sm font-bold text-[#0B3F8A]">
+                          Child&apos;s Name <span className="text-[#DC2626]">*</span>
+                        </label>
+                        <input
+                          id="child-name"
+                          type="text"
+                          required
+                          maxLength={80}
+                          autoComplete="given-name"
+                          placeholder="e.g. Sarah"
+                          value={childName}
+                          onChange={(e) => setChildName(e.target.value)}
+                          onBlur={() => setParentTouched((t) => ({ ...t, name: true }))}
+                          className="w-full rounded-2xl border-2 border-[#CFE3F8] bg-white px-4 py-3 text-base font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1877F2] focus:outline-none focus:ring-2 focus:ring-[#1877F2]/20"
+                        />
+                        {parentTouched.name && !childName.trim() && (
+                          <p className="text-xs font-semibold text-[#DC2626]">
+                            Please enter your child&apos;s name.
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="child-age" className="block text-sm font-bold text-[#0B3F8A]">
+                          Child&apos;s Age <span className="text-[#DC2626]">*</span>
+                        </label>
+                        <input
+                          id="child-age"
+                          type="number"
+                          inputMode="numeric"
+                          min={MIN_AGE}
+                          max={MAX_AGE}
+                          step={1}
+                          required
+                          placeholder={`e.g. 7 (${MIN_AGE}–${MAX_AGE})`}
+                          value={childAge}
+                          onChange={(e) => setChildAge(e.target.value)}
+                          onBlur={() => setParentTouched((t) => ({ ...t, age: true }))}
+                          className="w-full rounded-2xl border-2 border-[#CFE3F8] bg-white px-4 py-3 text-base font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1877F2] focus:outline-none focus:ring-2 focus:ring-[#1877F2]/20"
+                        />
+                        {parentTouched.age && !isValidAgeStr(childAge) && (
+                          <p className="text-xs font-semibold text-[#DC2626]">
+                            Please enter a valid whole age between {MIN_AGE} and {MAX_AGE}.
+                          </p>
+                        )}
+                      </div>
+                    </>
+                  )}
+
+                  {selectedRole === 'student' && (
+                    <>
+                      <div className="space-y-1.5">
+                        <label htmlFor="student-name" className="block text-sm font-bold text-[#0B3F8A]">
+                          Student&apos;s Name <span className="text-[#DC2626]">*</span>
+                        </label>
+                        <input
+                          id="student-name"
+                          type="text"
+                          required
+                          maxLength={80}
+                          autoComplete="given-name"
+                          placeholder="e.g. Daniel"
+                          value={studentName}
+                          onChange={(e) => setStudentName(e.target.value)}
+                          onBlur={() => setStudentTouched((t) => ({ ...t, name: true }))}
+                          className="w-full rounded-2xl border-2 border-[#CFE3F8] bg-white px-4 py-3 text-base font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1D9E57] focus:outline-none focus:ring-2 focus:ring-[#1D9E57]/20"
+                        />
+                        {studentTouched.name && !studentName.trim() && (
+                          <p className="text-xs font-semibold text-[#DC2626]">
+                            Please enter your name.
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="student-age" className="block text-sm font-bold text-[#0B3F8A]">
+                          Student&apos;s Age <span className="text-[#DC2626]">*</span>
+                        </label>
+                        <input
+                          id="student-age"
+                          type="number"
+                          inputMode="numeric"
+                          min={MIN_AGE}
+                          max={MAX_AGE}
+                          step={1}
+                          required
+                          placeholder={`e.g. 9 (${MIN_AGE}–${MAX_AGE})`}
+                          value={studentAge}
+                          onChange={(e) => setStudentAge(e.target.value)}
+                          onBlur={() => setStudentTouched((t) => ({ ...t, age: true }))}
+                          className="w-full rounded-2xl border-2 border-[#CFE3F8] bg-white px-4 py-3 text-base font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1D9E57] focus:outline-none focus:ring-2 focus:ring-[#1D9E57]/20"
+                        />
+                        {studentTouched.age && !isValidAgeStr(studentAge) && (
+                          <p className="text-xs font-semibold text-[#DC2626]">
+                            Please enter a valid whole age between {MIN_AGE} and {MAX_AGE}.
+                          </p>
+                        )}
+                      </div>
+                    </>
+                  )}
+
+                  {selectedRole === 'teacher' && (
+                    <div className="space-y-1.5">
+                      <label htmlFor="teacher-name" className="block text-sm font-bold text-[#0B3F8A]">
+                        Teacher&apos;s Name <span className="text-[#DC2626]">*</span>
+                      </label>
+                      <input
+                        id="teacher-name"
+                        type="text"
+                        required
+                        maxLength={100}
+                        autoComplete="name"
+                        placeholder="Enter your full name"
+                        value={teacherName}
+                        onChange={(e) => setTeacherName(e.target.value)}
+                        onBlur={() => setTeacherTouched(true)}
+                        className="w-full rounded-2xl border-2 border-[#CFE3F8] bg-white px-4 py-3 text-base font-semibold text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/20"
+                      />
+                      {teacherTouched && !teacherName.trim() && (
+                        <p className="text-xs font-semibold text-[#DC2626]">
+                          Please enter your name.
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={busy || !canContinueWithGoogle}
+                    className={`flex w-full items-center justify-center gap-3 rounded-2xl border-2 px-5 py-3.5 text-base font-bold shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2] ${
+                      canContinueWithGoogle && !busy
+                        ? 'cursor-pointer border-[#1877F2] bg-white text-[#0B3F8A] hover:bg-[#EDF5FF]'
+                        : 'cursor-not-allowed border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8]'
+                    }`}
+                  >
+                    {busy ? (
+                      <Loader2 className="h-5 w-5 animate-spin text-[#1877F2]" />
+                    ) : (
+                      <GoogleIcon />
+                    )}
+                    <span>{busy ? 'Connecting to Google...' : 'Continue with Google'}</span>
+                  </button>
+                </form>
+              )}
+
+              {/* Returning user sign-in link */}
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3 border-t border-[#E2EEF9] pt-5">
                 <span className="text-sm font-medium text-[#64748B]">Already have an account?</span>
                 <button
                   type="button"
@@ -262,7 +499,7 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
                     resetMessages();
                     setMode('login');
                   }}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0B3F8A] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#09326F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0B3F8A] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#09326F]"
                 >
                   <LogIn className="h-4 w-4" />
                   <span>Sign in</span>
@@ -271,119 +508,11 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
             </div>
           )}
 
-          {mode === 'parent' && (
-            <form onSubmit={handleParentGoogleSignup} className="space-y-5">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1877F2] text-white shadow-[0_6px_14px_rgba(24,119,242,0.28)]">
-                  <Users className="h-6 w-6" />
-                </span>
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-[#0B3F8A] sm:text-3xl">
-                    Parent sign up
-                  </h2>
-                  <p className="text-sm font-medium text-[#64748B]">
-                    Tell us about your child, then continue with Google.
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="child-name" className="block text-sm font-bold text-[#0B3F8A]">
-                  Child&apos;s Name
-                </label>
-                <input
-                  id="child-name"
-                  type="text"
-                  required
-                  autoComplete="given-name"
-                  placeholder="Enter your child's name"
-                  value={childName}
-                  onChange={(e) => setChildName(e.target.value)}
-                  className="w-full rounded-2xl border-2 border-[#CFE3F8] bg-[#F8FBFF] px-4 py-3.5 text-base font-semibold text-[#0F172A] placeholder:text-[#94A3B8] transition focus:border-[#1877F2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1877F2]/20"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="child-age" className="block text-sm font-bold text-[#0B3F8A]">
-                  Child&apos;s Age
-                </label>
-                <select
-                  id="child-age"
-                  required
-                  value={childAge}
-                  onChange={(e) => setChildAge(e.target.value)}
-                  className="w-full cursor-pointer rounded-2xl border-2 border-[#CFE3F8] bg-[#F8FBFF] px-4 py-3.5 text-base font-semibold text-[#0F172A] transition focus:border-[#1877F2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1877F2]/20"
-                >
-                  <option value="" disabled>
-                    Select age (5–10)
-                  </option>
-                  {AGE_OPTIONS.map((age) => (
-                    <option key={age} value={age}>
-                      {age} years old
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <button
-                type="submit"
-                disabled={busy}
-                className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-[#D0E2F7] bg-white px-5 py-3.5 text-base font-bold text-[#0B3F8A] shadow-[0_6px_18px_rgba(11,63,138,0.10)] transition hover:border-[#1877F2] hover:bg-[#F0F7FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {busy ? <Loader2 className="h-5 w-5 animate-spin text-[#1877F2]" /> : <GoogleIcon />}
-                <span>{busy ? 'Signing up...' : 'Sign up with Google'}</span>
-              </button>
-            </form>
-          )}
-
-          {mode === 'teacher' && (
-            <form onSubmit={handleTeacherGoogleSignup} className="space-y-5">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F59E0B] text-white shadow-[0_6px_14px_rgba(245,158,11,0.30)]">
-                  <GraduationCap className="h-6 w-6" />
-                </span>
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-[#0B3F8A] sm:text-3xl">
-                    Teacher sign up
-                  </h2>
-                  <p className="text-sm font-medium text-[#64748B]">
-                    Enter your name, then continue with Google.
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="teacher-name" className="block text-sm font-bold text-[#0B3F8A]">
-                  Teacher&apos;s Name
-                </label>
-                <input
-                  id="teacher-name"
-                  type="text"
-                  required
-                  autoComplete="name"
-                  placeholder="Enter your name"
-                  value={teacherName}
-                  onChange={(e) => setTeacherName(e.target.value)}
-                  className="w-full rounded-2xl border-2 border-[#CFE3F8] bg-[#F8FBFF] px-4 py-3.5 text-base font-semibold text-[#0F172A] placeholder:text-[#94A3B8] transition focus:border-[#1877F2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1877F2]/20"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={busy}
-                className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-[#D0E2F7] bg-white px-5 py-3.5 text-base font-bold text-[#0B3F8A] shadow-[0_6px_18px_rgba(11,63,138,0.10)] transition hover:border-[#1877F2] hover:bg-[#F0F7FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877F2] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {busy ? <Loader2 className="h-5 w-5 animate-spin text-[#1877F2]" /> : <GoogleIcon />}
-                <span>{busy ? 'Signing up...' : 'Sign up with Google'}</span>
-              </button>
-            </form>
-          )}
-
           {mode === 'login' && (
             <form onSubmit={handleEmailLogin} className="space-y-4">
-              <h2 className="font-display text-2xl font-bold text-[#0B3F8A]">Sign in</h2>
+              <h2 className="font-display text-2xl font-bold text-[#0B3F8A]">Welcome back</h2>
               <p className="text-sm font-medium text-[#64748B]">
-                Welcome back! Sign in with Google or your existing email account.
+                Sign in with your Google account or existing email to jump straight back in.
               </p>
 
               <button
@@ -392,7 +521,7 @@ export function AuthPortal({ onSuccess, onBackHome }: AuthPortalProps) {
                 onClick={handleExistingGoogleSignIn}
                 className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-[#D0E2F7] bg-white px-5 py-3.5 text-base font-bold text-[#0B3F8A] shadow-[0_6px_18px_rgba(11,63,138,0.08)] transition hover:border-[#1877F2] hover:bg-[#F0F7FF] disabled:opacity-60"
               >
-                <GoogleIcon />
+                {busy ? <Loader2 className="h-5 w-5 animate-spin text-[#1877F2]" /> : <GoogleIcon />}
                 <span>Continue with Google</span>
               </button>
 

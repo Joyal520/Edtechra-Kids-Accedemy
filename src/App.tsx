@@ -101,6 +101,13 @@ export function App() {
   const [infoTopic, setInfoTopic] = useState<'about' | 'contact' | 'privacy' | null>(null);
   const [focusProfile, setFocusProfile] = useState(false);
   const [phonicsFocusMode, setPhonicsFocusMode] = useState(false);
+  const [onboardingDismissed, setOnboardingDismissed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('edtechra_onboarding_seen_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
   const alphabetsIframeRef = useRef<HTMLIFrameElement | null>(null);
   const resumeScope = getResumeScope(firebaseUser?.uid, activeStudent?.id);
   const [resumeState, setResumeState] = useState<LearningResumeState | null>(() =>
@@ -183,6 +190,37 @@ export function App() {
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, [resumeScope, firebaseUser?.uid, activeStudent?.id]);
+
+  // Returning authenticated users with a saved profile always skip first-time onboarding
+  useEffect(() => {
+    if (firebaseUser && profile) {
+      setOnboardingDismissed(true);
+      try {
+        localStorage.setItem('edtechra_onboarding_seen_v1', '1');
+      } catch {
+        // ignore
+      }
+    }
+  }, [firebaseUser, profile]);
+
+  const handleAuthSuccess = (role?: 'parent' | 'student' | 'teacher') => {
+    setOnboardingDismissed(true);
+    if (role === 'teacher') {
+      navigate('/account');
+    } else {
+      navigate('/dashboard');
+    }
+  };
+
+  const handleDismissOnboarding = () => {
+    setOnboardingDismissed(true);
+    try {
+      localStorage.setItem('edtechra_onboarding_seen_v1', '1');
+    } catch {
+      // ignore
+    }
+    navigate('/');
+  };
 
   const handleSmartStartLearning = () => {
     if (resumeState && resumeState.route) {
@@ -390,8 +428,8 @@ export function App() {
     if (!firebaseUser) {
       return (
         <AuthPortal
-          onSuccess={() => navigate('/dashboard')}
-          onBackHome={() => navigate('/')}
+          onSuccess={handleAuthSuccess}
+          onBackHome={handleDismissOnboarding}
         />
       );
     }
@@ -406,6 +444,10 @@ export function App() {
           }}
         />
       );
+    }
+
+    if (profile?.role === 'student') {
+      return <StudentHomeDashboard onNavigate={navigate} />;
     }
 
     if (profile?.role === 'teacher') {
@@ -478,6 +520,16 @@ export function App() {
               className="cursor-pointer rounded-full bg-[#F28B55] px-5 py-2.5 text-sm font-bold text-white"
             >
               Finish as Parent
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                await createProfileForExistingUser(firebaseUser, 'student');
+                await refreshProfile();
+              }}
+              className="cursor-pointer rounded-full bg-[#1D9E57] px-5 py-2.5 text-sm font-bold text-white"
+            >
+              Finish as Student
             </button>
             <button
               type="button"
@@ -585,6 +637,13 @@ export function App() {
             onBackHome={() => navigate('/')}
             onSelectCategory={handleEnglishCategorySelect}
           />
+        ) : route === '/' && !authLoading && !firebaseUser && !onboardingDismissed ? (
+          <AuthPortal
+            onSuccess={handleAuthSuccess}
+            onBackHome={handleDismissOnboarding}
+          />
+        ) : route === '/' && !authLoading && firebaseUser && !profile ? (
+          renderAccountView()
         ) : (
           <>
             {content.visibility.showHero && content.hero.visible && (

@@ -47,6 +47,10 @@ export interface UserDocument {
   country: string;
   phoneNumber?: string;
   avatar?: string;
+  childName?: string;
+  childAge?: number;
+  studentAge?: number;
+  onboardingCompleted?: boolean;
   createdAt?: unknown;
   updatedAt?: unknown;
 }
