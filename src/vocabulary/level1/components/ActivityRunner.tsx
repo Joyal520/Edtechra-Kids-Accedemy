@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Sparkles, Star, Volume2, X } from 'lucide-react';
 import type { Level1Unit, Level1VocabItem } from '../../../data/level1Vocabulary';
 import { LEVEL1_ALL_ITEMS } from '../../../data/level1Vocabulary';
 import { audioManager } from '../audioManager';
@@ -626,19 +626,34 @@ export function ActivityRunner({
                     key={item.id}
                     type="button"
                     onClick={() => handleAnswer(item, findRounds[roundIdx].target.id)}
-                    className={`storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all duration-200 hover:-translate-y-1 ${
+                    className={`relative storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all duration-200 hover:-translate-y-1 ${
                       isThree
                         ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
                         : ''
                     } ${
                       isSuccess
-                        ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
+                        ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4]'
                         : isWrong
-                        ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
+                        ? 'vocab-card-wrong border-[#F87171] bg-[#FEF2F2]'
                         : 'border-[#EADBC8] hover:border-[#FFD978]'
                     }`}
                   >
                     <img src={item.image} alt="" className="h-full w-full object-contain" />
+                    {isSuccess && (
+                      <>
+                        <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-md">
+                          <Check className="h-6 w-6 stroke-[3]" />
+                        </span>
+                        <span className="vocab-sparkle-star pointer-events-none absolute top-0 left-1/2 text-[#FFC629] drop-shadow-sm">
+                          <Star className="h-8 w-8 fill-[#FFC629]" />
+                        </span>
+                      </>
+                    )}
+                    {isWrong && (
+                      <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#EF4444] text-white shadow-md">
+                        <X className="h-5 w-5 stroke-[3]" />
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -791,19 +806,34 @@ export function ActivityRunner({
                     key={item.id}
                     type="button"
                     onClick={() => handleAnswer(item, oddRounds[roundIdx].oddItem.id)}
-                    className={`storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
+                    className={`relative storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
                       isThree
                         ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
                         : ''
                     } ${
                       isSuccess
-                        ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
+                        ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4]'
                         : isWrong
-                        ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
+                        ? 'vocab-card-wrong border-[#F87171] bg-[#FEF2F2]'
                         : 'border-[#EADBC8] hover:border-[#FFD978]'
                     }`}
                   >
                     <img src={item.image} alt="" className="h-full w-full object-contain" />
+                    {isSuccess && (
+                      <>
+                        <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-md">
+                          <Check className="h-6 w-6 stroke-[3]" />
+                        </span>
+                        <span className="vocab-sparkle-star pointer-events-none absolute top-0 left-1/2 text-[#FFC629] drop-shadow-sm">
+                          <Star className="h-8 w-8 fill-[#FFC629]" />
+                        </span>
+                      </>
+                    )}
+                    {isWrong && (
+                      <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#EF4444] text-white shadow-md">
+                        <X className="h-5 w-5 stroke-[3]" />
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -835,19 +865,34 @@ export function ActivityRunner({
                       key={item.id}
                       type="button"
                       onClick={() => handleAnswer(item, chooseRounds[roundIdx].target.id)}
-                      className={`storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
+                      className={`relative storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
                         isThree
                           ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
                           : ''
                       } ${
                         isSuccess
-                          ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
+                          ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4]'
                           : isWrong
-                          ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
+                          ? 'vocab-card-wrong border-[#F87171] bg-[#FEF2F2]'
                           : 'border-[#EADBC8] hover:border-[#FFD978]'
                       }`}
                     >
                       <img src={item.image} alt="" className="h-full w-full object-contain" />
+                      {isSuccess && (
+                        <>
+                          <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-md">
+                            <Check className="h-6 w-6 stroke-[3]" />
+                          </span>
+                          <span className="vocab-sparkle-star pointer-events-none absolute top-0 left-1/2 text-[#FFC629] drop-shadow-sm">
+                            <Star className="h-8 w-8 fill-[#FFC629]" />
+                          </span>
+                        </>
+                      )}
+                      {isWrong && (
+                        <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#EF4444] text-white shadow-md">
+                          <X className="h-5 w-5 stroke-[3]" />
+                        </span>
+                      )}
                     </button>
                   );
                 })}

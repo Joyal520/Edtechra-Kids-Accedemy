@@ -93,7 +93,56 @@
   }
 }
 
+@keyframes vocab-correct-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.09); }
+  65% { transform: scale(1.04); }
+  100% { transform: scale(1.06); }
+}
+
+@keyframes vocab-wrong-shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-6px); }
+  38% { transform: translateX(6px); }
+  58% { transform: translateX(-4px); }
+  78% { transform: translateX(4px); }
+}
+
+@keyframes vocab-badge-in {
+  0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(1.18) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes vocab-star-float {
+  0% { transform: translate(-50%, 6px) scale(0.4) rotate(-20deg); opacity: 0; }
+  30% { transform: translate(-50%, -18px) scale(1.15) rotate(8deg); opacity: 1; }
+  100% { transform: translate(-50%, -44px) scale(0.95) rotate(18deg); opacity: 0; }
+}
+
+.vocab-card-correct {
+  animation: vocab-correct-pop 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+  box-shadow: 0 0 0 4px rgba(45, 198, 110, 0.35), 0 18px 34px -8px rgba(29, 158, 87, 0.42);
+}
+
+.vocab-card-wrong {
+  animation: vocab-wrong-shake 0.46s ease-in-out;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22), 0 12px 24px -8px rgba(220, 38, 38, 0.28);
+}
+
+.vocab-badge-pop {
+  animation: vocab-badge-in 0.38s cubic-bezier(0.2, 1.5, 0.4, 1) forwards;
+}
+
+.vocab-sparkle-star {
+  animation: vocab-star-float 0.95s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .vocab-card-correct,
+  .vocab-card-wrong,
+  .vocab-badge-pop,
+  .vocab-sparkle-star,
   .animate-gentle-float,
   .animate-gentle-sway {
     animation: none;

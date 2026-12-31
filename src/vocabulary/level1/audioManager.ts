@@ -14,6 +14,9 @@ class Level1AudioManager {
   private runId = 0;
   private listeners = new Set<PlayingListener>();
   private preloadCache = new Map<string, HTMLAudioElement>();
+  private feedbackAudios: { correct: HTMLAudioElement; wrong: HTMLAudioElement } | null = null;
+  private activeFeedback: HTMLAudioElement | null = null;
+  private lastWrongAt = 0;
 
   constructor() {
     try {
@@ -23,6 +26,13 @@ class Level1AudioManager {
       if (savedMute !== null) this.muted = savedMute === 'true';
     } catch {
       // ignore storage errors
+    }
+    if (typeof window !== 'undefined') {
+      const correct = new Audio('/assets/alphabets/audio/correct.mp3');
+      const wrong = new Audio('/assets/alphabets/audio/wrong.mp3');
+      correct.preload = 'auto';
+      wrong.preload = 'auto';
+      this.feedbackAudios = { correct, wrong };
     }
   }
 
@@ -339,6 +349,48 @@ class Level1AudioManager {
 
   playFeedback(type: 'correct' | 'wrong' | 'pop' | 'complete') {
     if (this.muted) return;
+
+    // Reuse the exact Alphabet activity audio assets for correct/wrong feedback
+    if (type === 'correct' || type === 'wrong' || type === 'complete') {
+      const nowMs = Date.now();
+      if (type === 'wrong' && nowMs - this.lastWrongAt < 350) return;
+      if (type === 'wrong') this.lastWrongAt = nowMs;
+
+      if (this.activeFeedback) {
+        try {
+          this.activeFeedback.pause();
+          this.activeFeedback.currentTime = 0;
+        } catch {
+          // ignore
+        }
+        this.activeFeedback = null;
+      }
+
+      const key = type === 'wrong' ? 'wrong' : 'correct';
+      const el = this.feedbackAudios?.[key];
+      if (el) {
+        try {
+          el.pause();
+          el.currentTime = 0;
+          el.volume = this.muted ? 0 : this.volume;
+          this.activeFeedback = el;
+          const playPromise = el.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              this.playSynthesizedFeedback(type);
+            });
+          }
+          return;
+        } catch {
+          // fall through to synthesized fallback
+        }
+      }
+    }
+
+    this.playSynthesizedFeedback(type);
+  }
+
+  private playSynthesizedFeedback(type: 'correct' | 'wrong' | 'pop' | 'complete') {
     const ctx = this.getCtx();
     if (!ctx) return;
 
