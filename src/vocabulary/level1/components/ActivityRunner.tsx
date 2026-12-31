@@ -583,19 +583,14 @@ export function ActivityRunner({
                 <button
                   type="button"
                   onClick={playWordOnly}
-                  aria-label={`Hear ${item.name}`}
-                  className="group flex w-full max-w-[300px] cursor-pointer flex-col items-center justify-between rounded-[34px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-5 shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:max-w-[400px] sm:rounded-[40px] sm:p-7"
+                  aria-label="Listen to picture"
+                  className="group flex aspect-square w-full max-w-[300px] cursor-pointer items-center justify-center rounded-[34px] border-[5px] border-[#FFC629] bg-white p-6 shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:max-w-[380px] sm:rounded-[40px] sm:p-8"
                 >
-                  <div className="flex aspect-square w-full max-w-[230px] items-center justify-center sm:max-w-[290px]">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="animate-gentle-float h-full w-full object-contain drop-shadow-sm"
-                    />
-                  </div>
-                  <span className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#092B67] sm:mt-4 sm:text-5xl">
-                    {item.name}
-                  </span>
+                  <img
+                    src={item.image}
+                    alt="Vocabulary illustration"
+                    className="animate-gentle-float h-full w-full object-contain mix-blend-multiply brightness-[1.05] contrast-[1.05]"
+                  />
                 </button>
 
                 <button

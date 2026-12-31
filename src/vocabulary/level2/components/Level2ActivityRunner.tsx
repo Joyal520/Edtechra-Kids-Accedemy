@@ -61,7 +61,13 @@ function ItemVisual({
       </div>
     );
   }
-  return <img src={image} alt={alt} className={className} />;
+  return (
+    <img
+      src={image}
+      alt={alt}
+      className={`${className} mix-blend-multiply brightness-[1.05] contrast-[1.05]`}
+    />
+  );
 }
 
 export function Level2ActivityRunner({
