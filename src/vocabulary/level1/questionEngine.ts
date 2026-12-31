@@ -1,7 +1,7 @@
 import type { Level1Unit, Level1VocabItem } from '../../data/level1Vocabulary';
-import { getAdaptiveChoiceCount } from './progressStore';
+import { getWeakItemIds } from './progressStore';
 
-export const SESSION_SIZE = 4;
+export const SESSION_SIZE = 5;
 
 export function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -21,35 +21,16 @@ export function getSessionItems(unit: Level1Unit, sessionIndex: number): Level1V
   const safeIdx = ((sessionIndex % total) + total) % total;
   const start = safeIdx * SESSION_SIZE;
   const slice = unit.items.slice(start, start + SESSION_SIZE);
-  if (slice.length >= 3 || unit.items.length <= 3) return slice;
-  // Pad last short group with reinforcement items from earlier in the unit
-  const needed = Math.min(4, unit.items.length) - slice.length;
+  if (slice.length >= SESSION_SIZE || unit.items.length <= SESSION_SIZE) return slice;
+  // Pad final short group with earlier reinforcement words from the same unit
+  const needed = Math.min(SESSION_SIZE, unit.items.length) - slice.length;
   const earlier = unit.items.slice(0, start);
   return [...slice, ...shuffle(earlier).slice(0, needed)];
 }
 
-export function getReinforcementPool(unit: Level1Unit, sessionIndex: number): Level1VocabItem[] {
-  const current = getSessionItems(unit, sessionIndex);
-  const currentIds = new Set(current.map((i) => i.id));
-  const others = unit.items.filter((i) => !currentIds.has(i.id));
-  return [...current, ...others.slice(0, 6)];
-}
-
-function pickDistinctTargets(pool: Level1VocabItem[], rounds = 5): Level1VocabItem[] {
-  const result: Level1VocabItem[] = [];
-  let bag = shuffle(pool);
-  while (result.length < rounds) {
-    if (bag.length === 0) {
-      bag = shuffle(pool);
-      // Avoid immediate repeat across bag boundary
-      if (result.length > 0 && bag.length > 1 && bag[0].id === result[result.length - 1].id) {
-        [bag[0], bag[1]] = [bag[1], bag[0]];
-      }
-    }
-    const next = bag.shift();
-    if (next) result.push(next);
-  }
-  return result;
+export function getCumulativeItemsThroughGroup(unit: Level1Unit, groupIndex: number): Level1VocabItem[] {
+  const end = Math.min(unit.items.length, (groupIndex + 1) * SESSION_SIZE);
+  return unit.items.slice(0, end);
 }
 
 function pickDistractors(pool: Level1VocabItem[], excludeId: string, count: number): Level1VocabItem[] {
@@ -61,17 +42,19 @@ export interface ChoiceRound {
   choices: Level1VocabItem[];
 }
 
+/**
+ * Stage 2: Listen and Find — ALWAYS 3 randomized options, covering all 5 words in the group.
+ */
 export function generateListenAndFindRounds(
   unit: Level1Unit,
   sessionIndex: number
 ): ChoiceRound[] {
   const focus = getSessionItems(unit, sessionIndex);
-  const pool = getReinforcementPool(unit, sessionIndex);
-  const targets = pickDistinctTargets(focus, 5);
+  const pool = unit.items.length >= 3 ? unit.items : focus;
+  const ordered = shuffle(focus);
 
-  return targets.map((target, idx) => {
-    const numChoices = Math.min(pool.length, getAdaptiveChoiceCount(unit.id, target.id, idx));
-    const distractors = pickDistractors(pool, target.id, numChoices - 1);
+  return ordered.map((target) => {
+    const distractors = pickDistractors(pool, target.id, Math.min(2, pool.length - 1));
     return {
       target,
       choices: shuffle([target, ...distractors]),
@@ -79,17 +62,80 @@ export function generateListenAndFindRounds(
   });
 }
 
-export function generateFixedChoiceRounds(
+export interface MatchBoardRound {
+  audioItems: Level1VocabItem[];
+  pictureItems: Level1VocabItem[];
+}
+
+/**
+ * Stage 3: Listen and Match — 4 audio cards ↔ 4 picture cards.
+ * Round 1: words 1–4.
+ * Round 2: guarantees word 5 is included alongside 3 reinforcement words from the group!
+ */
+export function generateListenAndMatchRounds(
   unit: Level1Unit,
-  sessionIndex: number,
-  choiceCount = 3
+  sessionIndex: number
+): MatchBoardRound[] {
+  const focus = getSessionItems(unit, sessionIndex);
+  if (focus.length <= 4) {
+    return [
+      {
+        audioItems: shuffle(focus),
+        pictureItems: shuffle(focus),
+      },
+    ];
+  }
+  const round1 = focus.slice(0, 4);
+  const fifth = focus[4];
+  const others = shuffle(focus.slice(0, 4)).slice(0, 3);
+  const round2 = [fifth, ...others];
+
+  return [
+    { audioItems: shuffle(round1), pictureItems: shuffle(round1) },
+    { audioItems: shuffle(round2), pictureItems: shuffle(round2) },
+  ];
+}
+
+export interface MemoryCard {
+  uid: string;
+  itemId: string;
+  kind: 'audio' | 'picture';
+  item: Level1VocabItem;
+}
+
+/**
+ * Stage 4: Flip Card Memory Game — 5 pairs (10 face-down cards: 5 audio + 5 picture).
+ */
+export function generateFlipMemoryDeck(
+  unit: Level1Unit,
+  sessionIndex: number
+): MemoryCard[] {
+  const focus = getSessionItems(unit, sessionIndex);
+  const deck: MemoryCard[] = [];
+  for (const item of focus) {
+    deck.push({ uid: `${item.id}-audio`, itemId: item.id, kind: 'audio', item });
+    deck.push({ uid: `${item.id}-pic`, itemId: item.id, kind: 'picture', item });
+  }
+  return shuffle(deck);
+}
+
+/**
+ * Stage 5: Cumulative Group Review (after every 2 groups).
+ * Prioritizes weak words (struggled/needs_review) so spaced repetition happens automatically.
+ */
+export function generateGroupReviewRounds(
+  unit: Level1Unit,
+  throughGroupIndex: number,
+  maxRounds = 6
 ): ChoiceRound[] {
-  const focus = getSessionItems(unit, sessionIndex);
-  const pool = getReinforcementPool(unit, sessionIndex);
-  const targets = pickDistinctTargets(focus, 5);
+  const pool = getCumulativeItemsThroughGroup(unit, throughGroupIndex);
+  const weakIds = new Set(getWeakItemIds(unit.id, pool.map((i) => i.id)));
+  const weakItems = pool.filter((i) => weakIds.has(i.id));
+  const restItems = shuffle(pool.filter((i) => !weakIds.has(i.id)));
+  const targets = [...shuffle(weakItems), ...restItems].slice(0, Math.min(maxRounds, pool.length));
 
   return targets.map((target) => {
-    const distractors = pickDistractors(pool, target.id, Math.min(choiceCount - 1, pool.length - 1));
+    const distractors = pickDistractors(pool, target.id, Math.min(2, pool.length - 1));
     return {
       target,
       choices: shuffle([target, ...distractors]),
@@ -97,163 +143,24 @@ export function generateFixedChoiceRounds(
   });
 }
 
-export interface MemoryRound {
-  sequence: Level1VocabItem[];
-  shuffled: Level1VocabItem[];
-  target: Level1VocabItem;
-}
-
-export function generateListenAndRememberRounds(
+/**
+ * Stage 6: Unit Completion Assessment (10-word cumulative mixed recognition check).
+ */
+export function generateUnitCompleteRounds(
   unit: Level1Unit,
-  sessionIndex: number
-): MemoryRound[] {
-  const focus = getSessionItems(unit, sessionIndex);
-  const pool = getReinforcementPool(unit, sessionIndex);
-  const targets = pickDistinctTargets(focus, 5);
-
-  return targets.map((target, idx) => {
-    const seqSize = idx <= 1 ? 2 : 3;
-    const others = pickDistractors(pool, target.id, seqSize - 1);
-    const sequence = shuffle([target, ...others]);
-    let shuffled = shuffle(sequence);
-    if (sequence.length > 1 && shuffled.every((x, i) => x.id === sequence[i].id)) {
-      shuffled = [...sequence.slice(1), sequence[0]];
-    }
-    return { sequence, shuffled, target };
-  });
-}
-
-export interface OddOneRound {
-  oddItem: Level1VocabItem;
-  choices: Level1VocabItem[];
-}
-
-export function generateOddOneRounds(
-  unit: Level1Unit,
-  sessionIndex: number,
-  allItems: Level1VocabItem[]
-): OddOneRound[] {
-  const pool = getReinforcementPool(unit, sessionIndex);
-  const outsidePool = allItems.filter(
-    (item) => item.collectionId !== unit.collectionId && item.category !== unit.id
-  );
-  const fallbackOutside = outsidePool.length >= 5
-    ? outsidePool
-    : allItems.filter((item) => item.category !== unit.id);
-
-  const oddTargets = pickDistinctTargets(fallbackOutside, 5);
-
-  return oddTargets.map((oddItem) => {
-    const sameCategory = shuffle(pool).slice(0, 3);
-    return {
-      oddItem,
-      choices: shuffle([...sameCategory, oddItem]),
-    };
-  });
-}
-
-export type NaturalSoundKind = 'dog' | 'cat' | 'bird' | 'cow' | 'duck' | 'frog' | 'bee' | 'sheep';
-
-export interface ChooseRound {
-  target: Level1VocabItem;
-  choices: Level1VocabItem[];
-  mode: 'sound' | 'clue';
-  soundKind?: NaturalSoundKind;
-  clueText?: string;
-}
-
-const SOUND_MAP: Record<string, NaturalSoundKind> = {
-  dog: 'dog',
-  puppy: 'dog',
-  cat: 'cat',
-  kitten: 'cat',
-  bird: 'bird',
-  parrot: 'bird',
-  sparrow: 'bird',
-  robin: 'bird',
-  owl: 'bird',
-  cow: 'cow',
-  calf: 'cow',
-  duck: 'duck',
-  duckling: 'duck',
-  frog: 'frog',
-  bee: 'bee',
-  bumblebee: 'bee',
-  sheep: 'sheep',
-  lamb: 'sheep',
-};
-
-const CLUE_OVERRIDES: Record<string, string> = {
-  apple: 'I am round, crunchy, and often red or green. What am I?',
-  banana: 'I am yellow and curved. Monkeys love to eat me. What am I?',
-  orange: 'I am round, juicy, and the same colour as my name. What am I?',
-  sun: 'I shine brightly in the sky during the day and keep Earth warm. What am I?',
-  moon: 'I glow gently in the night sky and change my shape. What am I?',
-  rain: 'I fall as water drops from clouds when it is wet outside. What am I?',
-  car: 'I have four wheels and take families on the road. What am I?',
-  ball: 'I am round and you can bounce, roll, or kick me. What am I?',
-  book: 'I have pages full of pictures and stories to read. What am I?',
-};
-
-function buildClueForItem(item: Level1VocabItem, unitTitle: string): string {
-  if (CLUE_OVERRIDES[item.id]) return CLUE_OVERRIDES[item.id];
-  const cleanUnit = unitTitle.toLowerCase();
-  return `Listen carefully. I am a ${item.name.toLowerCase()} from ${cleanUnit}. Can you choose my picture?`;
-}
-
-export function generateListenAndChooseRounds(
-  unit: Level1Unit,
-  sessionIndex: number
-): ChooseRound[] {
-  const focus = getSessionItems(unit, sessionIndex);
-  const pool = getReinforcementPool(unit, sessionIndex);
-  const targets = pickDistinctTargets(focus, 5);
+  maxRounds = 10
+): ChoiceRound[] {
+  const pool = unit.items;
+  const weakIds = new Set(getWeakItemIds(unit.id, pool.map((i) => i.id)));
+  const weakItems = pool.filter((i) => weakIds.has(i.id));
+  const restItems = shuffle(pool.filter((i) => !weakIds.has(i.id)));
+  const targets = [...shuffle(weakItems), ...restItems].slice(0, Math.min(maxRounds, pool.length));
 
   return targets.map((target) => {
-    const distractors = pickDistractors(pool, target.id, Math.min(3, pool.length - 1));
-    const choices = shuffle([target, ...distractors]);
-    const soundKind = SOUND_MAP[target.id];
-    if (soundKind) {
-      return {
-        target,
-        choices,
-        mode: 'sound',
-        soundKind,
-      };
-    }
+    const distractors = pickDistractors(pool, target.id, Math.min(2, pool.length - 1));
     return {
       target,
-      choices,
-      mode: 'clue',
-      clueText: buildClueForItem(target, unit.title),
-    };
-  });
-}
-
-export interface MissingPictureRound {
-  initialFour: Level1VocabItem[];
-  remainingThree: Level1VocabItem[];
-  missingItem: Level1VocabItem;
-  choices: Level1VocabItem[];
-}
-
-export function generateMissingPictureRounds(
-  unit: Level1Unit,
-  sessionIndex: number
-): MissingPictureRound[] {
-  const focus = getSessionItems(unit, sessionIndex);
-  const pool = getReinforcementPool(unit, sessionIndex);
-  const targets = pickDistinctTargets(focus, 5);
-
-  return targets.map((missingItem) => {
-    const others = pickDistractors(pool, missingItem.id, 3);
-    const initialFour = shuffle([missingItem, ...others]);
-    const remainingThree = shuffle(others);
-    return {
-      initialFour,
-      remainingThree,
-      missingItem,
-      choices: shuffle([missingItem, ...others]),
+      choices: shuffle([target, ...distractors]),
     };
   });
 }

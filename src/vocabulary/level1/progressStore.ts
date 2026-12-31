@@ -2,11 +2,31 @@ export type ActivityId =
   | 'listen-learn'
   | 'listen-find'
   | 'listen-match'
+  | 'flip-memory'
+  | 'group-review'
+  | 'unit-complete'
+  // Legacy IDs kept for backwards compatibility with older saved progress
   | 'listen-remember'
   | 'odd-one-out'
   | 'listen-choose'
   | 'missing-picture'
   | 'listen-pop';
+
+export type CoreStageId = 'listen-learn' | 'listen-find' | 'listen-match' | 'flip-memory';
+
+export type StageMasteryStatus = 'pending' | 'mastered' | 'needs_review';
+
+export interface WordMasteryRecord {
+  listenFind: StageMasteryStatus;
+  listenMatch: StageMasteryStatus;
+  flipMemory: StageMasteryStatus;
+}
+
+export interface GroupProgressRecord {
+  completedStages: CoreStageId[];
+  stars: number;
+  completed: boolean;
+}
 
 export interface ActivityMeta {
   id: ActivityId;
@@ -16,15 +36,17 @@ export interface ActivityMeta {
   color: string;
 }
 
-export const LEVEL1_ACTIVITIES: ActivityMeta[] = [
+export const CORE_GROUP_STAGES: ActivityMeta[] = [
   { id: 'listen-learn', order: 1, title: 'Listen and Learn', shortLabel: 'Learn', color: '#FFD978' },
   { id: 'listen-find', order: 2, title: 'Listen and Find', shortLabel: 'Find', color: '#B9DDF0' },
   { id: 'listen-match', order: 3, title: 'Listen and Match', shortLabel: 'Match', color: '#B9DED1' },
-  { id: 'listen-remember', order: 4, title: 'Listen and Remember', shortLabel: 'Remember', color: '#D9CBEF' },
-  { id: 'odd-one-out', order: 5, title: 'Find the Odd One', shortLabel: 'Odd One', color: '#F28B55' },
-  { id: 'listen-choose', order: 6, title: 'Listen and Choose', shortLabel: 'Choose', color: '#76BDB5' },
-  { id: 'missing-picture', order: 7, title: 'Missing Picture', shortLabel: 'Missing', color: '#E98779' },
-  { id: 'listen-pop', order: 8, title: 'Listen and Pop', shortLabel: 'Pop', color: '#A9C9A5' },
+  { id: 'flip-memory', order: 4, title: 'Flip Card Memory', shortLabel: 'Memory', color: '#D9CBEF' },
+];
+
+export const LEVEL1_ACTIVITIES: ActivityMeta[] = [
+  ...CORE_GROUP_STAGES,
+  { id: 'group-review', order: 5, title: 'Group Review', shortLabel: 'Review', color: '#F28B55' },
+  { id: 'unit-complete', order: 6, title: 'Unit Challenge', shortLabel: 'Finish', color: '#A9C9A5' },
 ];
 
 export interface UnitProgress {
@@ -37,12 +59,15 @@ export interface UnitProgress {
   retries: number;
   timeSpentSeconds: number;
   itemStruggleCounts: Record<string, number>;
+  wordMastery: Record<string, WordMasteryRecord>;
+  groupProgress: Record<number, GroupProgressRecord>;
+  completedReviews: number[]; // group index after which cumulative review was completed
   completed: boolean;
   updatedAt: string;
 }
 
 export interface Level1ProgressState {
-  version: 1;
+  version: 2;
   units: Record<string, UnitProgress>;
 }
 
@@ -59,19 +84,47 @@ function createEmptyUnitProgress(unitId: string): UnitProgress {
     retries: 0,
     timeSpentSeconds: 0,
     itemStruggleCounts: {},
+    wordMastery: {},
+    groupProgress: {},
+    completedReviews: [],
     completed: false,
     updatedAt: new Date().toISOString(),
   };
 }
 
+function normalizeUnit(unitId: string, raw?: Partial<UnitProgress>): UnitProgress {
+  const base = createEmptyUnitProgress(unitId);
+  if (!raw) return base;
+  return {
+    ...base,
+    ...raw,
+    learnedItemIds: Array.isArray(raw.learnedItemIds) ? raw.learnedItemIds : [],
+    completedActivityIds: Array.isArray(raw.completedActivityIds) ? raw.completedActivityIds : [],
+    itemStruggleCounts: raw.itemStruggleCounts ?? {},
+    wordMastery: raw.wordMastery ?? {},
+    groupProgress: raw.groupProgress ?? {},
+    completedReviews: Array.isArray(raw.completedReviews) ? raw.completedReviews : [],
+  };
+}
+
+function emptyWordMastery(): WordMasteryRecord {
+  return { listenFind: 'pending', listenMatch: 'pending', flipMemory: 'pending' };
+}
+
 export function loadLevel1Progress(): Level1ProgressState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { version: 1, units: {} };
-    const parsed = JSON.parse(raw) as Level1ProgressState;
-    return parsed?.units ? parsed : { version: 1, units: {} };
+    if (!raw) return { version: 2, units: {} };
+    const parsed = JSON.parse(raw) as Partial<Level1ProgressState>;
+    const units: Record<string, UnitProgress> = {};
+    if (parsed?.units) {
+      for (const [k, v] of Object.entries(parsed.units)) {
+        units[k] = normalizeUnit(k, v);
+      }
+    }
+    return { version: 2, units };
   } catch {
-    return { version: 1, units: {} };
+    return { version: 2, units: {} };
   }
 }
 
@@ -88,11 +141,61 @@ export function getUnitProgress(unitId: string): UnitProgress {
   return state.units[unitId] ?? createEmptyUnitProgress(unitId);
 }
 
+export function getWordMastery(unitId: string, itemId: string): WordMasteryRecord {
+  const u = getUnitProgress(unitId);
+  return u.wordMastery[itemId] ?? emptyWordMastery();
+}
+
+export function isWordMastered(unitId: string, itemId: string): boolean {
+  const m = getWordMastery(unitId, itemId);
+  return m.listenFind === 'mastered' && m.listenMatch === 'mastered' && m.flipMemory === 'mastered';
+}
+
+export function getMasteredItemIds(unitId: string, itemIds: string[]): string[] {
+  const u = getUnitProgress(unitId);
+  return itemIds.filter((id) => {
+    const m = u.wordMastery[id];
+    return Boolean(m && m.listenFind === 'mastered' && m.listenMatch === 'mastered' && m.flipMemory === 'mastered');
+  });
+}
+
+export function getWeakItemIds(unitId: string, candidateIds: string[]): string[] {
+  const u = getUnitProgress(unitId);
+  return candidateIds
+    .filter((id) => {
+      const m = u.wordMastery[id];
+      const struggles = u.itemStruggleCounts[id] ?? 0;
+      return (
+        struggles > 0 ||
+        m?.listenFind === 'needs_review' ||
+        m?.listenMatch === 'needs_review' ||
+        m?.flipMemory === 'needs_review'
+      );
+    })
+    .sort((a, b) => (u.itemStruggleCounts[b] ?? 0) - (u.itemStruggleCounts[a] ?? 0));
+}
+
 export function markItemsLearned(unitId: string, itemIds: string[]): UnitProgress {
   const state = loadLevel1Progress();
-  const unit = state.units[unitId] ?? createEmptyUnitProgress(unitId);
-  const set = new Set([...unit.learnedItemIds, ...itemIds]);
-  unit.learnedItemIds = [...set];
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  unit.learnedItemIds = [...new Set([...unit.learnedItemIds, ...itemIds])];
+  unit.updatedAt = new Date().toISOString();
+  state.units[unitId] = unit;
+  saveLevel1Progress(state);
+  return unit;
+}
+
+export function recordWordStageResult(
+  unitId: string,
+  itemId: string,
+  stage: 'listenFind' | 'listenMatch' | 'flipMemory',
+  cleanOnFirstTry: boolean
+): UnitProgress {
+  const state = loadLevel1Progress();
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  const rec = unit.wordMastery[itemId] ?? emptyWordMastery();
+  rec[stage] = cleanOnFirstTry ? 'mastered' : 'needs_review';
+  unit.wordMastery[itemId] = rec;
   unit.updatedAt = new Date().toISOString();
   state.units[unitId] = unit;
   saveLevel1Progress(state);
@@ -101,7 +204,7 @@ export function markItemsLearned(unitId: string, itemIds: string[]): UnitProgres
 
 export function recordAttempt(unitId: string, itemId: string, isCorrect: boolean, isRetry = false): UnitProgress {
   const state = loadLevel1Progress();
-  const unit = state.units[unitId] ?? createEmptyUnitProgress(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   if (isCorrect) {
     unit.correctAnswers += 1;
     if ((unit.itemStruggleCounts[itemId] ?? 0) > 0) {
@@ -118,13 +221,61 @@ export function recordAttempt(unitId: string, itemId: string, isCorrect: boolean
   return unit;
 }
 
+export function markGroupStageCompleted(
+  unitId: string,
+  groupIndex: number,
+  stage: CoreStageId,
+  itemIdsInGroup: string[]
+): UnitProgress {
+  const state = loadLevel1Progress();
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  const gp = unit.groupProgress[groupIndex] ?? { completedStages: [], stars: 0, completed: false };
+  if (!gp.completedStages.includes(stage)) {
+    gp.completedStages = [...gp.completedStages, stage];
+  }
+  if (gp.completedStages.length >= CORE_GROUP_STAGES.length) {
+    gp.completed = true;
+    const cleanCount = itemIdsInGroup.filter((id) => {
+      const m = unit.wordMastery[id];
+      return m && m.listenFind === 'mastered' && m.listenMatch === 'mastered' && m.flipMemory === 'mastered';
+    }).length;
+    const ratio = itemIdsInGroup.length > 0 ? cleanCount / itemIdsInGroup.length : 1;
+    gp.stars = Math.max(gp.stars, ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1);
+  }
+  unit.groupProgress[groupIndex] = gp;
+  if (!unit.completedActivityIds.includes(stage)) {
+    unit.completedActivityIds.push(stage);
+  }
+  unit.updatedAt = new Date().toISOString();
+  state.units[unitId] = unit;
+  saveLevel1Progress(state);
+  return unit;
+}
+
+export function markReviewCompleted(unitId: string, afterGroupIndex: number): UnitProgress {
+  const state = loadLevel1Progress();
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  if (!unit.completedReviews.includes(afterGroupIndex)) {
+    unit.completedReviews = [...unit.completedReviews, afterGroupIndex];
+  }
+  if (!unit.completedActivityIds.includes('group-review')) {
+    unit.completedActivityIds.push('group-review');
+  }
+  unit.updatedAt = new Date().toISOString();
+  state.units[unitId] = unit;
+  saveLevel1Progress(state);
+  return unit;
+}
+
 export function markActivityCompleted(unitId: string, activityId: ActivityId): UnitProgress {
   const state = loadLevel1Progress();
-  const unit = state.units[unitId] ?? createEmptyUnitProgress(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   if (!unit.completedActivityIds.includes(activityId)) {
     unit.completedActivityIds.push(activityId);
   }
-  unit.completed = unit.completedActivityIds.length >= LEVEL1_ACTIVITIES.length;
+  if (activityId === 'unit-complete') {
+    unit.completed = true;
+  }
   unit.updatedAt = new Date().toISOString();
   state.units[unitId] = unit;
   saveLevel1Progress(state);
@@ -133,7 +284,7 @@ export function markActivityCompleted(unitId: string, activityId: ActivityId): U
 
 export function setUnitSessionIndex(unitId: string, sessionIndex: number): UnitProgress {
   const state = loadLevel1Progress();
-  const unit = state.units[unitId] ?? createEmptyUnitProgress(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   unit.currentSessionIndex = Math.max(0, sessionIndex);
   unit.updatedAt = new Date().toISOString();
   state.units[unitId] = unit;
@@ -144,7 +295,7 @@ export function setUnitSessionIndex(unitId: string, sessionIndex: number): UnitP
 export function addTimeSpent(unitId: string, seconds: number) {
   if (seconds <= 0) return;
   const state = loadLevel1Progress();
-  const unit = state.units[unitId] ?? createEmptyUnitProgress(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   unit.timeSpentSeconds += Math.round(seconds);
   unit.updatedAt = new Date().toISOString();
   state.units[unitId] = unit;
@@ -152,19 +303,10 @@ export function addTimeSpent(unitId: string, seconds: number) {
 }
 
 /**
- * Section 10: Adaptive Difficulty
- * Beginning (round 0-1): 2 choices
- * Developing (round 2-3): 3 choices
- * Confident (round 4): 4 choices
- * If the child repeatedly struggles with the target item, reduces choices to 2.
+ * Adaptive choice count helper (always returns 3 for our 3-column desktop grid).
  */
-export function getAdaptiveChoiceCount(unitId: string, targetItemId: string, roundIndex: number): number {
-  const unit = getUnitProgress(unitId);
-  const struggles = unit.itemStruggleCounts[targetItemId] ?? 0;
-  if (struggles >= 2) return 2;
-  if (roundIndex <= 1) return 2;
-  if (roundIndex <= 3) return 3;
-  return 4;
+export function getAdaptiveChoiceCount(_unitId: string, _targetItemId: string, _roundIndex: number): number {
+  return 3;
 }
 
 export function resetAllLevel1Progress() {

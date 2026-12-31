@@ -1,24 +1,40 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Sparkles, Star, Volume2, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Play,
+  RotateCcw,
+  Sparkles,
+  Star,
+  Volume2,
+  X,
+} from 'lucide-react';
 import type { Level1Unit, Level1VocabItem } from '../../../data/level1Vocabulary';
-import { LEVEL1_ALL_ITEMS } from '../../../data/level1Vocabulary';
 import { audioManager } from '../audioManager';
 import {
   addTimeSpent,
-  LEVEL1_ACTIVITIES,
+  CORE_GROUP_STAGES,
+  getUnitProgress,
   markActivityCompleted,
+  markGroupStageCompleted,
   markItemsLearned,
+  markReviewCompleted,
   recordAttempt,
+  recordWordStageResult,
+  setUnitSessionIndex,
   type ActivityId,
+  type CoreStageId,
 } from '../progressStore';
 import {
-  generateFixedChoiceRounds,
-  generateListenAndChooseRounds,
+  generateFlipMemoryDeck,
+  generateGroupReviewRounds,
   generateListenAndFindRounds,
-  generateListenAndRememberRounds,
-  generateMissingPictureRounds,
-  generateOddOneRounds,
+  generateListenAndMatchRounds,
+  generateUnitCompleteRounds,
   getSessionItems,
+  getTotalSessions,
+  type MemoryCard,
 } from '../questionEngine';
 import { AudioControlsBar } from './AudioControlsBar';
 import { ConfettiBurst } from './ConfettiBurst';
@@ -43,33 +59,33 @@ export function ActivityRunner({
   const [successId, setSuccessId] = useState<string | null>(null);
   const [wrongId, setWrongId] = useState<string | null>(null);
   const [retriedRound, setRetriedRound] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(audioManager.isPlaying());
   const [finished, setFinished] = useState(false);
+  const [missedIdsThisActivity, setMissedIdsThisActivity] = useState<string[]>([]);
 
-  // Sub-phases for Memory (04) and Missing Picture (07)
-  const [memoryPhase, setMemoryPhase] = useState<'listen' | 'hide' | 'ask'>('listen');
-  const [missingPhase, setMissingPhase] = useState<'observe' | 'hide' | 'ask'>('observe');
+  // Stage 3: Listen & Match (4 audio cards ↔ 4 picture cards)
+  const [selectedAudioId, setSelectedAudioId] = useState<string | null>(null);
+  const [matchedIds, setMatchedIds] = useState<string[]>([]);
+  const [matchWrongPicId, setMatchWrongPicId] = useState<string | null>(null);
+  const [dragAudioId, setDragAudioId] = useState<string | null>(null);
 
-  // Drag state for Listen and Match (03)
-  const [dragItemId, setDragItemId] = useState<string | null>(null);
-  const [dropHot, setDropHot] = useState(false);
-  const [matchedItem, setMatchedItem] = useState<Level1VocabItem | null>(null);
-  const dropZoneRef = useRef<HTMLDivElement | null>(null);
+  // Stage 4: Flip Card Memory Game (5 pairs = 10 face-down cards)
+  const [flippedUids, setFlippedUids] = useState<string[]>([]);
+  const [matchedItemIds, setMatchedItemIds] = useState<string[]>([]);
+  const [memoryLocked, setMemoryLocked] = useState(false);
+  const [memoryMissedItemIds, setMemoryMissedItemIds] = useState<string[]>([]);
 
   const startTimeRef = useRef<number>(Date.now());
+  const totalGroups = getTotalSessions(unit);
 
   useEffect(() => {
-    const unsub = audioManager.subscribe(setIsPlaying);
     startTimeRef.current = Date.now();
     return () => {
-      unsub();
       audioManager.stop();
       const elapsedSec = Math.round((Date.now() - startTimeRef.current) / 1000);
       addTimeSpent(unit.id, elapsedSec);
     };
-  }, [unit.id, activityId]);
+  }, [unit.id, activityId, sessionIndex]);
 
-  // Reset per-activity state when activityId or sessionIndex changes
   useEffect(() => {
     setRoundIdx(0);
     setCelebrate(false);
@@ -77,240 +93,154 @@ export function ActivityRunner({
     setWrongId(null);
     setRetriedRound(false);
     setFinished(false);
-    setMatchedItem(null);
+    setMissedIdsThisActivity([]);
+    setSelectedAudioId(null);
+    setMatchedIds([]);
+    setMatchWrongPicId(null);
+    setDragAudioId(null);
+    setFlippedUids([]);
+    setMatchedItemIds([]);
+    setMemoryLocked(false);
+    setMemoryMissedItemIds([]);
   }, [activityId, sessionIndex, unit.id]);
 
-  // Data rounds per activity
-  const learnItems = useMemo(
-    () => getSessionItems(unit, sessionIndex),
-    [unit, sessionIndex]
-  );
+  // Group words (5 words per group)
+  const groupItems = useMemo(() => getSessionItems(unit, sessionIndex), [unit, sessionIndex]);
 
+  // Round data per stage
   const findRounds = useMemo(
-    () => (activityId === 'listen-find' ? generateListenAndFindRounds(unit, sessionIndex) : []),
+    () =>
+      activityId === 'listen-find'
+        ? generateListenAndFindRounds(unit, sessionIndex)
+        : activityId === 'group-review'
+        ? generateGroupReviewRounds(unit, sessionIndex, 6)
+        : activityId === 'unit-complete'
+        ? generateUnitCompleteRounds(unit, 10)
+        : [],
     [activityId, unit, sessionIndex]
   );
 
   const matchRounds = useMemo(
-    () => (activityId === 'listen-match' ? generateFixedChoiceRounds(unit, sessionIndex, 3) : []),
+    () => (activityId === 'listen-match' ? generateListenAndMatchRounds(unit, sessionIndex) : []),
     [activityId, unit, sessionIndex]
   );
 
-  const rememberRounds = useMemo(
-    () => (activityId === 'listen-remember' ? generateListenAndRememberRounds(unit, sessionIndex) : []),
+  const memoryDeck = useMemo(
+    () => (activityId === 'flip-memory' ? generateFlipMemoryDeck(unit, sessionIndex) : []),
     [activityId, unit, sessionIndex]
   );
 
-  const oddRounds = useMemo(
-    () => (activityId === 'odd-one-out' ? generateOddOneRounds(unit, sessionIndex, LEVEL1_ALL_ITEMS) : []),
-    [activityId, unit, sessionIndex]
-  );
+  const isQuizStage =
+    activityId === 'listen-find' || activityId === 'group-review' || activityId === 'unit-complete';
 
-  const chooseRounds = useMemo(
-    () => (activityId === 'listen-choose' ? generateListenAndChooseRounds(unit, sessionIndex) : []),
-    [activityId, unit, sessionIndex]
-  );
-
-  const missingRounds = useMemo(
-    () => (activityId === 'missing-picture' ? generateMissingPictureRounds(unit, sessionIndex) : []),
-    [activityId, unit, sessionIndex]
-  );
-
-  const popRounds = useMemo(
-    () => (activityId === 'listen-pop' ? generateFixedChoiceRounds(unit, sessionIndex, 4) : []),
-    [activityId, unit, sessionIndex]
-  );
-
-  const totalRounds =
+  const totalSteps =
     activityId === 'listen-learn'
-      ? learnItems.length
-      : 5;
+      ? groupItems.length
+      : isQuizStage
+      ? findRounds.length
+      : activityId === 'listen-match'
+      ? matchRounds.length
+      : activityId === 'flip-memory'
+      ? groupItems.length
+      : 1;
 
-  // Preload upcoming audio
+  const progressCurrent =
+    activityId === 'flip-memory' ? matchedItemIds.length : roundIdx + 1;
+
   useEffect(() => {
-    const urls = unit.items.slice(0, 12).map((i) => i.audio);
-    audioManager.preload(urls);
-  }, [unit]);
+    audioManager.preload(groupItems.map((i) => i.audio));
+  }, [groupItems]);
 
-  // Auto-play instruction for current round
   const playCurrentPrompt = useCallback(async () => {
     if (finished) return;
-
     if (activityId === 'listen-learn') {
-      const item = learnItems[roundIdx];
+      const item = groupItems[roundIdx];
       if (!item) return;
       await audioManager.playWord(item.audio, item.name);
-      await new Promise((r) => window.setTimeout(r, 380));
+      await new Promise((r) => window.setTimeout(r, 340));
       await audioManager.playPromptAndWord('say', item.audio, item.name);
-    } else if (activityId === 'listen-find') {
+    } else if (isQuizStage) {
       const r = findRounds[roundIdx];
       if (r) await audioManager.playPromptAndWord('find', r.target.audio, r.target.name);
-    } else if (activityId === 'listen-match') {
-      const r = matchRounds[roundIdx];
-      if (r) await audioManager.playPromptAndWord('match', r.target.audio, r.target.name);
-    } else if (activityId === 'listen-remember') {
-      const r = rememberRounds[roundIdx];
-      if (!r) return;
-      if (memoryPhase === 'ask') {
-        await audioManager.playPromptAndWord('where_is', r.target.audio, r.target.name);
-      }
-    } else if (activityId === 'odd-one-out') {
-      await audioManager.playPrompt('odd_one', 'Which one does not belong?');
-    } else if (activityId === 'listen-choose') {
-      const r = chooseRounds[roundIdx];
-      if (!r) return;
-      if (r.mode === 'sound' && r.soundKind) {
-        await audioManager.playNaturalSound(r.soundKind);
-      } else if (r.clueText) {
-        await audioManager.playClue(r.clueText);
-      }
-    } else if (activityId === 'missing-picture') {
-      if (missingPhase === 'ask') {
-        await audioManager.playPrompt('missing', 'Which picture is missing?');
-      }
-    } else if (activityId === 'listen-pop') {
-      const r = popRounds[roundIdx];
-      if (r) await audioManager.playPromptAndWord('pop', r.target.audio, r.target.name);
     }
-  }, [
-    finished,
-    activityId,
-    roundIdx,
-    learnItems,
-    findRounds,
-    matchRounds,
-    rememberRounds,
-    memoryPhase,
-    chooseRounds,
-    missingPhase,
-    popRounds,
-  ]);
+  }, [finished, activityId, groupItems, roundIdx, isQuizStage, findRounds]);
 
-  // Sequence orchestration for Activity 04 (Listen and Remember)
+  // Auto-play prompt on stage/round change for Learn & Find/Review/Challenge
   useEffect(() => {
-    if (activityId !== 'listen-remember' || finished) return;
-    const r = rememberRounds[roundIdx];
-    if (!r) return;
-
-    let cancelled = false;
-    setMemoryPhase('listen');
-
-    (async () => {
-      await audioManager.playWordSequence(r.sequence, 420);
-      if (cancelled) return;
-      setMemoryPhase('hide');
-      await new Promise((res) => window.setTimeout(res, 700));
-      if (cancelled) return;
-      setMemoryPhase('ask');
-      await audioManager.playPromptAndWord('where_is', r.target.audio, r.target.name);
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [activityId, roundIdx, rememberRounds, finished]);
-
-  // Sequence orchestration for Activity 07 (Missing Picture)
-  useEffect(() => {
-    if (activityId !== 'missing-picture' || finished) return;
-    const r = missingRounds[roundIdx];
-    if (!r) return;
-
-    let cancelled = false;
-    setMissingPhase('observe');
-
-    const t1 = window.setTimeout(() => {
-      if (cancelled) return;
-      setMissingPhase('hide');
-      window.setTimeout(() => {
-        if (cancelled) return;
-        setMissingPhase('ask');
-        audioManager.playPrompt('missing', 'Which picture is missing?');
-      }, 650);
-    }, 2200);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(t1);
-    };
-  }, [activityId, roundIdx, missingRounds, finished]);
-
-  // Auto-play prompt for standard rounds
-  useEffect(() => {
-    if (
-      activityId === 'listen-remember' ||
-      activityId === 'missing-picture' ||
-      finished
-    ) {
-      return;
-    }
-    const timer = window.setTimeout(() => {
+    if (finished || activityId === 'listen-match' || activityId === 'flip-memory') return;
+    const t = window.setTimeout(() => {
       playCurrentPrompt();
-    }, 220);
-    return () => window.clearTimeout(timer);
+    }, 240);
+    return () => window.clearTimeout(t);
   }, [activityId, roundIdx, finished, playCurrentPrompt]);
 
   const finishActivity = useCallback(() => {
-    markActivityCompleted(unit.id, activityId);
+    const groupIds = groupItems.map((i) => i.id);
     if (activityId === 'listen-learn') {
-      markItemsLearned(
-        unit.id,
-        learnItems.map((i) => i.id)
-      );
+      markItemsLearned(unit.id, groupIds);
+      markGroupStageCompleted(unit.id, sessionIndex, 'listen-learn', groupIds);
+    } else if (activityId === 'listen-find') {
+      markGroupStageCompleted(unit.id, sessionIndex, 'listen-find', groupIds);
+    } else if (activityId === 'listen-match') {
+      markGroupStageCompleted(unit.id, sessionIndex, 'listen-match', groupIds);
+    } else if (activityId === 'flip-memory') {
+      markGroupStageCompleted(unit.id, sessionIndex, 'flip-memory', groupIds);
+    } else if (activityId === 'group-review') {
+      markReviewCompleted(unit.id, sessionIndex);
+    } else if (activityId === 'unit-complete') {
+      markActivityCompleted(unit.id, 'unit-complete');
     }
     audioManager.playFeedback('complete');
     setCelebrate(true);
     setFinished(true);
-  }, [unit.id, activityId, learnItems]);
+  }, [activityId, groupItems, unit.id, sessionIndex]);
 
-  const goPrevRound = useCallback(() => {
-    setSuccessId(null);
-    setWrongId(null);
-    setMatchedItem(null);
-    setRetriedRound(false);
-    setCelebrate(false);
+  const goPrevLearn = useCallback(() => {
     setRoundIdx((prev) => Math.max(0, prev - 1));
   }, []);
 
-  const advanceRound = useCallback(() => {
+  const advanceStep = useCallback(() => {
     setSuccessId(null);
     setWrongId(null);
-    setMatchedItem(null);
     setRetriedRound(false);
     setCelebrate(false);
-    if (roundIdx + 1 >= totalRounds) {
+    if (roundIdx + 1 >= totalSteps) {
       finishActivity();
     } else {
       setRoundIdx((prev) => prev + 1);
     }
-  }, [roundIdx, totalRounds, finishActivity]);
+  }, [roundIdx, totalSteps, finishActivity]);
 
-  // Keyboard navigation (Left/Right arrows) for Listen & Learn vocabulary cards
+  // Keyboard navigation for Stage 1: Listen and Learn
   useEffect(() => {
     if (activityId !== 'listen-learn' || finished) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft' && roundIdx > 0) goPrevRound();
-      else if (e.key === 'ArrowRight') advanceRound();
+      if (e.key === 'ArrowLeft' && roundIdx > 0) goPrevLearn();
+      else if (e.key === 'ArrowRight') advanceStep();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activityId, finished, roundIdx, goPrevRound, advanceRound]);
+  }, [activityId, finished, roundIdx, goPrevLearn, advanceStep]);
 
-  const handleAnswer = (chosen: Level1VocabItem, expectedId: string) => {
-    if (successId || isPlaying) return;
-
+  // Multiple-choice answer handler (Stage 2, Stage 5 Review, Stage 6 Unit Finish)
+  const handleQuizAnswer = (chosen: Level1VocabItem, expectedId: string) => {
+    if (successId) return;
     if (chosen.id === expectedId) {
       recordAttempt(unit.id, expectedId, true, retriedRound);
       markItemsLearned(unit.id, [expectedId]);
+      if (activityId === 'listen-find' || activityId === 'group-review' || activityId === 'unit-complete') {
+        recordWordStageResult(unit.id, expectedId, 'listenFind', !retriedRound);
+      }
       setSuccessId(chosen.id);
       setCelebrate(true);
-      audioManager.playFeedback(activityId === 'listen-pop' ? 'pop' : 'correct');
+      audioManager.playFeedback('correct');
       window.setTimeout(() => {
-        advanceRound();
-      }, 1150);
+        advanceStep();
+      }, 1050);
     } else {
       recordAttempt(unit.id, expectedId, false, true);
       setRetriedRound(true);
+      setMissedIdsThisActivity((prev) => (prev.includes(expectedId) ? prev : [...prev, expectedId]));
       setWrongId(chosen.id);
       audioManager.playFeedback('wrong');
       window.setTimeout(() => {
@@ -319,71 +249,240 @@ export function ActivityRunner({
     }
   };
 
-  const handleDropMatch = (item: Level1VocabItem, targetId: string) => {
-    if (successId || isPlaying) return;
-    if (item.id === targetId) {
-      setMatchedItem(item);
-      handleAnswer(item, targetId);
+  // Stage 3: Listen and Match handler
+  const handleMatchAttempt = (audioId: string, pictureItem: Level1VocabItem) => {
+    if (matchedIds.includes(pictureItem.id)) return;
+    if (audioId === pictureItem.id) {
+      const clean = !missedIdsThisActivity.includes(pictureItem.id);
+      recordAttempt(unit.id, pictureItem.id, true, !clean);
+      recordWordStageResult(unit.id, pictureItem.id, 'listenMatch', clean);
+      const nextMatched = [...matchedIds, pictureItem.id];
+      setMatchedIds(nextMatched);
+      setSelectedAudioId(null);
+      setDragAudioId(null);
+      audioManager.playFeedback('correct');
+
+      const board = matchRounds[roundIdx];
+      if (board && nextMatched.length >= board.pictureItems.length) {
+        setCelebrate(true);
+        window.setTimeout(() => {
+          setMatchedIds([]);
+          setSelectedAudioId(null);
+          setCelebrate(false);
+          if (roundIdx + 1 >= matchRounds.length) {
+            finishActivity();
+          } else {
+            setRoundIdx((r) => r + 1);
+          }
+        }, 900);
+      }
     } else {
-      handleAnswer(item, targetId);
+      recordAttempt(unit.id, audioId, false, true);
+      setMissedIdsThisActivity((prev) => (prev.includes(audioId) ? prev : [...prev, audioId]));
+      setMatchWrongPicId(pictureItem.id);
+      audioManager.playFeedback('wrong');
+      window.setTimeout(() => setMatchWrongPicId(null), 550);
     }
   };
 
-  // Pointer drag support for touchscreens in Activity 03
-  const handlePointerUp = (item: Level1VocabItem, targetId: string, clientX: number, clientY: number) => {
-    setDragItemId(null);
-    setDropHot(false);
-    const dz = dropZoneRef.current;
-    if (!dz) return;
-    const rect = dz.getBoundingClientRect();
-    if (
-      clientX >= rect.left - 20 &&
-      clientX <= rect.right + 20 &&
-      clientY >= rect.top - 20 &&
-      clientY <= rect.bottom + 20
-    ) {
-      handleDropMatch(item, targetId);
+  // Stage 4: Flip Card Memory handler
+  const handleFlipCard = (card: MemoryCard) => {
+    if (memoryLocked) return;
+    if (matchedItemIds.includes(card.itemId)) return;
+    if (flippedUids.includes(card.uid)) {
+      if (card.kind === 'audio') {
+        audioManager.playWord(card.item.audio, card.item.name);
+      }
+      return;
+    }
+
+    if (card.kind === 'audio') {
+      audioManager.playWord(card.item.audio, card.item.name);
+    }
+
+    const nextFlipped = [...flippedUids, card.uid];
+    setFlippedUids(nextFlipped);
+
+    if (nextFlipped.length === 2) {
+      setMemoryLocked(true);
+      const c1 = memoryDeck.find((c) => c.uid === nextFlipped[0]);
+      const c2 = memoryDeck.find((c) => c.uid === nextFlipped[1]);
+      if (c1 && c2 && c1.itemId === c2.itemId && c1.kind !== c2.kind) {
+        const clean = !memoryMissedItemIds.includes(c1.itemId);
+        recordAttempt(unit.id, c1.itemId, true, !clean);
+        recordWordStageResult(unit.id, c1.itemId, 'flipMemory', clean);
+        const nextMatched = [...matchedItemIds, c1.itemId];
+        setMatchedItemIds(nextMatched);
+        setCelebrate(true);
+        audioManager.playFeedback('correct');
+        window.setTimeout(() => {
+          setFlippedUids([]);
+          setMemoryLocked(false);
+          setCelebrate(false);
+          if (nextMatched.length >= groupItems.length) {
+            finishActivity();
+          }
+        }, 750);
+      } else {
+        if (c1) setMemoryMissedItemIds((p) => (p.includes(c1.itemId) ? p : [...p, c1.itemId]));
+        if (c2) setMemoryMissedItemIds((p) => (p.includes(c2.itemId) ? p : [...p, c2.itemId]));
+        audioManager.playFeedback('wrong');
+        window.setTimeout(() => {
+          setFlippedUids([]);
+          setMemoryLocked(false);
+        }, 900);
+      }
     }
   };
 
-  const nextActivityMeta = useMemo(() => {
-    const idx = LEVEL1_ACTIVITIES.findIndex((a) => a.id === activityId);
-    return idx >= 0 && idx + 1 < LEVEL1_ACTIVITIES.length
-      ? LEVEL1_ACTIVITIES[idx + 1]
+  // Next stage inside the 4-stage journey
+  const nextCoreStage: CoreStageId | undefined = useMemo(() => {
+    const i = CORE_GROUP_STAGES.findIndex((s) => s.id === activityId);
+    return i >= 0 && i + 1 < CORE_GROUP_STAGES.length
+      ? (CORE_GROUP_STAGES[i + 1].id as CoreStageId)
       : undefined;
   }, [activityId]);
 
+  const meadowStyle = { backgroundImage: "url('/assets/vocabulary/bg-meadow.webp')" };
+
+  // Completion Screen (including full Group Completion Celebration after Stage 4!)
   if (finished) {
+    const prog = getUnitProgress(unit.id);
+    const gp = prog.groupProgress[sessionIndex];
+    const isGroupComplete = activityId === 'flip-memory';
+    const weakInGroup = groupItems.filter((item) => {
+      const m = prog.wordMastery[item.id];
+      return (
+        m?.listenFind === 'needs_review' ||
+        m?.listenMatch === 'needs_review' ||
+        m?.flipMemory === 'needs_review'
+      );
+    });
+    const hasNextGroup = sessionIndex + 1 < totalGroups;
+    const shouldOfferReview = isGroupComplete && (sessionIndex + 1) % 2 === 0;
+
     return (
-      <div className="relative flex min-h-[75vh] flex-col items-center justify-center px-4 py-10 text-center">
+      <div
+        className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-cover bg-center bg-no-repeat px-4 py-10 text-center"
+        style={meadowStyle}
+      >
         <ConfettiBurst active={true} />
-        <div className="storybook-shadow w-full max-w-md rounded-[32px] border-2 border-[#FFD978] bg-[#FFF4DB] p-8">
-          <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-[#FFF9EF] border-2 border-[#FFD978] shadow-sm">
-            <Sparkles className="h-12 w-12 text-[#F28B55]" />
+        <div className="storybook-shadow relative z-10 w-full max-w-lg rounded-[36px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-6 sm:p-8">
+          <div className="mb-3 flex justify-center gap-2">
+            {[0, 1, 2].map((s) => (
+              <Star
+                key={s}
+                className={`h-10 w-10 ${
+                  s < (gp?.stars ?? 3)
+                    ? 'fill-[#FFC629] text-[#E0A800]'
+                    : 'text-[#CBD5E1]'
+                }`}
+              />
+            ))}
           </div>
-          <img
-            src={unit.coverImage}
-            alt=""
-            className="mx-auto mb-6 h-32 w-32 rounded-2xl bg-white object-contain p-2 shadow-xs"
-          />
-          <div className="flex flex-col gap-3">
-            {nextActivityMeta && (
+
+          <h2 className="font-display text-3xl font-extrabold text-[#092B67]">
+            {isGroupComplete
+              ? `Group ${sessionIndex + 1} Complete!`
+              : activityId === 'group-review'
+              ? 'Review Complete!'
+              : activityId === 'unit-complete'
+              ? 'Unit Champion!'
+              : 'Well Done!'}
+          </h2>
+          <p className="mt-1 text-sm font-bold text-[#4A6082]">
+            {unit.title} • Group {sessionIndex + 1}
+          </p>
+
+          {/* Show 5 words mastery summary on Group Completion */}
+          {isGroupComplete && (
+            <div className="mt-5 space-y-2 rounded-2xl border border-[#E2ECF9] bg-white p-3 text-left">
+              <div className="flex justify-between px-1 text-[11px] font-extrabold tracking-wide text-[#4A6082] uppercase">
+                <span>Word</span>
+                <span>Find • Match • Memory</span>
+              </div>
+              {groupItems.map((item) => {
+                const m = prog.wordMastery[item.id];
+                const icon = (st?: string) =>
+                  st === 'mastered' ? (
+                    <span className="font-extrabold text-[#1D9E57]">✓</span>
+                  ) : (
+                    <span className="font-extrabold text-[#E07A00]">↺</span>
+                  );
+                return (
+                  <div
+                    key={item.id}
+                    className="flex items-center justify-between rounded-xl bg-[#F8FBFF] px-2.5 py-1.5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <img src={item.image} alt="" className="h-8 w-8 object-contain" />
+                      <span className="font-display text-sm font-bold text-[#092B67]">
+                        {item.name}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-4 pr-2 text-sm">
+                      {icon(m?.listenFind)}
+                      {icon(m?.listenMatch)}
+                      {icon(m?.flipMemory)}
+                    </div>
+                  </div>
+                );
+              })}
+              {weakInGroup.length > 0 && (
+                <p className="px-1 pt-1 text-xs font-bold text-[#B86E00]">
+                  We’ll practise again: {weakInGroup.map((w) => w.name).join(', ')}
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-col gap-3">
+            {nextCoreStage && (
               <button
                 type="button"
-                onClick={() => onComplete(nextActivityMeta.id)}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F28B55] px-7 py-4 font-display text-xl font-semibold text-white shadow-md transition-transform hover:scale-[1.02]"
+                onClick={() => onComplete(nextCoreStage)}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-md transition-transform hover:-translate-y-0.5"
               >
-                <span>Next</span>
-                <ArrowRight className="h-6 w-6" />
+                <Sparkles className="h-5 w-5" />
+                <span>
+                  Next: {CORE_GROUP_STAGES.find((s) => s.id === nextCoreStage)?.title}
+                </span>
+                <ArrowRight className="h-5 w-5" />
               </button>
             )}
+
+            {shouldOfferReview && (
+              <button
+                type="button"
+                onClick={() => onComplete('group-review')}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-md transition-transform hover:-translate-y-0.5"
+              >
+                <RotateCcw className="h-5 w-5" />
+                <span>Start Group Review</span>
+              </button>
+            )}
+
+            {isGroupComplete && !shouldOfferReview && hasNextGroup && (
+              <button
+                type="button"
+                onClick={() => {
+                  setUnitSessionIndex(unit.id, sessionIndex + 1);
+                  onExit();
+                }}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-md transition-transform hover:-translate-y-0.5"
+              >
+                <span>Unlock Group {sessionIndex + 2}</span>
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => onComplete(undefined)}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#EADBC8] bg-[#FFF9EF] px-6 py-3.5 font-display text-lg font-semibold text-[#3B2F2F]"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#CFE0F7] bg-white px-6 py-3 font-display text-base font-bold text-[#092B67]"
             >
-              <Check className="h-5 w-5 text-[#76BDB5]" />
-              <span>Back to Unit</span>
+              <Check className="h-5 w-5 text-[#1D9E57]" />
+              <span>Back to {unit.title}</span>
             </button>
           </div>
         </div>
@@ -391,144 +490,29 @@ export function ActivityRunner({
     );
   }
 
-  if (activityId === 'listen-learn' && learnItems[roundIdx]) {
-    const currentItem = learnItems[roundIdx];
-    const playWordOnly = () => audioManager.playWord(currentItem.audio, currentItem.name);
-    const repeatWord = () => {
-      audioManager.stop();
-      audioManager.playWord(currentItem.audio, currentItem.name);
-    };
-    return (
-      <div
-        className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 sm:px-6 sm:py-6"
-        style={{ backgroundImage: "url('/assets/vocabulary/bg-meadow.webp')" }}
-      >
-        <ConfettiBurst active={celebrate} />
-
-        {/* Subtle top controls + centered circular progress dots & counter */}
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-2 sm:gap-4">
-          <button
-            type="button"
-            onClick={() => {
-              audioManager.stop();
-              onExit();
-            }}
-            aria-label="Back to unit"
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white/95 text-[#092B67] shadow-md transition-transform hover:scale-105"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-
-          <div
-            className="flex flex-wrap items-center justify-center gap-2 rounded-full border-2 border-white/80 bg-white/85 px-3.5 py-1.5 shadow-md backdrop-blur-sm sm:gap-2.5 sm:px-5"
-            aria-label={`Progress ${roundIdx + 1} of ${totalRounds}`}
-          >
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              {Array.from({ length: totalRounds }).map((_, i) => (
-                <span
-                  key={i}
-                  className={`h-2.5 rounded-full transition-all duration-300 sm:h-3 ${
-                    i < roundIdx
-                      ? 'w-2.5 bg-[#3CC456] sm:w-3'
-                      : i === roundIdx
-                      ? 'w-7 bg-[#FF9800] ring-2 ring-[#FFC629]/60 sm:w-8'
-                      : 'w-2.5 bg-[#CBD5E1] sm:w-3'
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="ml-1 font-display text-xs font-extrabold text-[#092B67] sm:text-sm">
-              {roundIdx + 1} / {totalRounds}
-            </span>
-          </div>
-
-          <AudioControlsBar onReplay={playCurrentPrompt} showReplay={false} />
-        </div>
-
-        {/* Centered Vocabulary Card with Side Prev / Next Circular Buttons */}
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-4 sm:py-6">
-          <div className="flex w-full items-center justify-center gap-2 sm:gap-6">
-            <button
-              type="button"
-              onClick={goPrevRound}
-              disabled={roundIdx === 0}
-              aria-label="Previous word"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-14 sm:w-14"
-            >
-              <ArrowLeft className="h-5 w-5 sm:h-7 sm:w-7" />
-            </button>
-
-            <button
-              type="button"
-              onClick={playWordOnly}
-              aria-label={`Hear ${currentItem.name}`}
-              className="group flex w-full max-w-[300px] cursor-pointer flex-col items-center justify-between rounded-[34px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-5 shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:max-w-[400px] sm:rounded-[40px] sm:p-7"
-            >
-              <div className="flex aspect-square w-full max-w-[230px] items-center justify-center sm:max-w-[290px]">
-                <img
-                  src={currentItem.image}
-                  alt={currentItem.name}
-                  className="animate-gentle-float h-full w-full object-contain drop-shadow-sm"
-                />
-              </div>
-              <span className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#092B67] sm:mt-4 sm:text-5xl">
-                {currentItem.name}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={advanceRound}
-              aria-label={roundIdx + 1 >= totalRounds ? 'Finish words' : 'Next word'}
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
-            >
-              <ArrowRight className="h-5 w-5 sm:h-7 sm:w-7" />
-            </button>
-          </div>
-
-          {/* Audio Controls: Listen • Play (Prominent Orange/Yellow) • Repeat */}
-          <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 sm:gap-5">
-            <button
-              type="button"
-              onClick={playWordOnly}
-              aria-label="Listen to pronunciation"
-              className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
-            >
-              <Volume2 className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
-              <span className="font-display text-xs font-bold sm:text-base">Listen</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={playCurrentPrompt}
-              aria-label="Play learning audio"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[3px] border-white bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-[0_12px_28px_-6px_rgba(245,124,0,0.65)] transition-transform hover:scale-105 active:scale-95 sm:px-10 sm:py-4 sm:text-2xl"
-            >
-              <Play className="h-6 w-6 fill-current sm:h-7 sm:w-7" />
-              <span>Play</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={repeatWord}
-              aria-label="Repeat pronunciation"
-              className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
-            >
-              <RotateCcw className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
-              <span className="font-display text-xs font-bold sm:text-base">Repeat</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Stage Title Badge
+  const stageLabel =
+    activityId === 'listen-learn'
+      ? 'Listen and Learn'
+      : activityId === 'listen-find'
+      ? 'Listen and Find'
+      : activityId === 'listen-match'
+      ? 'Listen and Match'
+      : activityId === 'flip-memory'
+      ? 'Flip Card Memory'
+      : activityId === 'group-review'
+      ? 'Group Review'
+      : 'Unit Challenge';
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-4xl flex-col px-4 py-5 sm:px-6">
+    <div
+      className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 sm:px-6 sm:py-6"
+      style={meadowStyle}
+    >
       <ConfettiBurst active={celebrate} />
 
-      {/* Minimal Child-Friendly Top Bar (No Dense Text) */}
-      <div className="mb-6 flex items-center justify-between gap-4">
+      {/* Top Controls + Centered Circular Progress Dots & Counter */}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-2 sm:gap-4">
         <button
           type="button"
           onClick={() => {
@@ -536,88 +520,139 @@ export function ActivityRunner({
             onExit();
           }}
           aria-label="Back to unit"
-          className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-[#EADBC8] bg-[#FFF4DB] text-[#3B2F2F] shadow-xs transition-transform hover:scale-105"
+          className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white/95 text-[#092B67] shadow-md transition-transform hover:scale-105"
         >
-          <ArrowLeft className="h-6 w-6" />
+          <ArrowLeft className="h-5 w-5" />
         </button>
 
-        {/* Progress Dots */}
-        <div className="flex items-center gap-2.5" aria-label={`Step ${roundIdx + 1} of ${totalRounds}`}>
-          {Array.from({ length: totalRounds }).map((_, i) => (
-            <span
-              key={i}
-              className={`h-3.5 rounded-full transition-all duration-300 ${
-                i < roundIdx
-                  ? 'w-3.5 bg-[#76BDB5]'
-                  : i === roundIdx
-                  ? 'w-9 bg-[#F28B55]'
-                  : 'w-3.5 bg-[#EADBC8]'
-              }`}
-            />
-          ))}
+        <div
+          className="flex flex-wrap items-center justify-center gap-2 rounded-full border-2 border-white/80 bg-white/90 px-3.5 py-1.5 shadow-md backdrop-blur-sm sm:gap-2.5 sm:px-5"
+          aria-label={`${stageLabel} progress ${progressCurrent} of ${totalSteps}`}
+        >
+          <span className="hidden font-display text-xs font-extrabold text-[#1261C9] sm:inline">
+            {stageLabel}
+          </span>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {Array.from({ length: totalSteps }).map((_, i) => (
+              <span
+                key={i}
+                className={`h-2.5 rounded-full transition-all duration-300 sm:h-3 ${
+                  i < (activityId === 'flip-memory' ? matchedItemIds.length : roundIdx)
+                    ? 'w-2.5 bg-[#3CC456] sm:w-3'
+                    : i === (activityId === 'flip-memory' ? matchedItemIds.length : roundIdx)
+                    ? 'w-7 bg-[#FF9800] ring-2 ring-[#FFC629]/60 sm:w-8'
+                    : 'w-2.5 bg-[#CBD5E1] sm:w-3'
+                }`}
+              />
+            ))}
+          </div>
+          <span className="ml-0.5 font-display text-xs font-extrabold text-[#092B67] sm:text-sm">
+            {Math.min(progressCurrent, totalSteps)} / {totalSteps}
+          </span>
         </div>
 
         <AudioControlsBar
           onReplay={playCurrentPrompt}
-          showReplay={activityId !== 'listen-remember' || memoryPhase === 'ask'}
+          showReplay={isQuizStage || activityId === 'listen-learn'}
         />
       </div>
 
-      {/* Main Activity Stage (Zero Written Labels for Kids!) */}
-      <div className="flex flex-1 flex-col items-center justify-center">
-        {/* ACTIVITY 01: LISTEN AND LEARN */}
-        {activityId === 'listen-learn' && learnItems[roundIdx] && (
-          <div className="flex w-full max-w-md flex-col items-center gap-6">
+      {/* Main Stage Content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-4 sm:py-6">
+        {/* STAGE 1: LISTEN AND LEARN (5 Words, Meadow Card + Listen / Play / Repeat) */}
+        {activityId === 'listen-learn' && groupItems[roundIdx] && (() => {
+          const item = groupItems[roundIdx];
+          const playWordOnly = () => audioManager.playWord(item.audio, item.name);
+          const repeatWord = () => {
+            audioManager.stop();
+            audioManager.playWord(item.audio, item.name);
+          };
+          return (
+            <>
+              <div className="flex w-full items-center justify-center gap-2 sm:gap-6">
+                <button
+                  type="button"
+                  onClick={goPrevLearn}
+                  disabled={roundIdx === 0}
+                  aria-label="Previous word"
+                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-14 sm:w-14"
+                >
+                  <ArrowLeft className="h-5 w-5 sm:h-7 sm:w-7" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={playWordOnly}
+                  aria-label={`Hear ${item.name}`}
+                  className="group flex w-full max-w-[300px] cursor-pointer flex-col items-center justify-between rounded-[34px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-5 shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:max-w-[400px] sm:rounded-[40px] sm:p-7"
+                >
+                  <div className="flex aspect-square w-full max-w-[230px] items-center justify-center sm:max-w-[290px]">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="animate-gentle-float h-full w-full object-contain drop-shadow-sm"
+                    />
+                  </div>
+                  <span className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#092B67] sm:mt-4 sm:text-5xl">
+                    {item.name}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={advanceStep}
+                  aria-label={roundIdx + 1 >= totalSteps ? 'Go to Stage 2' : 'Next word'}
+                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
+                >
+                  <ArrowRight className="h-5 w-5 sm:h-7 sm:w-7" />
+                </button>
+              </div>
+
+              <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 sm:gap-5">
+                <button
+                  type="button"
+                  onClick={playWordOnly}
+                  className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
+                >
+                  <Volume2 className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
+                  <span className="font-display text-xs font-bold sm:text-base">Listen</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={playCurrentPrompt}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[3px] border-white bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-[0_12px_28px_-6px_rgba(245,124,0,0.65)] transition-transform hover:scale-105 active:scale-95 sm:px-10 sm:py-4 sm:text-2xl"
+                >
+                  <Play className="h-6 w-6 fill-current sm:h-7 sm:w-7" />
+                  <span>Play</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={repeatWord}
+                  className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
+                >
+                  <RotateCcw className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
+                  <span className="font-display text-xs font-bold sm:text-base">Repeat</span>
+                </button>
+              </div>
+            </>
+          );
+        })()}
+
+        {/* STAGE 2, 5 & 6: LISTEN AND FIND / GROUP REVIEW / UNIT CHALLENGE (Always 3 Options!) */}
+        {isQuizStage && findRounds[roundIdx] && (
+          <div className="flex w-full flex-col items-center gap-6">
             <button
               type="button"
-              disabled={isPlaying}
-              onClick={() =>
-                audioManager.playWord(learnItems[roundIdx].audio, learnItems[roundIdx].name)
-              }
-              aria-label="Hear word"
-              className="group storybook-shadow flex aspect-square w-full max-w-[320px] cursor-pointer items-center justify-center rounded-[36px] border-4 border-[#FFD978] bg-white p-6 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+              onClick={playCurrentPrompt}
+              className="inline-flex cursor-pointer items-center gap-3 rounded-full border-[3px] border-white bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3 font-display text-lg font-extrabold text-[#092B67] shadow-lg transition-transform hover:scale-105"
             >
-              <img
-                src={learnItems[roundIdx].image}
-                alt=""
-                className="animate-gentle-float h-full w-full object-contain"
-              />
+              <Volume2 className="h-6 w-6" />
+              <span>Hear Word</span>
             </button>
 
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                disabled={isPlaying}
-                onClick={playCurrentPrompt}
-                aria-label="Listen again"
-                className="inline-flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] text-[#F28B55] shadow-md transition-transform hover:scale-105 disabled:opacity-50"
-              >
-                <Volume2 className="h-8 w-8" />
-              </button>
-
-              <button
-                type="button"
-                onClick={advanceRound}
-                aria-label="Next picture"
-                className="inline-flex h-16 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F28B55] px-10 font-display text-xl font-bold text-white shadow-md transition-transform hover:scale-105"
-              >
-                <ArrowRight className="h-8 w-8" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ACTIVITY 02: LISTEN AND FIND */}
-        {activityId === 'listen-find' && findRounds[roundIdx] && (() => {
-          const isThree = findRounds[roundIdx].choices.length === 3;
-          return (
-            <div
-              className={`mx-auto grid w-full gap-4 sm:gap-6 ${
-                isThree
-                  ? 'max-w-4xl grid-cols-2 md:grid-cols-3'
-                  : 'max-w-2xl grid-cols-2'
-              }`}
-            >
+            <div className="mx-auto grid w-full max-w-4xl grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
               {findRounds[roundIdx].choices.map((item) => {
                 const isSuccess = successId === item.id;
                 const isWrong = wrongId === item.id;
@@ -625,26 +660,25 @@ export function ActivityRunner({
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => handleAnswer(item, findRounds[roundIdx].target.id)}
-                    className={`relative storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all duration-200 hover:-translate-y-1 ${
-                      isThree
-                        ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
-                        : ''
-                    } ${
+                    onClick={() => handleQuizAnswer(item, findRounds[roundIdx].target.id)}
+                    className={`relative storybook-card-shadow flex aspect-square w-full cursor-pointer flex-col items-center justify-center rounded-[28px] border-4 bg-[#FFFDF5] p-5 transition-all duration-200 hover:-translate-y-1 last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full ${
                       isSuccess
                         ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4]'
                         : isWrong
                         ? 'vocab-card-wrong border-[#F87171] bg-[#FEF2F2]'
-                        : 'border-[#EADBC8] hover:border-[#FFD978]'
+                        : 'border-white hover:border-[#FFC629]'
                     }`}
                   >
-                    <img src={item.image} alt="" className="h-full w-full object-contain" />
+                    <img src={item.image} alt="" className="h-4/5 w-full object-contain" />
+                    <span className="mt-1 font-display text-sm font-extrabold text-[#092B67] sm:text-base">
+                      {item.name}
+                    </span>
                     {isSuccess && (
                       <>
                         <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-md">
                           <Check className="h-6 w-6 stroke-[3]" />
                         </span>
-                        <span className="vocab-sparkle-star pointer-events-none absolute top-0 left-1/2 text-[#FFC629] drop-shadow-sm">
+                        <span className="vocab-sparkle-star pointer-events-none absolute top-0 left-1/2 text-[#FFC629]">
                           <Star className="h-8 w-8 fill-[#FFC629]" />
                         </span>
                       </>
@@ -658,239 +692,93 @@ export function ActivityRunner({
                 );
               })}
             </div>
-          );
-        })()}
-
-        {/* ACTIVITY 03: LISTEN AND MATCH (Drag & Drop + Touch Friendly) */}
-        {activityId === 'listen-match' && matchRounds[roundIdx] && (
-          <div className="flex w-full max-w-2xl flex-col items-center gap-8">
-            {/* Highlighted Drop Zone */}
-            <div
-              ref={dropZoneRef}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDropHot(true);
-              }}
-              onDragLeave={() => setDropHot(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setDropHot(false);
-                if (dragItemId) {
-                  const found = matchRounds[roundIdx].choices.find((c) => c.id === dragItemId);
-                  if (found) handleDropMatch(found, matchRounds[roundIdx].target.id);
-                }
-              }}
-              className={`flex h-44 w-44 items-center justify-center rounded-[32px] border-4 border-dashed p-4 transition-all sm:h-52 sm:w-52 ${
-                matchedItem
-                  ? 'border-solid border-[#76BDB5] bg-[#EEF8F4]'
-                  : dropHot
-                  ? 'scale-105 border-[#F28B55] bg-[#FFF4DB]'
-                  : 'border-[#76BDB5] bg-[#FFF4DB]/70'
-              }`}
-            >
-              {matchedItem ? (
-                <img src={matchedItem.image} alt="" className="h-full w-full object-contain" />
-              ) : (
-                <Volume2 className="h-12 w-12 text-[#76BDB5]/60" />
-              )}
-            </div>
-
-            {/* Three Picture Cards (Draggable or Tap-to-Place) */}
-            <div className="mx-auto grid w-full max-w-4xl grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
-              {matchRounds[roundIdx].choices.map((item) => {
-                const isWrong = wrongId === item.id;
-                const isMatched = matchedItem?.id === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    draggable={!isMatched}
-                    onDragStart={() => setDragItemId(item.id)}
-                    onPointerDown={() => setDragItemId(item.id)}
-                    onPointerUp={(e) =>
-                      handlePointerUp(item, matchRounds[roundIdx].target.id, e.clientX, e.clientY)
-                    }
-                    onClick={() => {
-                      if (!isMatched) {
-                        handleDropMatch(item, matchRounds[roundIdx].target.id);
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleDropMatch(item, matchRounds[roundIdx].target.id);
-                      }
-                    }}
-                    className={`storybook-card-shadow flex aspect-square cursor-grab items-center justify-center rounded-[26px] border-4 bg-white p-3 transition-all active:cursor-grabbing sm:p-4 ${
-                      isMatched
-                        ? 'opacity-30 pointer-events-none border-[#76BDB5]'
-                        : isWrong
-                        ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
-                        : 'border-[#EADBC8] hover:-translate-y-1 hover:border-[#FFD978]'
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt=""
-                      draggable={false}
-                      className="pointer-events-none h-full w-full object-contain"
-                    />
-                  </div>
-                );
-              })}
-            </div>
           </div>
         )}
 
-        {/* ACTIVITY 04: LISTEN AND REMEMBER */}
-        {activityId === 'listen-remember' && rememberRounds[roundIdx] && (
-          <div className="flex w-full max-w-2xl flex-col items-center gap-6">
-            {memoryPhase === 'hide' ? (
-              <div className="flex h-64 w-full items-center justify-center rounded-[32px] border-4 border-[#D9CBEF] bg-[#F5F0FB]">
-                <Sparkles className="h-14 w-14 animate-pulse text-[#9B85C9]" />
-              </div>
-            ) : (
-              <div
-                className={`grid w-full gap-4 sm:gap-6 ${
-                  rememberRounds[roundIdx].sequence.length === 2 ? 'grid-cols-2 max-w-lg' : 'grid-cols-3'
-                }`}
-              >
-                {(memoryPhase === 'listen'
-                  ? rememberRounds[roundIdx].sequence
-                  : rememberRounds[roundIdx].shuffled
-                ).map((item) => {
-                  const isSuccess = successId === item.id;
-                  const isWrong = wrongId === item.id;
+        {/* STAGE 3: LISTEN AND MATCH (4 Audio Cards ↔ 4 Picture Cards, drag + tap-to-match!) */}
+        {activityId === 'listen-match' && matchRounds[roundIdx] && (
+          <div className="flex w-full max-w-3xl flex-col items-center gap-5">
+            <div className="rounded-full border-2 border-white/80 bg-white/90 px-5 py-2 font-display text-sm font-extrabold text-[#092B67] shadow-sm sm:text-base">
+              Tap an audio card, then tap (or drag to) its matching picture!
+            </div>
+
+            <div className="grid w-full grid-cols-2 gap-4 sm:gap-8">
+              {/* Left column: 4 Audio Cards */}
+              <div className="flex flex-col gap-3">
+                {matchRounds[roundIdx].audioItems.map((item, i) => {
+                  const isMatched = matchedIds.includes(item.id);
+                  const isSelected = selectedAudioId === item.id;
                   return (
                     <button
-                      key={item.id}
+                      key={`aud-${item.id}`}
                       type="button"
-                      disabled={memoryPhase !== 'ask'}
-                      onClick={() => handleAnswer(item, rememberRounds[roundIdx].target.id)}
-                      className={`storybook-card-shadow flex aspect-square items-center justify-center rounded-[28px] border-4 bg-white p-4 transition-all ${
-                        memoryPhase === 'ask' ? 'cursor-pointer hover:-translate-y-1' : 'cursor-default'
-                      } ${
-                        isSuccess
-                          ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
-                          : isWrong
-                          ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
-                          : 'border-[#EADBC8]'
+                      draggable={!isMatched}
+                      onDragStart={() => {
+                        setDragAudioId(item.id);
+                        setSelectedAudioId(item.id);
+                        audioManager.playWord(item.audio, item.name);
+                      }}
+                      onClick={() => {
+                        if (isMatched) return;
+                        setSelectedAudioId(item.id);
+                        audioManager.playWord(item.audio, item.name);
+                      }}
+                      className={`flex h-20 cursor-pointer items-center justify-center gap-3 rounded-2xl border-4 font-display text-base font-extrabold shadow-md transition-all sm:h-24 sm:text-lg ${
+                        isMatched
+                          ? 'border-[#2DC66E] bg-[#EEF8F4] text-[#1D7A4C] opacity-60'
+                          : isSelected
+                          ? 'scale-[1.03] border-[#FFC629] bg-[#FFF4CC] text-[#092B67] ring-4 ring-[#FFC629]/40'
+                          : 'border-white bg-gradient-to-b from-[#FFFFFF] to-[#E6F4FF] text-[#092B67] hover:border-[#168FE5]'
                       }`}
                     >
-                      <img src={item.image} alt="" className="h-full w-full object-contain" />
+                      {isMatched ? (
+                        <Check className="h-6 w-6 text-[#1D9E57]" />
+                      ) : (
+                        <Volume2 className="h-6 w-6 text-[#1261C9]" />
+                      )}
+                      <span>Audio {i + 1}</span>
                     </button>
                   );
                 })}
               </div>
-            )}
-          </div>
-        )}
 
-        {/* ACTIVITY 05: FIND THE ODD ONE */}
-        {activityId === 'odd-one-out' && oddRounds[roundIdx] && (() => {
-          const isThree = oddRounds[roundIdx].choices.length === 3;
-          return (
-            <div
-              className={`mx-auto grid w-full gap-4 sm:gap-6 ${
-                isThree
-                  ? 'max-w-4xl grid-cols-2 md:grid-cols-3'
-                  : 'max-w-2xl grid-cols-2'
-              }`}
-            >
-              {oddRounds[roundIdx].choices.map((item) => {
-                const isSuccess = successId === item.id;
-                const isWrong = wrongId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleAnswer(item, oddRounds[roundIdx].oddItem.id)}
-                    className={`relative storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
-                      isThree
-                        ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
-                        : ''
-                    } ${
-                      isSuccess
-                        ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4]'
-                        : isWrong
-                        ? 'vocab-card-wrong border-[#F87171] bg-[#FEF2F2]'
-                        : 'border-[#EADBC8] hover:border-[#FFD978]'
-                    }`}
-                  >
-                    <img src={item.image} alt="" className="h-full w-full object-contain" />
-                    {isSuccess && (
-                      <>
-                        <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-md">
-                          <Check className="h-6 w-6 stroke-[3]" />
-                        </span>
-                        <span className="vocab-sparkle-star pointer-events-none absolute top-0 left-1/2 text-[#FFC629] drop-shadow-sm">
-                          <Star className="h-8 w-8 fill-[#FFC629]" />
-                        </span>
-                      </>
-                    )}
-                    {isWrong && (
-                      <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#EF4444] text-white shadow-md">
-                        <X className="h-5 w-5 stroke-[3]" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          );
-        })()}
-
-        {/* ACTIVITY 06: LISTEN AND CHOOSE (Natural Sounds or Spoken Clues) */}
-        {activityId === 'listen-choose' && chooseRounds[roundIdx] && (() => {
-          const isThree = chooseRounds[roundIdx].choices.length === 3;
-          return (
-            <div className={`mx-auto flex w-full flex-col items-center gap-6 ${isThree ? 'max-w-4xl' : 'max-w-2xl'}`}>
-              <button
-                type="button"
-                disabled={isPlaying}
-                onClick={playCurrentPrompt}
-                aria-label="Hear sound or clue"
-                className="inline-flex h-20 w-20 cursor-pointer items-center justify-center rounded-full border-4 border-[#76BDB5] bg-[#EEF8F4] text-[#3B2F2F] shadow-md transition-transform hover:scale-105 disabled:opacity-55"
-              >
-                <Volume2 className={`h-10 w-10 text-[#4F988F] ${isPlaying ? 'animate-pulse' : ''}`} />
-              </button>
-
-              <div className={`grid w-full gap-4 sm:gap-6 ${isThree ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2'}`}>
-                {chooseRounds[roundIdx].choices.map((item) => {
-                  const isSuccess = successId === item.id;
-                  const isWrong = wrongId === item.id;
+              {/* Right column: 4 Picture Cards */}
+              <div className="flex flex-col gap-3">
+                {matchRounds[roundIdx].pictureItems.map((item) => {
+                  const isMatched = matchedIds.includes(item.id);
+                  const isWrong = matchWrongPicId === item.id;
                   return (
                     <button
-                      key={item.id}
+                      key={`pic-${item.id}`}
                       type="button"
-                      onClick={() => handleAnswer(item, chooseRounds[roundIdx].target.id)}
-                      className={`relative storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
-                        isThree
-                          ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
-                          : ''
-                      } ${
-                        isSuccess
-                          ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4]'
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        const srcId = dragAudioId || selectedAudioId;
+                        if (srcId) handleMatchAttempt(srcId, item);
+                      }}
+                      onClick={() => {
+                        if (isMatched) return;
+                        if (selectedAudioId) {
+                          handleMatchAttempt(selectedAudioId, item);
+                        } else {
+                          audioManager.playWord(item.audio, item.name);
+                        }
+                      }}
+                      className={`relative flex h-20 cursor-pointer items-center justify-center gap-2 rounded-2xl border-4 bg-[#FFFDF5] px-3 shadow-md transition-all sm:h-24 ${
+                        isMatched
+                          ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4] opacity-75'
                           : isWrong
                           ? 'vocab-card-wrong border-[#F87171] bg-[#FEF2F2]'
-                          : 'border-[#EADBC8] hover:border-[#FFD978]'
+                          : selectedAudioId
+                          ? 'border-white hover:border-[#FFC629]'
+                          : 'border-white'
                       }`}
                     >
-                      <img src={item.image} alt="" className="h-full w-full object-contain" />
-                      {isSuccess && (
-                        <>
-                          <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-md">
-                            <Check className="h-6 w-6 stroke-[3]" />
-                          </span>
-                          <span className="vocab-sparkle-star pointer-events-none absolute top-0 left-1/2 text-[#FFC629] drop-shadow-sm">
-                            <Star className="h-8 w-8 fill-[#FFC629]" />
-                          </span>
-                        </>
-                      )}
-                      {isWrong && (
-                        <span className="vocab-badge-pop pointer-events-none absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#EF4444] text-white shadow-md">
-                          <X className="h-5 w-5 stroke-[3]" />
+                      <img src={item.image} alt={item.name} className="h-14 w-14 object-contain sm:h-18 sm:w-18" />
+                      {isMatched && (
+                        <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#2DC66E] text-white">
+                          <Check className="h-4 w-4 stroke-[3]" />
                         </span>
                       )}
                     </button>
@@ -898,100 +786,75 @@ export function ActivityRunner({
                 })}
               </div>
             </div>
-          );
-        })()}
-
-        {/* ACTIVITY 07: MISSING PICTURE */}
-        {activityId === 'missing-picture' && missingRounds[roundIdx] && (
-          <div className="flex w-full max-w-2xl flex-col items-center gap-6">
-            {missingPhase === 'observe' && (
-              <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-4">
-                {missingRounds[roundIdx].initialFour.map((item) => (
-                  <div
-                    key={item.id}
-                    className="storybook-card-shadow flex aspect-square items-center justify-center rounded-[24px] border-4 border-[#FFD978] bg-white p-4"
-                  >
-                    <img src={item.image} alt="" className="h-full w-full object-contain" />
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {missingPhase === 'hide' && (
-              <div className="flex h-48 w-full items-center justify-center rounded-[32px] border-4 border-[#FFD978] bg-[#FFF4DB]">
-                <Sparkles className="h-14 w-14 animate-pulse text-[#F28B55]" />
-              </div>
-            )}
-
-            {missingPhase === 'ask' && (
-              <>
-                {/* Remaining 3 + Mystery Slot */}
-                <div className="grid w-full grid-cols-4 gap-3 rounded-[28px] border-2 border-[#EADBC8] bg-[#FFF4DB]/70 p-3 sm:gap-4 sm:p-4">
-                  {missingRounds[roundIdx].remainingThree.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex aspect-square items-center justify-center rounded-2xl bg-white p-2.5"
-                    >
-                      <img src={item.image} alt="" className="h-full w-full object-contain" />
-                    </div>
-                  ))}
-                  <div className="flex aspect-square items-center justify-center rounded-2xl border-3 border-dashed border-[#F28B55] bg-[#FFF9EF] font-display text-3xl font-bold text-[#F28B55]">
-                    ?
-                  </div>
-                </div>
-
-                {/* 4 Answer Choices */}
-                <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-4">
-                  {missingRounds[roundIdx].choices.map((item) => {
-                    const isSuccess = successId === item.id;
-                    const isWrong = wrongId === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleAnswer(item, missingRounds[roundIdx].missingItem.id)}
-                        className={`storybook-card-shadow flex aspect-square cursor-pointer items-center justify-center rounded-[24px] border-4 bg-white p-4 transition-all hover:-translate-y-1 ${
-                          isSuccess
-                            ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
-                            : isWrong
-                            ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
-                            : 'border-[#EADBC8] hover:border-[#FFD978]'
-                        }`}
-                      >
-                        <img src={item.image} alt="" className="h-full w-full object-contain" />
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            )}
           </div>
         )}
 
-        {/* ACTIVITY 08: LISTEN AND POP */}
-        {activityId === 'listen-pop' && popRounds[roundIdx] && (
-          <div className="grid w-full max-w-2xl grid-cols-2 gap-6 py-4 sm:gap-8">
-            {popRounds[roundIdx].choices.map((item, idx) => {
-              const isSuccess = successId === item.id;
-              const isWrong = wrongId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleAnswer(item, popRounds[roundIdx].target.id)}
-                  style={{ animationDelay: `${idx * 0.4}s` }}
-                  className={`animate-gentle-float mx-auto flex aspect-square w-full max-w-[210px] cursor-pointer items-center justify-center rounded-full border-4 bg-white/90 p-6 shadow-[0_14px_30px_-8px_rgba(118,189,181,0.35)] transition-all duration-200 hover:scale-105 ${
-                    isSuccess
-                      ? 'scale-125 opacity-0 border-[#76BDB5]'
-                      : isWrong
-                      ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
-                      : 'border-[#B9DDF0] hover:border-[#76BDB5]'
-                  }`}
-                >
-                  <img src={item.image} alt="" className="h-full w-full object-contain" />
-                </button>
-              );
-            })}
+        {/* STAGE 4: FLIP CARD MEMORY GAME (5 Audio + 5 Picture = 10 Face-Down Cards) */}
+        {activityId === 'flip-memory' && (
+          <div className="flex w-full max-w-4xl flex-col items-center gap-4">
+            <div className="rounded-full border-2 border-white/80 bg-white/90 px-5 py-2 font-display text-sm font-extrabold text-[#092B67] shadow-sm sm:text-base">
+              Find all 5 matching Audio + Picture pairs!
+            </div>
+
+            <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
+              {memoryDeck.map((card) => {
+                const isMatched = matchedItemIds.includes(card.itemId);
+                const isFlipped = isMatched || flippedUids.includes(card.uid);
+                return (
+                  <button
+                    key={card.uid}
+                    type="button"
+                    onClick={() => handleFlipCard(card)}
+                    aria-label={
+                      isFlipped
+                        ? card.kind === 'audio'
+                          ? `Audio ${card.item.name}`
+                          : `Picture ${card.item.name}`
+                        : 'Flip card'
+                    }
+                    className={`relative flex aspect-square cursor-pointer flex-col items-center justify-center rounded-2xl border-4 p-2 shadow-lg transition-all duration-200 ${
+                      isMatched
+                        ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4]'
+                        : isFlipped
+                        ? 'scale-[1.03] border-[#FFC629] bg-[#FFFDF5]'
+                        : 'border-white bg-gradient-to-b from-[#168FE5] to-[#0E4A9E] text-white hover:-translate-y-1'
+                    }`}
+                  >
+                    {!isFlipped ? (
+                      <div className="flex flex-col items-center justify-center gap-1">
+                        <Star className="h-7 w-7 fill-[#FFC629] text-[#FFE066]" />
+                        <span className="font-display text-xs font-extrabold tracking-wide uppercase">
+                          {card.kind === 'audio' ? 'Audio' : 'Pic'}
+                        </span>
+                      </div>
+                    ) : card.kind === 'audio' ? (
+                      <div className="flex flex-col items-center gap-1.5 text-[#092B67]">
+                        <Volume2 className="h-9 w-9 text-[#1261C9]" />
+                        <span className="font-display text-xs font-extrabold">Tap to hear</span>
+                      </div>
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center">
+                        <img
+                          src={card.item.image}
+                          alt={card.item.name}
+                          className="h-4/5 w-full object-contain"
+                        />
+                        {isMatched && (
+                          <span className="font-display text-[11px] font-extrabold text-[#1D7A4C]">
+                            {card.item.name}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {isMatched && (
+                      <span className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-sm">
+                        <Check className="h-4 w-4 stroke-[3]" />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>
