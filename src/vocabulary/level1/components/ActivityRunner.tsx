@@ -36,7 +36,6 @@ import {
   type MemoryCard,
 } from '../questionEngine';
 import { AudioControlsBar } from './AudioControlsBar';
-import { ConfettiBurst } from './ConfettiBurst';
 
 interface ActivityRunnerProps {
   unit: Level1Unit;
@@ -374,14 +373,13 @@ export function ActivityRunner({
         className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-cover bg-center bg-no-repeat px-4 py-10 text-center"
         style={meadowStyle}
       >
-        <ConfettiBurst active={true} />
         <div className="storybook-shadow relative z-10 w-full max-w-lg rounded-[36px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-6 sm:p-8">
           <div className="mb-3 flex justify-center gap-2">
             {[0, 1, 2].map((s) => (
               <img
                 key={s}
                 src={
-                  s < (gp?.stars ?? 3)
+                  s < (gp?.completed && gp.stars > 0 ? gp.stars : 3)
                     ? '/assets/vocabulary/level2/ui/star-filled.png'
                     : '/assets/vocabulary/level2/ui/star-empty.png'
                 }
@@ -525,8 +523,6 @@ export function ActivityRunner({
       className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 sm:px-6 sm:py-6"
       style={meadowStyle}
     >
-      <ConfettiBurst active={celebrate} />
-
       {/* Top Controls + Centered Circular Progress Dots & Counter */}
       <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-2 sm:gap-4">
         <button
