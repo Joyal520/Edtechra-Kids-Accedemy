@@ -159,7 +159,20 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
       : 'Vocabulary World';
 
   return (
-    <div className="min-h-screen bg-[#F1F7FF] pb-16">
+    <div
+      className={`relative min-h-screen pb-16 ${
+        hasActiveUnit ? 'bg-[#F1F7FF]' : 'bg-[#6BC8FF]'
+      }`}
+    >
+      {/* Shared Vocabulary Homepage Background (Levels 1, 2 & 3 only) */}
+      {!hasActiveUnit && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-[#6BC8FF] bg-cover bg-[position:75%_bottom] bg-no-repeat sm:bg-[position:72%_bottom] lg:bg-right-bottom"
+          style={{ backgroundImage: "url('/assets/vocabulary/bg-vocab-home.jpg')" }}
+        />
+      )}
+
       {/* Shared Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-[#1261C9]/15 bg-white/95 px-4 py-2.5 backdrop-blur-md shadow-xs sm:px-6 sm:py-3">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
@@ -235,6 +248,7 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
         </div>
       </header>
 
+      <div className="relative z-10">
       {selectedLevel === 1 ? (
         activeL1Unit ? (
           <UnitScreen
@@ -281,8 +295,8 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
           </>
         )
       ) : (
-        <div className="mx-auto mt-16 max-w-lg px-4 text-center">
-          <div className="storybook-shadow rounded-[28px] border border-[#1261C9]/15 bg-white p-8">
+        <div className="mx-auto mt-12 max-w-lg px-4 text-center sm:mt-16">
+          <div className="storybook-shadow rounded-[28px] border-2 border-white/80 bg-white/92 p-8 backdrop-blur-xs">
             <Sparkles className="mx-auto h-10 w-10 text-[#FFC629]" />
             <h2 className="mt-3 font-display text-2xl font-extrabold text-[#092B67]">
               Level 3 Coming Soon
@@ -300,6 +314,7 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
           </div>
         </div>
       )}
+      </div>
 
       <PlacementIntroModal
         open={placementIntroOpen}
