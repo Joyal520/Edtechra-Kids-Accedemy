@@ -608,30 +608,43 @@ export function ActivityRunner({
         )}
 
         {/* ACTIVITY 02: LISTEN AND FIND */}
-        {activityId === 'listen-find' && findRounds[roundIdx] && (
-          <div className="grid w-full max-w-2xl grid-cols-2 gap-4 sm:gap-6">
-            {findRounds[roundIdx].choices.map((item) => {
-              const isSuccess = successId === item.id;
-              const isWrong = wrongId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleAnswer(item, findRounds[roundIdx].target.id)}
-                  className={`storybook-card-shadow flex aspect-square cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all duration-200 hover:-translate-y-1 ${
-                    isSuccess
-                      ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
-                      : isWrong
-                      ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
-                      : 'border-[#EADBC8] hover:border-[#FFD978]'
-                  }`}
-                >
-                  <img src={item.image} alt="" className="h-full w-full object-contain" />
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {activityId === 'listen-find' && findRounds[roundIdx] && (() => {
+          const isThree = findRounds[roundIdx].choices.length === 3;
+          return (
+            <div
+              className={`mx-auto grid w-full gap-4 sm:gap-6 ${
+                isThree
+                  ? 'max-w-4xl grid-cols-2 md:grid-cols-3'
+                  : 'max-w-2xl grid-cols-2'
+              }`}
+            >
+              {findRounds[roundIdx].choices.map((item) => {
+                const isSuccess = successId === item.id;
+                const isWrong = wrongId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleAnswer(item, findRounds[roundIdx].target.id)}
+                    className={`storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all duration-200 hover:-translate-y-1 ${
+                      isThree
+                        ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
+                        : ''
+                    } ${
+                      isSuccess
+                        ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
+                        : isWrong
+                        ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
+                        : 'border-[#EADBC8] hover:border-[#FFD978]'
+                    }`}
+                  >
+                    <img src={item.image} alt="" className="h-full w-full object-contain" />
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })()}
 
         {/* ACTIVITY 03: LISTEN AND MATCH (Drag & Drop + Touch Friendly) */}
         {activityId === 'listen-match' && matchRounds[roundIdx] && (
@@ -668,7 +681,7 @@ export function ActivityRunner({
             </div>
 
             {/* Three Picture Cards (Draggable or Tap-to-Place) */}
-            <div className="grid w-full grid-cols-3 gap-3 sm:gap-5">
+            <div className="mx-auto grid w-full max-w-4xl grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
               {matchRounds[roundIdx].choices.map((item) => {
                 const isWrong = wrongId === item.id;
                 const isMatched = matchedItem?.id === item.id;
@@ -760,54 +773,29 @@ export function ActivityRunner({
         )}
 
         {/* ACTIVITY 05: FIND THE ODD ONE */}
-        {activityId === 'odd-one-out' && oddRounds[roundIdx] && (
-          <div className="grid w-full max-w-2xl grid-cols-2 gap-4 sm:gap-6">
-            {oddRounds[roundIdx].choices.map((item) => {
-              const isSuccess = successId === item.id;
-              const isWrong = wrongId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleAnswer(item, oddRounds[roundIdx].oddItem.id)}
-                  className={`storybook-card-shadow flex aspect-square cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
-                    isSuccess
-                      ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
-                      : isWrong
-                      ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
-                      : 'border-[#EADBC8] hover:border-[#FFD978]'
-                  }`}
-                >
-                  <img src={item.image} alt="" className="h-full w-full object-contain" />
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* ACTIVITY 06: LISTEN AND CHOOSE (Natural Sounds or Spoken Clues) */}
-        {activityId === 'listen-choose' && chooseRounds[roundIdx] && (
-          <div className="flex w-full max-w-2xl flex-col items-center gap-6">
-            <button
-              type="button"
-              disabled={isPlaying}
-              onClick={playCurrentPrompt}
-              aria-label="Hear sound or clue"
-              className="inline-flex h-20 w-20 cursor-pointer items-center justify-center rounded-full border-4 border-[#76BDB5] bg-[#EEF8F4] text-[#3B2F2F] shadow-md transition-transform hover:scale-105 disabled:opacity-55"
+        {activityId === 'odd-one-out' && oddRounds[roundIdx] && (() => {
+          const isThree = oddRounds[roundIdx].choices.length === 3;
+          return (
+            <div
+              className={`mx-auto grid w-full gap-4 sm:gap-6 ${
+                isThree
+                  ? 'max-w-4xl grid-cols-2 md:grid-cols-3'
+                  : 'max-w-2xl grid-cols-2'
+              }`}
             >
-              <Volume2 className={`h-10 w-10 text-[#4F988F] ${isPlaying ? 'animate-pulse' : ''}`} />
-            </button>
-
-            <div className="grid w-full grid-cols-2 gap-4 sm:gap-6">
-              {chooseRounds[roundIdx].choices.map((item) => {
+              {oddRounds[roundIdx].choices.map((item) => {
                 const isSuccess = successId === item.id;
                 const isWrong = wrongId === item.id;
                 return (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => handleAnswer(item, chooseRounds[roundIdx].target.id)}
-                    className={`storybook-card-shadow flex aspect-square cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
+                    onClick={() => handleAnswer(item, oddRounds[roundIdx].oddItem.id)}
+                    className={`storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
+                      isThree
+                        ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
+                        : ''
+                    } ${
                       isSuccess
                         ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
                         : isWrong
@@ -820,8 +808,53 @@ export function ActivityRunner({
                 );
               })}
             </div>
-          </div>
-        )}
+          );
+        })()}
+
+        {/* ACTIVITY 06: LISTEN AND CHOOSE (Natural Sounds or Spoken Clues) */}
+        {activityId === 'listen-choose' && chooseRounds[roundIdx] && (() => {
+          const isThree = chooseRounds[roundIdx].choices.length === 3;
+          return (
+            <div className={`mx-auto flex w-full flex-col items-center gap-6 ${isThree ? 'max-w-4xl' : 'max-w-2xl'}`}>
+              <button
+                type="button"
+                disabled={isPlaying}
+                onClick={playCurrentPrompt}
+                aria-label="Hear sound or clue"
+                className="inline-flex h-20 w-20 cursor-pointer items-center justify-center rounded-full border-4 border-[#76BDB5] bg-[#EEF8F4] text-[#3B2F2F] shadow-md transition-transform hover:scale-105 disabled:opacity-55"
+              >
+                <Volume2 className={`h-10 w-10 text-[#4F988F] ${isPlaying ? 'animate-pulse' : ''}`} />
+              </button>
+
+              <div className={`grid w-full gap-4 sm:gap-6 ${isThree ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2'}`}>
+                {chooseRounds[roundIdx].choices.map((item) => {
+                  const isSuccess = successId === item.id;
+                  const isWrong = wrongId === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleAnswer(item, chooseRounds[roundIdx].target.id)}
+                      className={`storybook-card-shadow flex aspect-square w-full cursor-pointer items-center justify-center rounded-[28px] border-4 bg-white p-5 transition-all hover:-translate-y-1 ${
+                        isThree
+                          ? 'last:odd:col-span-2 last:odd:mx-auto last:odd:w-[calc(50%-0.5rem)] md:last:odd:col-span-1 md:last:odd:mx-0 md:last:odd:w-full'
+                          : ''
+                      } ${
+                        isSuccess
+                          ? 'scale-105 border-[#76BDB5] bg-[#EEF8F4]'
+                          : isWrong
+                          ? 'animate-[wobble_0.4s_ease] border-[#E98779] bg-[#FDF1EF]'
+                          : 'border-[#EADBC8] hover:border-[#FFD978]'
+                      }`}
+                    >
+                      <img src={item.image} alt="" className="h-full w-full object-contain" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* ACTIVITY 07: MISSING PICTURE */}
         {activityId === 'missing-picture' && missingRounds[roundIdx] && (
