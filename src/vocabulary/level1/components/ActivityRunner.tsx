@@ -66,6 +66,7 @@ export function ActivityRunner({
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
   const [matchWrongPicId, setMatchWrongPicId] = useState<string | null>(null);
   const [dragAudioId, setDragAudioId] = useState<string | null>(null);
+  const [matchFeedback, setMatchFeedback] = useState<'correct' | 'wrong' | null>(null);
 
   // Stage 4: Flip Card Memory Game (5 pairs = 10 face-down cards)
   const [flippedUids, setFlippedUids] = useState<string[]>([]);
@@ -97,6 +98,7 @@ export function ActivityRunner({
     setMatchedIds([]);
     setMatchWrongPicId(null);
     setDragAudioId(null);
+    setMatchFeedback(null);
     setFlippedUids([]);
     setMatchedItemIds([]);
     setMemoryLocked(false);
@@ -259,7 +261,9 @@ export function ActivityRunner({
       setMatchedIds(nextMatched);
       setSelectedAudioId(null);
       setDragAudioId(null);
+      setMatchFeedback('correct');
       audioManager.playFeedback('correct');
+      window.setTimeout(() => setMatchFeedback((f) => (f === 'correct' ? null : f)), 950);
 
       const board = matchRounds[roundIdx];
       if (board && nextMatched.length >= board.pictureItems.length) {
@@ -267,20 +271,25 @@ export function ActivityRunner({
         window.setTimeout(() => {
           setMatchedIds([]);
           setSelectedAudioId(null);
+          setMatchFeedback(null);
           setCelebrate(false);
           if (roundIdx + 1 >= matchRounds.length) {
             finishActivity();
           } else {
             setRoundIdx((r) => r + 1);
           }
-        }, 900);
+        }, 950);
       }
     } else {
       recordAttempt(unit.id, audioId, false, true);
       setMissedIdsThisActivity((prev) => (prev.includes(audioId) ? prev : [...prev, audioId]));
       setMatchWrongPicId(pictureItem.id);
+      setMatchFeedback('wrong');
       audioManager.playFeedback('wrong');
-      window.setTimeout(() => setMatchWrongPicId(null), 550);
+      window.setTimeout(() => {
+        setMatchWrongPicId(null);
+        setMatchFeedback((f) => (f === 'wrong' ? null : f));
+      }, 750);
     }
   };
 
@@ -369,16 +378,24 @@ export function ActivityRunner({
         <div className="storybook-shadow relative z-10 w-full max-w-lg rounded-[36px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-6 sm:p-8">
           <div className="mb-3 flex justify-center gap-2">
             {[0, 1, 2].map((s) => (
-              <Star
+              <img
                 key={s}
-                className={`h-10 w-10 ${
+                src={
                   s < (gp?.stars ?? 3)
-                    ? 'fill-[#FFC629] text-[#E0A800]'
-                    : 'text-[#CBD5E1]'
-                }`}
+                    ? '/assets/vocabulary/level2/ui/star-filled.png'
+                    : '/assets/vocabulary/level2/ui/star-empty.png'
+                }
+                alt=""
+                className="h-12 w-12 object-contain drop-shadow-sm"
               />
             ))}
           </div>
+
+          <img
+            src="/assets/vocabulary/level2/ui/badge-well-done.png"
+            alt="Well Done!"
+            className="mx-auto mb-2 h-20 w-auto object-contain drop-shadow-md"
+          />
 
           <h2 className="font-display text-3xl font-extrabold text-[#092B67]">
             {isGroupComplete
@@ -519,9 +536,13 @@ export function ActivityRunner({
             onExit();
           }}
           aria-label="Back to unit"
-          className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white/95 text-[#092B67] shadow-md transition-transform hover:scale-105"
+          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95"
         >
-          <ArrowLeft className="h-5 w-5" />
+          <img
+            src="/assets/vocabulary/level2/ui/btn-back.png"
+            alt="Back"
+            className="h-full w-full object-contain drop-shadow-md"
+          />
         </button>
 
         <div
@@ -656,19 +677,41 @@ export function ActivityRunner({
           </div>
         )}
 
-        {/* STAGE 3: LISTEN AND MATCH (4 Audio Cards ↔ 4 Picture Cards, drag + tap-to-match!) */}
+        {/* STAGE 3: LISTEN AND MATCH (Custom Sprite UI — 4 Audio Cards ↔ 4 Borderless Fruits) */}
         {activityId === 'listen-match' && matchRounds[roundIdx] && (
-          <div className="flex w-full max-w-3xl flex-col items-center gap-5">
-            <div className="rounded-full border-2 border-white/80 bg-white/90 px-5 py-2 font-display text-sm font-extrabold text-[#092B67] shadow-sm sm:text-base">
-              Tap an audio card, then tap (or drag to) its matching picture!
+          <div className="relative flex w-full max-w-5xl flex-col items-center gap-4 sm:gap-6">
+            {/* Custom Instruction Banner with Headphones */}
+            <div className="flex w-full max-w-2xl justify-center">
+              <img
+                src="/assets/vocabulary/level2/ui/instruction-banner.png"
+                alt="Tap an audio card, then tap its matching picture!"
+                className="h-auto w-full max-w-[600px] object-contain drop-shadow-md"
+              />
             </div>
 
-            <div className="grid w-full grid-cols-2 gap-4 sm:gap-8">
-              {/* Left column: 4 Audio Cards */}
-              <div className="flex flex-col gap-3">
+            {/* Floating Feedback Banner (Correct! / Try Again!) */}
+            {matchFeedback && (
+              <div className="vocab-badge-pop pointer-events-none fixed top-24 left-1/2 z-40 -translate-x-1/2">
+                <img
+                  src={
+                    matchFeedback === 'correct'
+                      ? '/assets/vocabulary/level2/ui/banner-correct.png'
+                      : '/assets/vocabulary/level2/ui/banner-try-again.png'
+                  }
+                  alt={matchFeedback === 'correct' ? 'Correct!' : 'Try Again!'}
+                  className="h-16 w-auto object-contain drop-shadow-lg sm:h-20"
+                />
+              </div>
+            )}
+
+            {/* Balanced Two-Column Desktop / Stacked Mobile Layout */}
+            <div className="grid w-full grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-10">
+              {/* Left Column: 4 Custom Audio Chip Sprites */}
+              <div className="mx-auto flex w-full max-w-[360px] flex-col gap-3 sm:gap-4">
                 {matchRounds[roundIdx].audioItems.map((item, i) => {
                   const isMatched = matchedIds.includes(item.id);
                   const isSelected = selectedAudioId === item.id;
+                  const spriteIdx = Math.min(4, i + 1);
                   return (
                     <button
                       key={`aud-${item.id}`}
@@ -684,27 +727,34 @@ export function ActivityRunner({
                         setSelectedAudioId(item.id);
                         audioManager.playWord(item.audio, item.name);
                       }}
-                      className={`flex h-20 cursor-pointer items-center justify-center gap-3 rounded-2xl border-4 font-display text-base font-extrabold shadow-md transition-all sm:h-24 sm:text-lg ${
+                      aria-label={`Audio ${spriteIdx}`}
+                      className={`relative flex w-full cursor-pointer items-center justify-center rounded-full transition-all duration-200 ${
                         isMatched
-                          ? 'border-[#2DC66E] bg-[#EEF8F4] text-[#1D7A4C] opacity-60'
+                          ? 'opacity-65 grayscale-[0.2]'
                           : isSelected
-                          ? 'scale-[1.03] border-[#FFC629] bg-[#FFF4CC] text-[#092B67] ring-4 ring-[#FFC629]/40'
-                          : 'border-white bg-gradient-to-b from-[#FFFFFF] to-[#E6F4FF] text-[#092B67] hover:border-[#168FE5]'
+                          ? 'scale-[1.05] drop-shadow-[0_0_14px_rgba(255,198,41,0.9)]'
+                          : 'hover:scale-[1.02] active:scale-[0.98]'
                       }`}
                     >
-                      {isMatched ? (
-                        <Check className="h-6 w-6 text-[#1D9E57]" />
-                      ) : (
-                        <Volume2 className="h-6 w-6 text-[#1261C9]" />
+                      <img
+                        src={`/assets/vocabulary/level2/ui/audio-card-${spriteIdx}.png`}
+                        alt={`Audio ${spriteIdx}`}
+                        className="h-auto w-full object-contain"
+                      />
+                      {isMatched && (
+                        <img
+                          src="/assets/vocabulary/level2/ui/icon-correct.png"
+                          alt="Matched"
+                          className="vocab-badge-pop absolute right-2 top-1/2 h-9 w-9 -translate-y-1/2 object-contain drop-shadow-sm sm:h-10 sm:w-10"
+                        />
                       )}
-                      <span>Audio {i + 1}</span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Right column: 4 Picture Cards */}
-              <div className="flex flex-col gap-3">
+              {/* Right Column: 4 Borderless Illustrations Directly on Meadow Background */}
+              <div className="mx-auto grid w-full max-w-[420px] grid-cols-2 place-items-center gap-6 sm:gap-8">
                 {matchRounds[roundIdx].pictureItems.map((item) => {
                   const isMatched = matchedIds.includes(item.id);
                   const isWrong = matchWrongPicId === item.id;
@@ -726,21 +776,35 @@ export function ActivityRunner({
                           audioManager.playWord(item.audio, item.name);
                         }
                       }}
-                      className={`relative flex h-20 cursor-pointer items-center justify-center gap-2 rounded-2xl border-4 bg-[#FFFDF5] px-3 shadow-md transition-all sm:h-24 ${
+                      aria-label={item.name}
+                      className={`relative flex aspect-square w-full max-w-[170px] cursor-pointer items-center justify-center p-2 transition-all duration-200 ${
                         isMatched
-                          ? 'vocab-card-correct border-[#2DC66E] bg-[#EEF8F4] opacity-75'
+                          ? 'scale-105 opacity-85'
                           : isWrong
-                          ? 'vocab-card-wrong border-[#F87171] bg-[#FEF2F2]'
+                          ? 'vocab-card-wrong'
                           : selectedAudioId
-                          ? 'border-white hover:border-[#FFC629]'
-                          : 'border-white'
+                          ? 'hover:scale-110 active:scale-95'
+                          : 'hover:scale-105 active:scale-95'
                       }`}
                     >
-                      <img src={item.image} alt={item.name} className="h-14 w-14 object-contain sm:h-18 sm:w-18" />
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-contain drop-shadow-[0_12px_18px_rgba(9,43,103,0.22)] mix-blend-multiply brightness-[1.04]"
+                      />
                       {isMatched && (
-                        <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#2DC66E] text-white">
-                          <Check className="h-4 w-4 stroke-[3]" />
-                        </span>
+                        <img
+                          src="/assets/vocabulary/level2/ui/icon-correct.png"
+                          alt="Correct"
+                          className="vocab-badge-pop absolute -top-1 -right-1 h-11 w-11 object-contain drop-shadow-md"
+                        />
+                      )}
+                      {isWrong && (
+                        <img
+                          src="/assets/vocabulary/level2/ui/icon-wrong.png"
+                          alt="Try again"
+                          className="vocab-badge-pop absolute -top-1 -right-1 h-11 w-11 object-contain drop-shadow-md"
+                        />
                       )}
                     </button>
                   );
