@@ -33,6 +33,17 @@ class Level1AudioManager {
       correct.preload = 'auto';
       wrong.preload = 'auto';
       this.feedbackAudios = { correct, wrong };
+      // Preload ElevenLabs British English A1 instruction voiceovers
+      this.preload([
+        '/assets/vocabulary/audio/instructions/say.mp3',
+        '/assets/vocabulary/audio/instructions/find.mp3',
+        '/assets/vocabulary/audio/instructions/match.mp3',
+        '/assets/vocabulary/audio/instructions/where_is.mp3',
+        '/assets/vocabulary/audio/instructions/pop.mp3',
+        '/assets/vocabulary/audio/instructions/odd_one.mp3',
+        '/assets/vocabulary/audio/instructions/missing.mp3',
+        '/assets/vocabulary/audio/instructions/choose.mp3',
+      ]);
     }
   }
 
@@ -206,10 +217,10 @@ class Level1AudioManager {
     this.stop();
     const myRun = this.runId;
     this.setPlaying(true);
-    const promptUrl = `https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/instructions/${promptKey}.mp3`;
+    const promptUrl = `/assets/vocabulary/audio/instructions/${promptKey}.mp3`;
     await this.playUrlSingle(promptUrl, undefined, myRun);
     if (myRun === this.runId) {
-      await new Promise((r) => window.setTimeout(r, 120));
+      await new Promise((r) => window.setTimeout(r, 140));
     }
     if (myRun === this.runId) {
       await this.playUrlSingle(audioUrl, wordName, myRun);
@@ -223,7 +234,7 @@ class Level1AudioManager {
     this.stop();
     const myRun = this.runId;
     this.setPlaying(true);
-    await this.playUrlSingle(`https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/instructions/${promptKey}.mp3`, fallbackText, myRun);
+    await this.playUrlSingle(`/assets/vocabulary/audio/instructions/${promptKey}.mp3`, fallbackText, myRun);
     if (myRun === this.runId) {
       this.setPlaying(false);
     }
