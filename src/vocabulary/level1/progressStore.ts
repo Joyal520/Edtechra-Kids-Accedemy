@@ -24,6 +24,8 @@ export interface WordMasteryRecord {
 
 export interface GroupProgressRecord {
   completedStages: CoreStageId[];
+  introducedItemIds?: string[];
+  learnStepIndex?: number;
   stars: number;
   completed: boolean;
 }
@@ -175,6 +177,63 @@ export function getWeakItemIds(unitId: string, candidateIds: string[]): string[]
     .sort((a, b) => (u.itemStruggleCounts[b] ?? 0) - (u.itemStruggleCounts[a] ?? 0));
 }
 
+export function isGroupLearnCompleted(unitId: string, groupIndex: number): boolean {
+  const unit = getUnitProgress(unitId);
+  const gp = unit.groupProgress[groupIndex];
+  return Boolean(gp?.completedStages?.includes('listen-learn'));
+}
+
+export function isGroupStageUnlocked(
+  unitId: string,
+  groupIndex: number,
+  stageId: CoreStageId
+): boolean {
+  if (stageId === 'listen-learn') return true;
+  const unit = getUnitProgress(unitId);
+  const done = unit.groupProgress[groupIndex]?.completedStages ?? [];
+  if (!done.includes('listen-learn')) return false;
+  const idx = CORE_GROUP_STAGES.findIndex((s) => s.id === stageId);
+  if (idx <= 0) return true;
+  const prevId = CORE_GROUP_STAGES[idx - 1].id as CoreStageId;
+  return done.includes(prevId);
+}
+
+export function getNextStageForGroup(unitId: string, groupIndex: number): CoreStageId {
+  const unit = getUnitProgress(unitId);
+  const done = unit.groupProgress[groupIndex]?.completedStages ?? [];
+  if (!done.includes('listen-learn')) return 'listen-learn';
+  const next = CORE_GROUP_STAGES.find((s) => !done.includes(s.id as CoreStageId));
+  return (next?.id as CoreStageId) ?? 'listen-learn';
+}
+
+export function recordGroupWordIntroduced(
+  unitId: string,
+  groupIndex: number,
+  itemId: string,
+  nextStepIndex: number
+): UnitProgress {
+  const state = loadLevel1Progress();
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  const gp = unit.groupProgress[groupIndex] ?? {
+    completedStages: [],
+    introducedItemIds: [],
+    learnStepIndex: 0,
+    stars: 0,
+    completed: false,
+  };
+  const prevIntro = Array.isArray(gp.introducedItemIds) ? gp.introducedItemIds : [];
+  gp.introducedItemIds = prevIntro.includes(itemId) ? prevIntro : [...prevIntro, itemId];
+  gp.learnStepIndex = Math.max(gp.learnStepIndex ?? 0, nextStepIndex);
+  unit.groupProgress[groupIndex] = gp;
+  if (!unit.learnedItemIds.includes(itemId)) {
+    unit.learnedItemIds = [...unit.learnedItemIds, itemId];
+  }
+  unit.updatedAt = new Date().toISOString();
+  state.units[unitId] = unit;
+  saveLevel1Progress(state);
+  return unit;
+}
+
 export function markItemsLearned(unitId: string, itemIds: string[]): UnitProgress {
   const state = loadLevel1Progress();
   const unit = normalizeUnit(unitId, state.units[unitId]);
@@ -232,6 +291,10 @@ export function markGroupStageCompleted(
   const gp = unit.groupProgress[groupIndex] ?? { completedStages: [], stars: 0, completed: false };
   if (!gp.completedStages.includes(stage)) {
     gp.completedStages = [...gp.completedStages, stage];
+  }
+  if (stage === 'listen-learn') {
+    gp.introducedItemIds = [...new Set([...(gp.introducedItemIds ?? []), ...itemIdsInGroup])];
+    gp.learnStepIndex = 0;
   }
   if (gp.completedStages.length >= CORE_GROUP_STAGES.length) {
     gp.completed = true;

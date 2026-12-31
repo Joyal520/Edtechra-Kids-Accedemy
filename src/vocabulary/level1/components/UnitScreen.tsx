@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { ArrowLeft, Award, CheckCircle2, Play, RotateCcw, Sparkles, Star, Volume2 } from 'lucide-react';
+import { ArrowLeft, Award, CheckCircle2, Lock, Play, RotateCcw, Sparkles, Star, Volume2 } from 'lucide-react';
 import type { Level1Unit } from '../../../data/level1Vocabulary';
 import { audioManager } from '../audioManager';
 import {
   CORE_GROUP_STAGES,
   getMasteredItemIds,
+  getNextStageForGroup,
   getUnitProgress,
+  isGroupStageUnlocked,
   setUnitSessionIndex,
   type ActivityId,
   type CoreStageId,
@@ -44,9 +46,9 @@ export function UnitScreen({ unit, onBack, onStartActivity }: UnitScreenProps) {
     completed: false,
   };
 
-  const nextStage: CoreStageId =
-    (CORE_GROUP_STAGES.find((s) => !activeGp.completedStages.includes(s.id as CoreStageId))?.id as CoreStageId) ??
-    'listen-learn';
+  const nextStage: CoreStageId = getNextStageForGroup(unit.id, selectedGroup);
+  const hasStartedGroup =
+    activeGp.completedStages.length > 0 || (activeGp.introducedItemIds?.length ?? 0) > 0;
 
   const selectGroup = (gIdx: number) => {
     setSelectedGroup(gIdx);
@@ -125,7 +127,7 @@ export function UnitScreen({ unit, onBack, onStartActivity }: UnitScreenProps) {
             <span>
               {activeGp.completed
                 ? `Replay Group ${selectedGroup + 1}`
-                : activeGp.completedStages.length > 0
+                : hasStartedGroup
                 ? `Continue Group ${selectedGroup + 1}`
                 : `Start Group ${selectedGroup + 1}`}
             </span>
@@ -256,32 +258,38 @@ export function UnitScreen({ unit, onBack, onStartActivity }: UnitScreenProps) {
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {CORE_GROUP_STAGES.map((stage) => {
-            const done = activeGp.completedStages.includes(stage.id as CoreStageId);
+            const stageId = stage.id as CoreStageId;
+            const done = activeGp.completedStages.includes(stageId);
+            const unlocked = isGroupStageUnlocked(unit.id, selectedGroup, stageId);
             return (
               <button
                 key={stage.id}
                 type="button"
+                disabled={!unlocked}
                 onClick={() => {
+                  if (!unlocked) return;
                   setUnitSessionIndex(unit.id, selectedGroup);
                   onStartActivity(stage.id, selectedGroup);
                 }}
-                className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 p-4 text-center transition-all hover:-translate-y-0.5 ${
-                  done
-                    ? 'border-[#2DC66E] bg-[#EEF8F4]'
-                    : 'border-[#EADBC8] bg-[#FFFDF9] hover:border-[#FFC629]'
+                className={`flex flex-col items-center rounded-2xl border-2 p-4 text-center transition-all ${
+                  !unlocked
+                    ? 'cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] opacity-60'
+                    : done
+                    ? 'cursor-pointer border-[#2DC66E] bg-[#EEF8F4] hover:-translate-y-0.5'
+                    : 'cursor-pointer border-[#EADBC8] bg-[#FFFDF9] hover:-translate-y-0.5 hover:border-[#FFC629]'
                 }`}
               >
                 <div
-                  style={{ backgroundColor: stage.color }}
+                  style={{ backgroundColor: unlocked ? stage.color : '#E2E8F0' }}
                   className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl font-display text-lg font-extrabold text-[#092B67]"
                 >
-                  0{stage.order}
+                  {unlocked ? `0${stage.order}` : <Lock className="h-5 w-5 text-[#64748B]" />}
                 </div>
                 <span className="font-display text-sm font-extrabold text-[#092B67] sm:text-base">
                   {stage.title}
                 </span>
                 <span className="mt-0.5 text-[11px] font-semibold text-[#4A6082]">
-                  {STAGE_SUBTITLES[stage.id as CoreStageId]}
+                  {STAGE_SUBTITLES[stageId]}
                 </span>
                 {done && (
                   <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#1D7A4C]">

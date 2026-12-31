@@ -15,11 +15,13 @@ import {
   addTimeSpent,
   CORE_GROUP_STAGES,
   getUnitProgress,
+  isGroupLearnCompleted,
   markActivityCompleted,
   markGroupStageCompleted,
   markItemsLearned,
   markReviewCompleted,
   recordAttempt,
+  recordGroupWordIntroduced,
   recordWordStageResult,
   setUnitSessionIndex,
   type ActivityId,
@@ -42,16 +44,25 @@ interface ActivityRunnerProps {
   activityId: ActivityId;
   sessionIndex: number;
   onExit: () => void;
-  onComplete: (nextActivityId?: ActivityId) => void;
+  onComplete: (nextActivityId?: ActivityId, nextSessionIndex?: number) => void;
 }
 
 export function ActivityRunner({
   unit,
-  activityId,
+  activityId: requestedActivityId,
   sessionIndex,
   onExit,
   onComplete,
 }: ActivityRunnerProps) {
+  // Hard progression guard: a group can NEVER enter practice stages before Listen and Learn is completed
+  const isPracticeStage =
+    requestedActivityId === 'listen-find' ||
+    requestedActivityId === 'listen-match' ||
+    requestedActivityId === 'flip-memory';
+  const activityId: ActivityId =
+    isPracticeStage && !isGroupLearnCompleted(unit.id, sessionIndex)
+      ? 'listen-learn'
+      : requestedActivityId;
   const [roundIdx, setRoundIdx] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
   const [successId, setSuccessId] = useState<string | null>(null);
@@ -85,8 +96,16 @@ export function ActivityRunner({
     };
   }, [unit.id, activityId, sessionIndex]);
 
+  // Group words (5 words per group)
+  const groupItems = useMemo(() => getSessionItems(unit, sessionIndex), [unit, sessionIndex]);
+
   useEffect(() => {
-    setRoundIdx(0);
+    let initialStep = 0;
+    if (activityId === 'listen-learn' && !isGroupLearnCompleted(unit.id, sessionIndex)) {
+      const savedStep = getUnitProgress(unit.id).groupProgress[sessionIndex]?.learnStepIndex ?? 0;
+      initialStep = Math.min(Math.max(0, groupItems.length - 1), Math.max(0, savedStep));
+    }
+    setRoundIdx(initialStep);
     setCelebrate(false);
     setSuccessId(null);
     setWrongId(null);
@@ -102,10 +121,7 @@ export function ActivityRunner({
     setMatchedItemIds([]);
     setMemoryLocked(false);
     setMemoryMissedItemIds([]);
-  }, [activityId, sessionIndex, unit.id]);
-
-  // Group words (5 words per group)
-  const groupItems = useMemo(() => getSessionItems(unit, sessionIndex), [unit, sessionIndex]);
+  }, [activityId, sessionIndex, unit.id, groupItems.length]);
 
   // Round data per stage
   const findRounds = useMemo(
@@ -204,12 +220,20 @@ export function ActivityRunner({
     setWrongId(null);
     setRetriedRound(false);
     setCelebrate(false);
+    if (activityId === 'listen-learn' && groupItems[roundIdx]) {
+      recordGroupWordIntroduced(
+        unit.id,
+        sessionIndex,
+        groupItems[roundIdx].id,
+        Math.min(Math.max(0, groupItems.length - 1), roundIdx + 1)
+      );
+    }
     if (roundIdx + 1 >= totalSteps) {
       finishActivity();
     } else {
       setRoundIdx((prev) => prev + 1);
     }
-  }, [roundIdx, totalSteps, finishActivity]);
+  }, [activityId, groupItems, roundIdx, unit.id, sessionIndex, totalSteps, finishActivity]);
 
   // Keyboard navigation for Stage 1: Listen and Learn
   useEffect(() => {
@@ -481,11 +505,25 @@ export function ActivityRunner({
                 type="button"
                 onClick={() => {
                   setUnitSessionIndex(unit.id, sessionIndex + 1);
-                  onExit();
+                  onComplete('listen-learn', sessionIndex + 1);
                 }}
                 className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-md transition-transform hover:-translate-y-0.5"
               >
-                <span>Unlock Group {sessionIndex + 2}</span>
+                <span>Start Group {sessionIndex + 2}</span>
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            )}
+
+            {activityId === 'group-review' && hasNextGroup && (
+              <button
+                type="button"
+                onClick={() => {
+                  setUnitSessionIndex(unit.id, sessionIndex + 1);
+                  onComplete('listen-learn', sessionIndex + 1);
+                }}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-md transition-transform hover:-translate-y-0.5"
+              >
+                <span>Start Group {sessionIndex + 2}</span>
                 <ArrowRight className="h-5 w-5" />
               </button>
             )}
@@ -595,14 +633,17 @@ export function ActivityRunner({
                 <button
                   type="button"
                   onClick={playWordOnly}
-                  aria-label="Listen to picture"
-                  className="group flex aspect-square w-full max-w-[300px] cursor-pointer items-center justify-center rounded-[34px] border-[5px] border-[#FFC629] bg-white p-6 shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:max-w-[380px] sm:rounded-[40px] sm:p-8"
+                  aria-label={`Listen to ${item.name}`}
+                  className="group flex aspect-square w-full max-w-[300px] cursor-pointer flex-col items-center justify-center rounded-[34px] border-[5px] border-[#FFC629] bg-white p-5 shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:max-w-[380px] sm:rounded-[40px] sm:p-7"
                 >
                   <img
                     src={item.image}
-                    alt="Vocabulary illustration"
-                    className="animate-gentle-float h-full w-full object-contain mix-blend-multiply brightness-[1.05] contrast-[1.05]"
+                    alt={item.name}
+                    className="animate-gentle-float h-4/5 w-full object-contain mix-blend-multiply brightness-[1.05] contrast-[1.05]"
                   />
+                  <span className="mt-2 font-display text-2xl font-extrabold text-[#092B67] sm:text-3xl">
+                    {item.name}
+                  </span>
                 </button>
 
                 <button

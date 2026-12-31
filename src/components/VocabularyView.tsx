@@ -48,11 +48,11 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
           activityId={activeL1Activity.activityId}
           sessionIndex={activeL1Activity.sessionIndex}
           onExit={() => setActiveL1Activity(null)}
-          onComplete={(nextId) => {
+          onComplete={(nextId, nextSessionIndex) => {
             if (nextId) {
               setActiveL1Activity({
                 activityId: nextId,
-                sessionIndex: activeL1Activity.sessionIndex,
+                sessionIndex: nextSessionIndex ?? activeL1Activity.sessionIndex,
               });
             } else {
               setActiveL1Activity(null);
