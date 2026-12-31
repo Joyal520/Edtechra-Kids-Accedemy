@@ -20,6 +20,7 @@ import {
   type Level2CoreActivityId,
 } from '../progressStore';
 import { getL2SessionItems, getL2TotalSessions } from '../questionEngine';
+import { level2AudioManager } from '../level2AudioManager';
 import { AudioControlsBar } from '../../level1/components/AudioControlsBar';
 
 interface Level2UnitScreenProps {
@@ -80,7 +81,7 @@ export function Level2UnitScreen({ unit, onBack, onStartActivity }: Level2UnitSc
           <ArrowLeft className="h-4 w-4 text-[#1261C9]" />
           <span>Level 2 Units</span>
         </button>
-        <AudioControlsBar showReplay={false} />
+        <AudioControlsBar showReplay={false} controller={level2AudioManager} />
       </div>
 
       {/* Unit Hero Card */}

@@ -1,34 +1,43 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { audioManager } from '../audioManager';
+import type { AudioController } from '../../level2/level2AudioManager';
 
 interface AudioControlsBarProps {
   onReplay?: () => void;
   showReplay?: boolean;
+  controller?: AudioController;
 }
 
-export function AudioControlsBar({ onReplay, showReplay = true }: AudioControlsBarProps) {
-  const [playing, setPlaying] = useState(audioManager.isPlaying());
-  const [muted, setMuted] = useState(audioManager.isMuted());
-  const [volume, setVolume] = useState(audioManager.getVolume());
+export function AudioControlsBar({
+  onReplay,
+  showReplay = true,
+  controller = audioManager,
+}: AudioControlsBarProps) {
+  const [playing, setPlaying] = useState(controller.isPlaying());
+  const [muted, setMuted] = useState(controller.isMuted());
+  const [volume, setVolume] = useState(controller.getVolume());
 
   useEffect(() => {
-    return audioManager.subscribe(setPlaying);
-  }, []);
+    setPlaying(controller.isPlaying());
+    setMuted(controller.isMuted());
+    setVolume(controller.getVolume());
+    return controller.subscribe(setPlaying);
+  }, [controller]);
 
   const toggleMute = () => {
     const next = !muted;
     setMuted(next);
-    audioManager.setMuted(next);
+    controller.setMuted(next);
   };
 
   const handleVolume = (val: number) => {
     setVolume(val);
     if (muted && val > 0) {
       setMuted(false);
-      audioManager.setMuted(false);
+      controller.setMuted(false);
     }
-    audioManager.setVolume(val);
+    controller.setVolume(val);
   };
 
   return (

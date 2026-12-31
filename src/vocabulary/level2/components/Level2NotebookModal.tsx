@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { BookMarked, ImageOff, Volume2, X } from 'lucide-react';
 import { LEVEL2_UNITS } from '../../../data/level2Vocabulary';
-import { audioManager } from '../../level1/audioManager';
+import { level2AudioManager } from '../level2AudioManager';
 import { loadLevel2Progress } from '../progressStore';
 
 interface Level2NotebookModalProps {
@@ -120,11 +120,7 @@ export function Level2NotebookModal({ open, onClose }: Level2NotebookModalProps)
                     <h3 className="font-display text-lg font-bold text-[#3B2F2F]">{item.name}</h3>
                     <button
                       type="button"
-                      onClick={() =>
-                        item.audio
-                          ? audioManager.playWord(item.audio, item.name)
-                          : audioManager.playClue(item.name)
-                      }
+                      onClick={() => level2AudioManager.playWord(item.audio, item.name)}
                       aria-label={`Hear ${item.name}`}
                       className="cursor-pointer text-[#F28B55]"
                     >

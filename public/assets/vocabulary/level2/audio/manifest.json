@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-31T07:00:28.243Z",
+  "provider": "elevenlabs",
+  "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+  "voiceName": "Alice (British English Female)",
+  "modelId": "eleven_multilingual_v2",
+  "voiceSettings": {
+    "stability": 0.7,
+    "similarity_boost": 0.8,
+    "style": 0.2,
+    "use_speaker_boost": true,
+    "speed": 0.82
+  },
+  "stats": {
+    "totalItems": 492,
+    "uniqueReusedR2": 166,
+    "staticClipsTotal": 14,
+    "generatedStatic": 0,
+    "skippedStatic": 14,
+    "generatedVocab": 61,
+    "skippedVocab": 231,
+    "updatedItems": 62,
+    "stillMissingAudio": 0,
+    "failedCount": 0
+  },
+  "failed": []
+}
