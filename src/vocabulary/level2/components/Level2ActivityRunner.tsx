@@ -13,7 +13,6 @@ import {
 import type { Level2Unit, Level2VocabItem } from '../../../data/level2Vocabulary';
 import { audioManager } from '../../level1/audioManager';
 import { AudioControlsBar } from '../../level1/components/AudioControlsBar';
-import { ConfettiBurst } from '../../level1/components/ConfettiBurst';
 import {
   addLevel2TimeSpent,
   getLevel2UnitProgress,
@@ -377,7 +376,6 @@ export function Level2ActivityRunner({
 
     return (
       <div className="relative mx-auto flex min-h-[75vh] max-w-lg flex-col items-center justify-center px-4 py-10 text-center">
-        <ConfettiBurst active={true} />
         <div className="storybook-shadow w-full rounded-[32px] border-2 border-[#B9DDF0] bg-white p-8">
           <div className="mb-3 flex justify-center gap-2">
             {[1, 2, 3].map((s) => (
@@ -443,8 +441,6 @@ export function Level2ActivityRunner({
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-76px)] max-w-5xl flex-col px-4 py-5 pb-16 sm:px-6">
-      <ConfettiBurst active={celebrate} />
-
       {/* Consistent Pastel Top Bar */}
       <div className="mb-6 flex items-center justify-between gap-3">
         <button
@@ -565,9 +561,17 @@ export function Level2ActivityRunner({
                   >
                     <ItemVisual image={item.image} alt="" />
                     {isOk && (
-                      <span className="vocab-badge-pop absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white">
-                        <Check className="h-5 w-5 stroke-[3]" />
-                      </span>
+                      <>
+                        <span className="vocab-badge-pop absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#2DC66E] text-white shadow-md">
+                          <Check className="h-5 w-5 stroke-[3]" />
+                        </span>
+                        <span className="vocab-sparkle-star pointer-events-none absolute -top-3 left-1/3 text-[#FFC629]">
+                          <Star className="h-5 w-5 fill-[#FFC629]" />
+                        </span>
+                        <span className="vocab-sparkle-star pointer-events-none absolute top-1 left-2/3 text-[#FFE066]">
+                          <Star className="h-4 w-4 fill-[#FFE066]" />
+                        </span>
+                      </>
                     )}
                     {isNo && (
                       <span className="vocab-badge-pop absolute -top-2.5 -right-2.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#EF4444] text-white">

@@ -753,11 +753,17 @@ export function ActivityRunner({
                 })}
               </div>
 
-              {/* Right Column: 4 Borderless Illustrations Directly on Meadow Background */}
-              <div className="mx-auto grid w-full max-w-[420px] grid-cols-2 place-items-center gap-6 sm:gap-8">
-                {matchRounds[roundIdx].pictureItems.map((item) => {
+              {/* Right Column: 4 Framed Picture Cards (Pink, Green, Blue, Orange ribbon frames!) */}
+              <div className="mx-auto grid w-full max-w-[420px] grid-cols-2 place-items-center gap-4 sm:gap-6">
+                {matchRounds[roundIdx].pictureItems.map((item, picIdx) => {
                   const isMatched = matchedIds.includes(item.id);
                   const isWrong = matchWrongPicId === item.id;
+                  const normalFrames = ['pink', 'green', 'blue', 'orange'];
+                  const frameName = isMatched
+                    ? 'correct'
+                    : isWrong
+                    ? 'wrong'
+                    : normalFrames[picIdx % normalFrames.length];
                   return (
                     <button
                       key={`pic-${item.id}`}
@@ -777,35 +783,27 @@ export function ActivityRunner({
                         }
                       }}
                       aria-label={item.name}
-                      className={`relative flex aspect-square w-full max-w-[170px] cursor-pointer items-center justify-center p-2 transition-all duration-200 ${
+                      className={`relative flex aspect-square w-full max-w-[186px] cursor-pointer items-center justify-center transition-all duration-200 ${
                         isMatched
-                          ? 'scale-105 opacity-85'
+                          ? 'scale-[1.03]'
                           : isWrong
                           ? 'vocab-card-wrong'
                           : selectedAudioId
-                          ? 'hover:scale-110 active:scale-95'
-                          : 'hover:scale-105 active:scale-95'
+                          ? 'hover:scale-105 active:scale-95'
+                          : 'hover:scale-[1.03] active:scale-95'
                       }`}
                     >
                       <img
+                        src={`/assets/vocabulary/level2/ui/frames/frame-${frameName}.png`}
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-contain drop-shadow-md"
+                      />
+                      <img
                         src={item.image}
                         alt={item.name}
-                        className="h-full w-full object-contain drop-shadow-[0_12px_18px_rgba(9,43,103,0.22)] mix-blend-multiply brightness-[1.04]"
+                        className="relative z-10 h-[62%] w-[62%] translate-y-[4%] object-contain"
                       />
-                      {isMatched && (
-                        <img
-                          src="/assets/vocabulary/level2/ui/icon-correct.png"
-                          alt="Correct"
-                          className="vocab-badge-pop absolute -top-1 -right-1 h-11 w-11 object-contain drop-shadow-md"
-                        />
-                      )}
-                      {isWrong && (
-                        <img
-                          src="/assets/vocabulary/level2/ui/icon-wrong.png"
-                          alt="Try again"
-                          className="vocab-badge-pop absolute -top-1 -right-1 h-11 w-11 object-contain drop-shadow-md"
-                        />
-                      )}
                     </button>
                   );
                 })}
