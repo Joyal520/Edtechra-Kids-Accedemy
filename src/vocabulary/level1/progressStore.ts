@@ -235,12 +235,21 @@ export function markGroupStageCompleted(
   }
   if (gp.completedStages.length >= CORE_GROUP_STAGES.length) {
     gp.completed = true;
-    const cleanCount = itemIdsInGroup.filter((id) => {
+    // Aggregate performance across all 3 interactive stages per word (not all-or-nothing)
+    let points = 0;
+    const maxPoints = Math.max(1, itemIdsInGroup.length * 3);
+    for (const id of itemIdsInGroup) {
       const m = unit.wordMastery[id];
-      return m && m.listenFind === 'mastered' && m.listenMatch === 'mastered' && m.flipMemory === 'mastered';
-    }).length;
-    const ratio = itemIdsInGroup.length > 0 ? cleanCount / itemIdsInGroup.length : 1;
-    gp.stars = Math.max(gp.stars, ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1);
+      if (!m) continue;
+      if (m.listenFind === 'mastered') points += 1;
+      else if (m.listenFind === 'needs_review') points += 0.6;
+      if (m.listenMatch === 'mastered') points += 1;
+      else if (m.listenMatch === 'needs_review') points += 0.6;
+      // Memory card discovery naturally involves flipping unknown cards, so completing a pair counts fairly
+      if (m.flipMemory === 'mastered' || m.flipMemory === 'needs_review') points += 1;
+    }
+    const pct = Math.round((points / maxPoints) * 100);
+    gp.stars = Math.max(gp.stars, pct >= 90 ? 3 : pct >= 70 ? 2 : 1);
   }
   unit.groupProgress[groupIndex] = gp;
   if (!unit.completedActivityIds.includes(stage)) {

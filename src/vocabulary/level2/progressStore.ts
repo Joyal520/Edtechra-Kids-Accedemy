@@ -67,6 +67,9 @@ export interface NotebookEntry {
 export interface Level2GroupProgress {
   completedActivities: Level2CoreActivityId[];
   memoryRotation: number;
+  correctCount: number;
+  totalQuestions: number;
+  scorePct: number;
   stars: number;
   completed: boolean;
 }
@@ -123,7 +126,42 @@ function emptyUnit(unitId: string): Level2UnitProgress {
 }
 
 function emptyGroup(): Level2GroupProgress {
-  return { completedActivities: [], memoryRotation: 0, stars: 0, completed: false };
+  return {
+    completedActivities: [],
+    memoryRotation: 0,
+    correctCount: 0,
+    totalQuestions: 0,
+    scorePct: 0,
+    stars: 0,
+    completed: false,
+  };
+}
+
+export function calculateL2Stars(pct: number): 1 | 2 | 3 {
+  if (pct >= 90) return 3;
+  if (pct >= 70) return 2;
+  return 1;
+}
+
+export function recordLevel2GroupQuestion(
+  unitId: string,
+  groupIndex: number,
+  isCorrect: boolean
+) {
+  const state = loadLevel2Progress();
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  const rawGp = unit.groupProgress[groupIndex];
+  const gp: Level2GroupProgress = {
+    ...emptyGroup(),
+    ...rawGp,
+  };
+  gp.totalQuestions += 1;
+  if (isCorrect) gp.correctCount += 1;
+  gp.scorePct = gp.totalQuestions > 0 ? Math.round((gp.correctCount / gp.totalQuestions) * 100) : 100;
+  unit.groupProgress[groupIndex] = gp;
+  unit.updatedAt = new Date().toISOString();
+  state.units[unitId] = unit;
+  saveLevel2Progress(state);
 }
 
 function normalizeUnit(unitId: string, raw?: Partial<Level2UnitProgress>): Level2UnitProgress {
@@ -297,7 +335,10 @@ export function markLevel2GroupActivityCompleted(
 ) {
   const state = loadLevel2Progress();
   const unit = normalizeUnit(unitId, state.units[unitId]);
-  const gp = unit.groupProgress[groupIndex] ?? emptyGroup();
+  const gp: Level2GroupProgress = {
+    ...emptyGroup(),
+    ...unit.groupProgress[groupIndex],
+  };
   if (!gp.completedActivities.includes(activityId)) {
     gp.completedActivities = [...gp.completedActivities, activityId];
   }
@@ -306,9 +347,11 @@ export function markLevel2GroupActivityCompleted(
   }
   if (gp.completedActivities.length >= LEVEL2_CORE_ACTIVITIES.length) {
     gp.completed = true;
-    gp.stars = Math.max(gp.stars, 3);
+    const pct = gp.totalQuestions > 0 ? Math.round((gp.correctCount / gp.totalQuestions) * 100) : 100;
+    gp.scorePct = pct;
+    gp.stars = calculateL2Stars(pct);
     unit.starsEarned = Object.values({ ...unit.groupProgress, [groupIndex]: gp }).reduce(
-      (s, g) => s + g.stars,
+      (s, g) => s + (g.stars || 0),
       0
     );
     // Automatically advance currentSessionIndex to next group when unlocked

@@ -21,6 +21,7 @@ import {
   markLevel2ItemsIntroduced,
   markLevel2ReviewCompleted,
   recordLevel2Attempt,
+  recordLevel2GroupQuestion,
   type Level2ActivityId,
   type Level2CoreActivityId,
 } from '../progressStore';
@@ -262,6 +263,7 @@ export function Level2ActivityRunner({
     if (successId) return;
     if (chosen.id === target.id) {
       recordLevel2Attempt(unit.id, target.id, true, stage, retried);
+      recordLevel2GroupQuestion(unit.id, sessionIndex, true);
       setSuccessId(chosen.id);
       setCelebrate(true);
       audioManager.playFeedback('correct');
@@ -281,6 +283,7 @@ export function Level2ActivityRunner({
     if (Object.values(matchedMap).includes(wordId)) return; // prevent duplicate matching
     if (wordId === pictureItem.id) {
       recordLevel2Attempt(unit.id, pictureItem.id, true, 'word-picture-match', false);
+      recordLevel2GroupQuestion(unit.id, sessionIndex, true);
       const next = { ...matchedMap, [pictureItem.id]: wordId };
       setMatchedMap(next);
       setSelectedWordId(null);
@@ -315,6 +318,7 @@ export function Level2ActivityRunner({
       const c2 = memoryDeck.find((c) => c.uid === next[1]);
       if (c1 && c2 && c1.itemId === c2.itemId && c1.kind !== c2.kind) {
         recordLevel2Attempt(unit.id, c1.itemId, true, 'memory-match', false);
+        recordLevel2GroupQuestion(unit.id, sessionIndex, true);
         const nextMatched = [...memMatchedIds, c1.itemId];
         setMemMatchedIds(nextMatched);
         setCelebrate(true);
@@ -343,6 +347,7 @@ export function Level2ActivityRunner({
     if (successId) return;
     if (letter === expected) {
       recordLevel2Attempt(unit.id, item.id, true, 'missing-letter', retried);
+      recordLevel2GroupQuestion(unit.id, sessionIndex, true);
       setFilledLetter(letter);
       setSuccessId(letter);
       setCelebrate(true);
@@ -373,13 +378,30 @@ export function Level2ActivityRunner({
     const showGroupUnlocked = activeId === 'missing-letter' && sessionIndex + 1 < totalGroups;
     const showRevisionPrompt =
       activeId === 'missing-letter' && ((sessionIndex + 1) % 2 === 0 || sessionIndex === totalGroups - 1);
+    const gp = getLevel2UnitProgress(unit.id).groupProgress[sessionIndex];
+    const earnedStars = gp?.completed ? Math.max(1, Math.min(3, gp.stars || 3)) : 3;
+    const scorePct = gp?.totalQuestions ? gp.scorePct : 100;
+    const starMsg =
+      earnedStars === 3
+        ? 'Amazing! Perfect work!'
+        : earnedStars === 2
+        ? 'Great job! Keep practising!'
+        : "Well done! Let's practise again!";
 
     return (
       <div className="relative mx-auto flex min-h-[75vh] max-w-lg flex-col items-center justify-center px-4 py-10 text-center">
         <div className="storybook-shadow w-full rounded-[32px] border-2 border-[#B9DDF0] bg-white p-8">
           <div className="mb-3 flex justify-center gap-2">
-            {[1, 2, 3].map((s) => (
-              <Star key={s} className="h-10 w-10 fill-[#FFC629] text-[#E0A800]" />
+            {[0, 1, 2].map((s) => (
+              <Star
+                key={s}
+                style={{ animationDelay: `${s * 140}ms` }}
+                className={`vocab-badge-pop h-11 w-11 ${
+                  s < earnedStars
+                    ? 'fill-[#FFC629] text-[#E0A800]'
+                    : 'fill-[#F1F5F9] text-[#CBD5E1]'
+                }`}
+              />
             ))}
           </div>
           <h2 className="font-display text-3xl font-extrabold text-[#092B67]">
@@ -389,8 +411,9 @@ export function Level2ActivityRunner({
               ? 'Revision Complete!'
               : 'Well Done!'}
           </h2>
-          <p className="mt-1 text-sm font-semibold text-[#4A6082]">
-            {unit.title} • {currentMeta.title}
+          <p className="mt-1 text-sm font-bold text-[#1D7A4C]">{starMsg}</p>
+          <p className="mt-0.5 text-xs font-semibold text-[#4A6082]">
+            {unit.title} • {currentMeta.title} • Score: {scorePct}%
           </p>
 
           <div className="mt-6 flex flex-col gap-3">
