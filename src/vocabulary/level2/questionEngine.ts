@@ -20,191 +20,167 @@ export function getL2SessionItems(unit: Level2Unit, sessionIndex: number): Level
   const safe = ((sessionIndex % total) + total) % total;
   const start = safe * L2_SESSION_SIZE;
   const slice = unit.items.slice(start, start + L2_SESSION_SIZE);
-  if (slice.length >= 4 || unit.items.length <= 4) return slice;
-  const needed = Math.min(5, unit.items.length) - slice.length;
+  if (slice.length >= L2_SESSION_SIZE || unit.items.length <= L2_SESSION_SIZE) return slice;
+  const needed = Math.min(L2_SESSION_SIZE, unit.items.length) - slice.length;
   const earlier = unit.items.slice(0, start);
   return [...slice, ...shuffle(earlier).slice(0, needed)];
 }
 
-export function pickTargets(pool: Level2VocabItem[], count: number): Level2VocabItem[] {
-  const out: Level2VocabItem[] = [];
-  let bag = shuffle(pool);
-  while (out.length < count) {
-    if (bag.length === 0) bag = shuffle(pool);
-    const next = bag.shift();
-    if (next) out.push(next);
-  }
-  return out;
+export function getL2CumulativeItems(unit: Level2Unit, throughGroupIdx: number): Level2VocabItem[] {
+  const end = Math.min(unit.items.length, (throughGroupIdx + 1) * L2_SESSION_SIZE);
+  return unit.items.slice(0, end);
 }
 
-export function pickDistractors(pool: Level2VocabItem[], excludeId: string, count: number): Level2VocabItem[] {
+function pickDistractors(pool: Level2VocabItem[], excludeId: string, count: number): Level2VocabItem[] {
   return shuffle(pool.filter((i) => i.id !== excludeId)).slice(0, count);
 }
 
-export type L2QuestionKind =
-  | 'identify'
-  | 'meanings'
-  | 'difference'
-  | 'sentence'
-  | 'think';
-
-export interface L2Question {
-  id: string;
-  kind: L2QuestionKind;
+export interface L2FindRound {
   target: Level2VocabItem;
-  prompt: string;
-  spokenText: string;
-  options: Array<{ id: string; label: string; image: string | null }>;
-  correctId: string;
-  sentenceWithBlank?: string;
-  showImageInPrompt?: boolean;
+  choices: Level2VocabItem[]; // Always 4 randomized picture options when unit has >= 4 items
 }
 
-function makeBlankSentence(item: Level2VocabItem): { display: string; full: string } {
-  const wordRegex = new RegExp(`\\b${item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
-  if (wordRegex.test(item.example)) {
+/**
+ * Activity 2 – Listen and Find: 5 rounds covering all 5 words, 4 randomized picture options each.
+ */
+export function generateL2FindRounds(unit: Level2Unit, sessionIndex: number): L2FindRound[] {
+  const focus = getL2SessionItems(unit, sessionIndex);
+  const pool = unit.items.length >= 4 ? unit.items : focus;
+  return shuffle(focus).map((target) => {
+    const distractors = pickDistractors(pool, target.id, Math.min(3, pool.length - 1));
     return {
-      display: item.example.replace(wordRegex, '______'),
-      full: item.example,
+      target,
+      choices: shuffle([target, ...distractors]),
     };
-  }
+  });
+}
+
+export interface L2WordMatchBoard {
+  pictures: Level2VocabItem[];
+  words: Level2VocabItem[];
+}
+
+/**
+ * Activity 3 – Word and Picture Matching: 5 pictures ↔ 5 shuffled vocabulary words.
+ */
+export function generateL2WordMatchBoard(unit: Level2Unit, sessionIndex: number): L2WordMatchBoard {
+  const focus = getL2SessionItems(unit, sessionIndex);
   return {
-    display: `This picture shows a ______.`,
-    full: `This picture shows a ${item.name.toLowerCase()}.`,
+    pictures: shuffle(focus),
+    words: shuffle(focus),
   };
 }
 
-export function buildIdentifyQuestions(unit: Level2Unit, sessionIdx: number, count = 5): L2Question[] {
-  const focus = getL2SessionItems(unit, sessionIdx);
-  const pool = unit.items.length >= 4 ? unit.items : focus;
-  return pickTargets(focus, count).map((target, idx) => {
-    const distractors = pickDistractors(pool, target.id, Math.min(3, pool.length - 1));
-    const choices = shuffle([target, ...distractors]);
-    return {
-      id: `id-${idx}-${target.id}`,
-      kind: 'identify',
-      target,
-      prompt: target.clue,
-      spokenText: target.clue,
-      options: choices.map((c) => ({ id: c.id, label: c.name, image: c.image })),
-      correctId: target.id,
-      showImageInPrompt: false,
-    };
-  });
+export interface L2MemoryCard {
+  uid: string;
+  itemId: string;
+  kind: 'picture' | 'word';
+  item: Level2VocabItem;
 }
 
-export function buildMeaningsQuestions(unit: Level2Unit, sessionIdx: number, count = 5): L2Question[] {
-  const focus = getL2SessionItems(unit, sessionIdx);
-  const pool = unit.items.length >= 3 ? unit.items : focus;
-  return pickTargets(focus, count).map((target, idx) => {
-    const distractors = pickDistractors(pool, target.id, Math.min(2, pool.length - 1));
-    const choices = shuffle([target, ...distractors]);
-    return {
-      id: `mean-${idx}-${target.id}`,
-      kind: 'meanings',
-      target,
-      prompt: `What does "${target.name}" mean?`,
-      spokenText: `What does ${target.name} mean?`,
-      options: choices.map((c) => ({ id: c.id, label: c.meaning, image: null })),
-      correctId: target.id,
-      showImageInPrompt: false,
-    };
-  });
-}
-
-export function buildDifferenceQuestions(
+/**
+ * Activity 4 – Memory Card Matching: 4 pairs (8 cards: 4 picture cards + 4 written word cards).
+ * Rotates the selected 4 words using `rotationOffset` so the 5th word is always included!
+ */
+export function generateL2MemoryDeck(
   unit: Level2Unit,
-  sessionIdx: number,
-  allItems: Level2VocabItem[],
-  count = 5
-): L2Question[] {
-  const pool = getL2SessionItems(unit, sessionIdx).length >= 3 ? getL2SessionItems(unit, sessionIdx) : unit.items;
-  const outside = allItems.filter(
-    (item) => item.collectionId !== unit.collectionId && item.category !== unit.id && item.image
-  );
-  const fallbackOutside = outside.length >= count
-    ? outside
-    : allItems.filter((item) => item.category !== unit.id);
-
-  return pickTargets(fallbackOutside, count).map((oddItem, idx) => {
-    const same = shuffle(pool).slice(0, 3);
-    const choices = shuffle([...same, oddItem]);
-    return {
-      id: `diff-${idx}-${oddItem.id}`,
-      kind: 'difference',
-      target: oddItem,
-      prompt: 'Which one does not belong with the others?',
-      spokenText: 'Which one does not belong with the others?',
-      options: choices.map((c) => ({ id: c.id, label: c.name, image: c.image })),
-      correctId: oddItem.id,
-      showImageInPrompt: false,
-    };
-  });
+  sessionIndex: number,
+  rotationOffset = 0
+): L2MemoryCard[] {
+  const focus = getL2SessionItems(unit, sessionIndex);
+  let selected: Level2VocabItem[];
+  if (focus.length <= 4) {
+    selected = focus;
+  } else {
+    const start = rotationOffset % focus.length;
+    selected = [0, 1, 2, 3].map((i) => focus[(start + i) % focus.length]);
+  }
+  const deck: L2MemoryCard[] = [];
+  for (const item of selected) {
+    deck.push({ uid: `${item.id}-pic`, itemId: item.id, kind: 'picture', item });
+    deck.push({ uid: `${item.id}-word`, itemId: item.id, kind: 'word', item });
+  }
+  return shuffle(deck);
 }
 
-export function buildSentenceQuestions(unit: Level2Unit, sessionIdx: number, count = 5): L2Question[] {
-  const focus = getL2SessionItems(unit, sessionIdx);
-  const pool = unit.items.length >= 3 ? unit.items : focus;
-  return pickTargets(focus, count).map((target, idx) => {
-    const distractors = pickDistractors(pool, target.id, Math.min(2, pool.length - 1));
-    const choices = shuffle([target, ...distractors]);
-    const { display, full } = makeBlankSentence(target);
-    return {
-      id: `sent-${idx}-${target.id}`,
-      kind: 'sentence',
-      target,
-      prompt: 'Choose the missing word to complete the sentence.',
-      spokenText: full,
-      sentenceWithBlank: display,
-      options: choices.map((c) => ({ id: c.id, label: c.name, image: null })),
-      correctId: target.id,
-      showImageInPrompt: true,
-    };
-  });
+export interface L2MissingLetterRound {
+  item: Level2VocabItem;
+  displayChars: Array<{ char: string; isBlank: boolean }>;
+  missingLetter: string;
+  options: string[]; // 3 randomized uppercase letter options
 }
 
-export function buildThinkQuestions(unit: Level2Unit, sessionIdx: number, count = 5): L2Question[] {
-  const focus = getL2SessionItems(unit, sessionIdx);
-  const pool = unit.items.length >= 4 ? unit.items : focus;
-  return pickTargets(focus, count).map((target, idx) => {
-    const distractors = pickDistractors(pool, target.id, Math.min(3, pool.length - 1));
-    const choices = shuffle([target, ...distractors]);
-    return {
-      id: `think-${idx}-${target.id}`,
-      kind: 'think',
-      target,
-      prompt: target.clue,
-      spokenText: target.clue,
-      options: choices.map((c) => ({ id: c.id, label: c.name, image: c.image })),
-      correctId: target.id,
-      showImageInPrompt: false,
-    };
-  });
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+/**
+ * Activity 5 – Missing Letter Challenge: picks one clear interior letter to blank out (e.g. L _ O N)
+ * with 3 randomized uppercase letter choices.
+ */
+export function buildMissingLetterRound(item: Level2VocabItem): L2MissingLetterRound {
+  const upper = item.name.toUpperCase();
+  // Find eligible A-Z interior indices (avoid spaces, hyphens, or first letter when possible)
+  const candidates: number[] = [];
+  for (let i = 0; i < upper.length; i++) {
+    const ch = upper[i];
+    if (ch >= 'A' && ch <= 'Z') {
+      candidates.push(i);
+    }
+  }
+  const interior = candidates.filter((i) => i > 0 && i < upper.length - 1);
+  const pickPool = interior.length > 0 ? interior : candidates;
+  const blankIdx = pickPool[Math.floor(Math.random() * pickPool.length)] ?? 0;
+  const missingLetter = upper[blankIdx] || 'A';
+
+  const displayChars = Array.from(upper).map((char, idx) => ({
+    char,
+    isBlank: idx === blankIdx,
+  }));
+
+  // Pick 2 distinct wrong uppercase letters
+  const wrongPool = Array.from(ALPHABET).filter((l) => l !== missingLetter);
+  const distractors = shuffle(wrongPool).slice(0, 2);
+
+  return {
+    item,
+    displayChars,
+    missingLetter,
+    options: shuffle([missingLetter, ...distractors]),
+  };
 }
 
-export function buildMatchWordPictureRounds(
+export function generateL2MissingLetterRounds(
   unit: Level2Unit,
-  _sessionIdx: number,
-  rounds = 5
-): Array<{ items: Level2VocabItem[] }> {
-  const pool = unit.items;
-  return Array.from({ length: rounds }).map((_, idx) => {
-    const rotated = [...pool.slice(idx % pool.length), ...pool.slice(0, idx % pool.length)];
-    return {
-      items: shuffle(rotated.slice(0, Math.min(4, pool.length))),
-    };
-  });
+  sessionIndex: number
+): L2MissingLetterRound[] {
+  const focus = getL2SessionItems(unit, sessionIndex);
+  return shuffle(focus).map((item) => buildMissingLetterRound(item));
 }
 
-export function buildChallengeQuestions(
+export type L2RevisionQuestion =
+  | { kind: 'find'; round: L2FindRound }
+  | { kind: 'spell'; round: L2MissingLetterRound };
+
+/**
+ * Cumulative Revision (after Groups 2, 4, and 6): short varied mix of Listen & Find + Missing Letter.
+ */
+export function generateL2RevisionQuestions(
   unit: Level2Unit,
-  sessionIdx: number,
-  allItems: Level2VocabItem[]
-): L2Question[] {
-  const a = buildIdentifyQuestions(unit, sessionIdx, 2);
-  const b = buildMeaningsQuestions(unit, sessionIdx, 2);
-  const c = buildDifferenceQuestions(unit, sessionIdx, allItems, 2);
-  const d = buildSentenceQuestions(unit, sessionIdx, 2);
-  const e = buildThinkQuestions(unit, sessionIdx, 2);
-  return shuffle([...a, ...b, ...c, ...d, ...e]).slice(0, 10);
+  throughGroupIdx: number,
+  maxQuestions = 6
+): L2RevisionQuestion[] {
+  const pool = getL2CumulativeItems(unit, throughGroupIdx);
+  const selected = shuffle(pool).slice(0, Math.min(maxQuestions, pool.length));
+  return selected.map((target, idx) => {
+    if (idx % 2 === 0) {
+      const distractors = pickDistractors(pool, target.id, Math.min(3, pool.length - 1));
+      return {
+        kind: 'find',
+        round: { target, choices: shuffle([target, ...distractors]) },
+      };
+    }
+    return {
+      kind: 'spell',
+      round: buildMissingLetterRound(target),
+    };
+  });
 }

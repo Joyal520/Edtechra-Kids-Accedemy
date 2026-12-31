@@ -1,4 +1,14 @@
+export type Level2CoreActivityId =
+  | 'listen-learn'
+  | 'listen-find'
+  | 'word-picture-match'
+  | 'memory-match'
+  | 'missing-letter';
+
 export type Level2ActivityId =
+  | Level2CoreActivityId
+  | 'group-review'
+  // Legacy IDs preserved for backwards compatibility with older saved progress
   | 'explore-discover'
   | 'listen-identify'
   | 'match-words-pictures'
@@ -17,16 +27,28 @@ export interface Level2ActivityMeta {
   description: string;
 }
 
-export const LEVEL2_ACTIVITIES: Level2ActivityMeta[] = [
-  { id: 'explore-discover', order: 1, title: 'Explore and Discover', shortLabel: 'Explore', color: '#FFD978', description: 'Learn words, meanings & examples' },
-  { id: 'listen-identify', order: 2, title: 'Listen and Identify', shortLabel: 'Identify', color: '#B9DDF0', description: 'Listen to clues & pick the picture' },
-  { id: 'match-words-pictures', order: 3, title: 'Match Words & Pictures', shortLabel: 'Words', color: '#B9DED1', description: 'Drag each word to its image' },
-  { id: 'match-words-meanings', order: 4, title: 'Match Words & Meanings', shortLabel: 'Meanings', color: '#D9CBEF', description: 'Choose the right meaning' },
-  { id: 'find-difference', order: 5, title: 'Find the Difference', shortLabel: 'Odd One', color: '#F28B55', description: 'Spot which item does not belong' },
-  { id: 'complete-sentence', order: 6, title: 'Complete the Sentence', shortLabel: 'Sentence', color: '#76BDB5', description: 'Fill in the missing word' },
-  { id: 'listen-think-answer', order: 7, title: 'Listen, Think & Answer', shortLabel: 'Think', color: '#E98779', description: 'Read or hear a situation & solve it' },
-  { id: 'vocabulary-challenge', order: 8, title: 'Vocabulary Challenge', shortLabel: 'Challenge', color: '#A9C9A5', description: '10-question mixed quiz' },
+export const LEVEL2_CORE_ACTIVITIES: Level2ActivityMeta[] = [
+  { id: 'listen-learn', order: 1, title: 'Listen and Learn', shortLabel: 'Listen', color: '#FFD978', description: 'See the picture & listen carefully' },
+  { id: 'listen-find', order: 2, title: 'Listen and Find', shortLabel: 'Find', color: '#B9DDF0', description: 'Pick the right picture from 4 options' },
+  { id: 'word-picture-match', order: 3, title: 'Word & Picture Match', shortLabel: 'Match', color: '#B9DED1', description: 'Match 5 words to their pictures' },
+  { id: 'memory-match', order: 4, title: 'Memory Card Match', shortLabel: 'Memory', color: '#D9CBEF', description: 'Match 4 picture & word pairs' },
+  { id: 'missing-letter', order: 5, title: 'Missing Letter Challenge', shortLabel: 'Spell', color: '#F28B55', description: 'Complete the missing letter' },
 ];
+
+export const LEVEL2_ACTIVITIES: Level2ActivityMeta[] = [
+  ...LEVEL2_CORE_ACTIVITIES,
+  { id: 'group-review', order: 6, title: 'Cumulative Revision', shortLabel: 'Review', color: '#76BDB5', description: 'Revise words from earlier groups' },
+];
+
+export type L2WordStatus =
+  | 'new'
+  | 'introduced'
+  | 'recognised'
+  | 'matched'
+  | 'remembered'
+  | 'spelling_completed'
+  | 'needs_revision'
+  | 'mastered';
 
 export interface NotebookEntry {
   itemId: string;
@@ -34,7 +56,19 @@ export interface NotebookEntry {
   introducedAt: string;
   correctCount: number;
   incorrectCount: number;
+  retries: number;
   mastered: boolean;
+  status: L2WordStatus;
+  completedActivities: Level2CoreActivityId[];
+  lastPracticedAt: string;
+  timeSpentSeconds: number;
+}
+
+export interface Level2GroupProgress {
+  completedActivities: Level2CoreActivityId[];
+  memoryRotation: number;
+  stars: number;
+  completed: boolean;
 }
 
 export interface Level2UnitProgress {
@@ -48,6 +82,8 @@ export interface Level2UnitProgress {
   starsEarned: number;
   bestChallengeScore: number;
   timeSpentSeconds: number;
+  groupProgress: Record<number, Level2GroupProgress>;
+  completedReviews: number[];
   completed: boolean;
   updatedAt: string;
 }
@@ -60,7 +96,7 @@ export interface Level2Achievement {
 }
 
 export interface Level2ProgressState {
-  version: 1;
+  version: 2;
   units: Record<string, Level2UnitProgress>;
   notebook: Record<string, NotebookEntry>;
 }
@@ -79,23 +115,69 @@ function emptyUnit(unitId: string): Level2UnitProgress {
     starsEarned: 0,
     bestChallengeScore: 0,
     timeSpentSeconds: 0,
+    groupProgress: {},
+    completedReviews: [],
     completed: false,
     updatedAt: new Date().toISOString(),
+  };
+}
+
+function emptyGroup(): Level2GroupProgress {
+  return { completedActivities: [], memoryRotation: 0, stars: 0, completed: false };
+}
+
+function normalizeUnit(unitId: string, raw?: Partial<Level2UnitProgress>): Level2UnitProgress {
+  const base = emptyUnit(unitId);
+  if (!raw) return base;
+  return {
+    ...base,
+    ...raw,
+    introducedItemIds: Array.isArray(raw.introducedItemIds) ? raw.introducedItemIds : [],
+    masteredItemIds: Array.isArray(raw.masteredItemIds) ? raw.masteredItemIds : [],
+    completedActivityIds: Array.isArray(raw.completedActivityIds) ? raw.completedActivityIds : [],
+    groupProgress: raw.groupProgress ?? {},
+    completedReviews: Array.isArray(raw.completedReviews) ? raw.completedReviews : [],
+  };
+}
+
+function normalizeNotebookEntry(key: string, raw?: Partial<NotebookEntry>): NotebookEntry {
+  const [unitId = '', itemId = ''] = key.split(':');
+  const now = new Date().toISOString();
+  return {
+    itemId: raw?.itemId ?? itemId,
+    unitId: raw?.unitId ?? unitId,
+    introducedAt: raw?.introducedAt ?? now,
+    correctCount: raw?.correctCount ?? 0,
+    incorrectCount: raw?.incorrectCount ?? 0,
+    retries: raw?.retries ?? 0,
+    mastered: Boolean(raw?.mastered),
+    status: raw?.status ?? (raw?.mastered ? 'mastered' : 'introduced'),
+    completedActivities: Array.isArray(raw?.completedActivities) ? raw.completedActivities : [],
+    lastPracticedAt: raw?.lastPracticedAt ?? now,
+    timeSpentSeconds: raw?.timeSpentSeconds ?? 0,
   };
 }
 
 export function loadLevel2Progress(): Level2ProgressState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { version: 1, units: {}, notebook: {} };
-    const parsed = JSON.parse(raw) as Level2ProgressState;
-    return {
-      version: 1,
-      units: parsed.units ?? {},
-      notebook: parsed.notebook ?? {},
-    };
+    if (!raw) return { version: 2, units: {}, notebook: {} };
+    const parsed = JSON.parse(raw) as Partial<Level2ProgressState>;
+    const units: Record<string, Level2UnitProgress> = {};
+    if (parsed.units) {
+      for (const [k, v] of Object.entries(parsed.units)) {
+        units[k] = normalizeUnit(k, v);
+      }
+    }
+    const notebook: Record<string, NotebookEntry> = {};
+    if (parsed.notebook) {
+      for (const [k, v] of Object.entries(parsed.notebook)) {
+        notebook[k] = normalizeNotebookEntry(k, v);
+      }
+    }
+    return { version: 2, units, notebook };
   } catch {
-    return { version: 1, units: {}, notebook: {} };
+    return { version: 2, units: {}, notebook: {} };
   }
 }
 
@@ -111,56 +193,91 @@ export function getLevel2UnitProgress(unitId: string): Level2UnitProgress {
   return loadLevel2Progress().units[unitId] ?? emptyUnit(unitId);
 }
 
+/**
+ * Strict sequential locking: Group G unlocks ONLY when Group G-1 has completed all 5 activities.
+ */
+export function isL2GroupUnlocked(unitId: string, groupIndex: number): boolean {
+  if (groupIndex <= 0) return true;
+  const u = getLevel2UnitProgress(unitId);
+  return Boolean(u.groupProgress[groupIndex - 1]?.completed);
+}
+
+/**
+ * Strict sequential locking: Activity index K inside a group unlocks ONLY when K-1 is completed.
+ */
+export function isL2ActivityUnlocked(
+  unitId: string,
+  groupIndex: number,
+  activityId: Level2CoreActivityId
+): boolean {
+  if (!isL2GroupUnlocked(unitId, groupIndex)) return false;
+  const idx = LEVEL2_CORE_ACTIVITIES.findIndex((a) => a.id === activityId);
+  if (idx <= 0) return true;
+  const prevId = LEVEL2_CORE_ACTIVITIES[idx - 1].id as Level2CoreActivityId;
+  const gp = getLevel2UnitProgress(unitId).groupProgress[groupIndex];
+  return Boolean(gp?.completedActivities.includes(prevId));
+}
+
 export function markLevel2ItemsIntroduced(unitId: string, itemIds: string[]) {
   const state = loadLevel2Progress();
-  const unit = state.units[unitId] ?? emptyUnit(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   unit.introducedItemIds = [...new Set([...unit.introducedItemIds, ...itemIds])];
   const now = new Date().toISOString();
   for (const id of itemIds) {
     const key = `${unitId}:${id}`;
-    if (!state.notebook[key]) {
-      state.notebook[key] = {
-        itemId: id,
-        unitId,
-        introducedAt: now,
-        correctCount: 0,
-        incorrectCount: 0,
-        mastered: false,
-      };
+    const entry = state.notebook[key] ?? normalizeNotebookEntry(key);
+    entry.lastPracticedAt = now;
+    if (!entry.completedActivities.includes('listen-learn')) {
+      entry.completedActivities = [...entry.completedActivities, 'listen-learn'];
     }
+    if (entry.status === 'new') entry.status = 'introduced';
+    state.notebook[key] = entry;
   }
   unit.updatedAt = now;
   state.units[unitId] = unit;
   saveLevel2Progress(state);
 }
 
-export function recordLevel2Attempt(unitId: string, itemId: string, isCorrect: boolean) {
+export function recordLevel2Attempt(
+  unitId: string,
+  itemId: string,
+  isCorrect: boolean,
+  activityStage?: Level2CoreActivityId,
+  isRetry = false
+) {
   const state = loadLevel2Progress();
-  const unit = state.units[unitId] ?? emptyUnit(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   const now = new Date().toISOString();
   const key = `${unitId}:${itemId}`;
-  const entry = state.notebook[key] ?? {
-    itemId,
-    unitId,
-    introducedAt: now,
-    correctCount: 0,
-    incorrectCount: 0,
-    mastered: false,
-  };
+  const entry = state.notebook[key] ?? normalizeNotebookEntry(key);
+  entry.lastPracticedAt = now;
 
   if (isCorrect) {
     unit.correctAnswers += 1;
     entry.correctCount += 1;
-    if (entry.correctCount >= 2 && entry.correctCount >= entry.incorrectCount) {
+    if (activityStage && !entry.completedActivities.includes(activityStage)) {
+      entry.completedActivities = [...entry.completedActivities, activityStage];
+    }
+    // Derive progressive status
+    if (entry.completedActivities.length >= 4 && entry.correctCount >= entry.incorrectCount) {
+      entry.status = 'mastered';
       entry.mastered = true;
-      if (!unit.masteredItemIds.includes(itemId)) {
-        unit.masteredItemIds.push(itemId);
-      }
+      if (!unit.masteredItemIds.includes(itemId)) unit.masteredItemIds.push(itemId);
+    } else if (activityStage === 'missing-letter') {
+      entry.status = 'spelling_completed';
+    } else if (activityStage === 'memory-match') {
+      entry.status = 'remembered';
+    } else if (activityStage === 'word-picture-match') {
+      entry.status = 'matched';
+    } else if (activityStage === 'listen-find') {
+      entry.status = 'recognised';
     }
   } else {
     unit.incorrectAttempts += 1;
     entry.incorrectCount += 1;
+    if (isRetry) entry.retries += 1;
     if (entry.incorrectCount > entry.correctCount) {
+      entry.status = 'needs_revision';
       entry.mastered = false;
       unit.masteredItemIds = unit.masteredItemIds.filter((x) => x !== itemId);
     }
@@ -172,24 +289,53 @@ export function recordLevel2Attempt(unitId: string, itemId: string, isCorrect: b
   saveLevel2Progress(state);
 }
 
-export function markLevel2ActivityCompleted(
+export function markLevel2GroupActivityCompleted(
   unitId: string,
-  activityId: Level2ActivityId,
-  challengeScorePct?: number
+  groupIndex: number,
+  activityId: Level2CoreActivityId,
+  totalGroupsInUnit: number
 ) {
   const state = loadLevel2Progress();
-  const unit = state.units[unitId] ?? emptyUnit(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  const gp = unit.groupProgress[groupIndex] ?? emptyGroup();
+  if (!gp.completedActivities.includes(activityId)) {
+    gp.completedActivities = [...gp.completedActivities, activityId];
+  }
+  if (activityId === 'memory-match') {
+    gp.memoryRotation = (gp.memoryRotation + 1) % 5;
+  }
+  if (gp.completedActivities.length >= LEVEL2_CORE_ACTIVITIES.length) {
+    gp.completed = true;
+    gp.stars = Math.max(gp.stars, 3);
+    unit.starsEarned = Object.values({ ...unit.groupProgress, [groupIndex]: gp }).reduce(
+      (s, g) => s + g.stars,
+      0
+    );
+    // Automatically advance currentSessionIndex to next group when unlocked
+    if (groupIndex + 1 < totalGroupsInUnit && unit.currentSessionIndex <= groupIndex) {
+      unit.currentSessionIndex = groupIndex + 1;
+    }
+  }
+  unit.groupProgress[groupIndex] = gp;
   if (!unit.completedActivityIds.includes(activityId)) {
     unit.completedActivityIds.push(activityId);
   }
-  if (typeof challengeScorePct === 'number') {
-    unit.bestChallengeScore = Math.max(unit.bestChallengeScore, challengeScorePct);
-    const stars = challengeScorePct >= 90 ? 3 : challengeScorePct >= 70 ? 2 : 1;
-    unit.starsEarned = Math.max(unit.starsEarned, stars);
-  } else if (unit.starsEarned < 1) {
-    unit.starsEarned = 1;
+  const doneGroups = Object.values(unit.groupProgress).filter((g) => g.completed).length;
+  unit.completed = doneGroups >= totalGroupsInUnit;
+  unit.updatedAt = new Date().toISOString();
+  state.units[unitId] = unit;
+  saveLevel2Progress(state);
+}
+
+export function markLevel2ReviewCompleted(unitId: string, afterGroupIndex: number) {
+  const state = loadLevel2Progress();
+  const unit = normalizeUnit(unitId, state.units[unitId]);
+  if (!unit.completedReviews.includes(afterGroupIndex)) {
+    unit.completedReviews = [...unit.completedReviews, afterGroupIndex];
   }
-  unit.completed = unit.completedActivityIds.length >= LEVEL2_ACTIVITIES.length;
+  if (!unit.completedActivityIds.includes('group-review')) {
+    unit.completedActivityIds.push('group-review');
+  }
   unit.updatedAt = new Date().toISOString();
   state.units[unitId] = unit;
   saveLevel2Progress(state);
@@ -197,7 +343,7 @@ export function markLevel2ActivityCompleted(
 
 export function setLevel2SessionIndex(unitId: string, sessionIndex: number) {
   const state = loadLevel2Progress();
-  const unit = state.units[unitId] ?? emptyUnit(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   unit.currentSessionIndex = Math.max(0, sessionIndex);
   unit.updatedAt = new Date().toISOString();
   state.units[unitId] = unit;
@@ -207,7 +353,7 @@ export function setLevel2SessionIndex(unitId: string, sessionIndex: number) {
 export function addLevel2TimeSpent(unitId: string, seconds: number) {
   if (seconds <= 0) return;
   const state = loadLevel2Progress();
-  const unit = state.units[unitId] ?? emptyUnit(unitId);
+  const unit = normalizeUnit(unitId, state.units[unitId]);
   unit.timeSpentSeconds += Math.round(seconds);
   unit.updatedAt = new Date().toISOString();
   state.units[unitId] = unit;
@@ -231,20 +377,20 @@ export function getLevel2Achievements(): Level2Achievement[] {
     },
     {
       id: 'meaning-maker',
-      title: 'Meaning Maker',
+      title: 'Word Master',
       description: 'Master 10 vocabulary words',
       unlocked: totalMastered >= 10,
     },
     {
       id: 'star-collector',
       title: 'Star Collector',
-      description: 'Earn 5 learning stars',
-      unlocked: totalStars >= 5,
+      description: 'Earn 6 learning stars',
+      unlocked: totalStars >= 6,
     },
     {
       id: 'unit-champion',
       title: 'Unit Champion',
-      description: 'Complete an entire 8-activity unit',
+      description: 'Complete all 6 groups in a unit',
       unlocked: completedUnits >= 1,
     },
   ];
