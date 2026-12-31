@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, Home, Sparkles, Lock } from 'lucide-react';
+import { useAuth } from '../auth/AuthContext';
 import type { Level1Unit } from '../data/level1Vocabulary';
 import type { Level2Unit } from '../data/level2Vocabulary';
 import type { ActivityId } from '../vocabulary/level1/progressStore';
@@ -13,6 +14,15 @@ import { Level2UnitScreen } from '../vocabulary/level2/components/Level2UnitScre
 import { Level2ActivityRunner } from '../vocabulary/level2/components/Level2ActivityRunner';
 import { Level2NotebookModal } from '../vocabulary/level2/components/Level2NotebookModal';
 import { Level2MissingAssetsModal } from '../vocabulary/level2/components/Level2MissingAssetsModal';
+import {
+  getLatestPlacementAttempt,
+  markPlacementIntroDismissed,
+  shouldShowPlacementIntroModal,
+  type PlacementAttemptRecord,
+} from '../vocabulary/placement/placementStore';
+import { PlacementIntroModal } from '../vocabulary/placement/components/PlacementIntroModal';
+import { PlacementBanner } from '../vocabulary/placement/components/PlacementBanner';
+import { PlacementRunner } from '../vocabulary/placement/components/PlacementRunner';
 
 interface VocabularyViewProps {
   onBackEnglish: () => void;
@@ -20,7 +30,43 @@ interface VocabularyViewProps {
 }
 
 export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProps) {
+  const { firebaseUser, activeStudent } = useAuth();
+  const studentId = activeStudent?.id || firebaseUser?.uid || 'guest';
+
   const [selectedLevel, setSelectedLevel] = useState<1 | 2 | 3>(1);
+
+  // Placement Assessment state (isolated from L1/L2 learning progress)
+  const [placementOpen, setPlacementOpen] = useState(false);
+  const [placementIntroOpen, setPlacementIntroOpen] = useState(false);
+  const [latestPlacement, setLatestPlacement] = useState<PlacementAttemptRecord | null>(() =>
+    getLatestPlacementAttempt(studentId)
+  );
+
+  useEffect(() => {
+    setLatestPlacement(getLatestPlacementAttempt(studentId));
+    setPlacementIntroOpen(shouldShowPlacementIntroModal(studentId));
+  }, [studentId]);
+
+  const handleOpenPlacementQuiz = () => {
+    markPlacementIntroDismissed(studentId);
+    setPlacementIntroOpen(false);
+    setPlacementOpen(true);
+  };
+
+  const handleMaybeLaterPlacement = () => {
+    markPlacementIntroDismissed(studentId);
+    setPlacementIntroOpen(false);
+  };
+
+  const handleStartRecommendedLevel = (level: 1 | 2) => {
+    setLatestPlacement(getLatestPlacementAttempt(studentId));
+    setPlacementOpen(false);
+    setActiveL1Unit(null);
+    setActiveL1Activity(null);
+    setActiveL2Unit(null);
+    setActiveL2Activity(null);
+    setSelectedLevel(level);
+  };
 
   // Level 1 state
   const [activeL1Unit, setActiveL1Unit] = useState<Level1Unit | null>(null);
@@ -38,6 +84,22 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
   } | null>(null);
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [missingOpen, setMissingOpen] = useState(false);
+
+  // Full-screen Placement Assessment Runner
+  if (placementOpen) {
+    return (
+      <div className="min-h-screen bg-[#F1F7FF]">
+        <PlacementRunner
+          studentId={studentId}
+          onExit={() => {
+            setLatestPlacement(getLatestPlacementAttempt(studentId));
+            setPlacementOpen(false);
+          }}
+          onStartRecommendedLevel={handleStartRecommendedLevel}
+        />
+      </div>
+    );
+  }
 
   // Full-screen Activity Runners
   if (selectedLevel === 1 && activeL1Unit && activeL1Activity) {
@@ -183,10 +245,17 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
             }
           />
         ) : (
-          <Level1Home
-            onSelectUnit={(unit) => setActiveL1Unit(unit)}
-            onOpenParentView={() => setParentOpen(true)}
-          />
+          <>
+            <PlacementBanner
+              latestAttempt={latestPlacement}
+              onStartQuiz={handleOpenPlacementQuiz}
+              onGoToLevel={handleStartRecommendedLevel}
+            />
+            <Level1Home
+              onSelectUnit={(unit) => setActiveL1Unit(unit)}
+              onOpenParentView={() => setParentOpen(true)}
+            />
+          </>
         )
       ) : selectedLevel === 2 ? (
         activeL2Unit ? (
@@ -198,11 +267,18 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
             }
           />
         ) : (
-          <Level2Home
-            onSelectUnit={(unit) => setActiveL2Unit(unit)}
-            onOpenNotebook={() => setNotebookOpen(true)}
-            onOpenMissingAssets={() => setMissingOpen(true)}
-          />
+          <>
+            <PlacementBanner
+              latestAttempt={latestPlacement}
+              onStartQuiz={handleOpenPlacementQuiz}
+              onGoToLevel={handleStartRecommendedLevel}
+            />
+            <Level2Home
+              onSelectUnit={(unit) => setActiveL2Unit(unit)}
+              onOpenNotebook={() => setNotebookOpen(true)}
+              onOpenMissingAssets={() => setMissingOpen(true)}
+            />
+          </>
         )
       ) : (
         <div className="mx-auto mt-16 max-w-lg px-4 text-center">
@@ -225,6 +301,11 @@ export function VocabularyView({ onBackEnglish, onBackHome }: VocabularyViewProp
         </div>
       )}
 
+      <PlacementIntroModal
+        open={placementIntroOpen}
+        onStartQuiz={handleOpenPlacementQuiz}
+        onMaybeLater={handleMaybeLaterPlacement}
+      />
       <ParentProgressModal open={parentOpen} onClose={() => setParentOpen(false)} />
       <Level2NotebookModal open={notebookOpen} onClose={() => setNotebookOpen(false)} />
       <Level2MissingAssetsModal open={missingOpen} onClose={() => setMissingOpen(false)} />
