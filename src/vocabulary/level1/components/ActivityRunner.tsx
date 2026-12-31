@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import type { Level1Unit, Level1VocabItem } from '../../../data/level1Vocabulary';
 import { LEVEL1_ALL_ITEMS } from '../../../data/level1Vocabulary';
 import { audioManager } from '../audioManager';
@@ -263,6 +263,15 @@ export function ActivityRunner({
     setFinished(true);
   }, [unit.id, activityId, learnItems]);
 
+  const goPrevRound = useCallback(() => {
+    setSuccessId(null);
+    setWrongId(null);
+    setMatchedItem(null);
+    setRetriedRound(false);
+    setCelebrate(false);
+    setRoundIdx((prev) => Math.max(0, prev - 1));
+  }, []);
+
   const advanceRound = useCallback(() => {
     setSuccessId(null);
     setWrongId(null);
@@ -275,6 +284,17 @@ export function ActivityRunner({
       setRoundIdx((prev) => prev + 1);
     }
   }, [roundIdx, totalRounds, finishActivity]);
+
+  // Keyboard navigation (Left/Right arrows) for Listen & Learn vocabulary cards
+  useEffect(() => {
+    if (activityId !== 'listen-learn' || finished) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft' && roundIdx > 0) goPrevRound();
+      else if (e.key === 'ArrowRight') advanceRound();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activityId, finished, roundIdx, goPrevRound, advanceRound]);
 
   const handleAnswer = (chosen: Level1VocabItem, expectedId: string) => {
     if (successId || isPlaying) return;
@@ -364,6 +384,138 @@ export function ActivityRunner({
             >
               <Check className="h-5 w-5 text-[#76BDB5]" />
               <span>Back to Unit</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activityId === 'listen-learn' && learnItems[roundIdx]) {
+    const currentItem = learnItems[roundIdx];
+    const playWordOnly = () => audioManager.playWord(currentItem.audio, currentItem.name);
+    const repeatWord = () => {
+      audioManager.stop();
+      audioManager.playWord(currentItem.audio, currentItem.name);
+    };
+    return (
+      <div
+        className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 sm:px-6 sm:py-6"
+        style={{ backgroundImage: "url('/assets/vocabulary/bg-meadow.webp')" }}
+      >
+        <ConfettiBurst active={celebrate} />
+
+        {/* Subtle top controls + centered circular progress dots & counter */}
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-2 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              audioManager.stop();
+              onExit();
+            }}
+            aria-label="Back to unit"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white/95 text-[#092B67] shadow-md transition-transform hover:scale-105"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+
+          <div
+            className="flex flex-wrap items-center justify-center gap-2 rounded-full border-2 border-white/80 bg-white/85 px-3.5 py-1.5 shadow-md backdrop-blur-sm sm:gap-2.5 sm:px-5"
+            aria-label={`Progress ${roundIdx + 1} of ${totalRounds}`}
+          >
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {Array.from({ length: totalRounds }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-2.5 rounded-full transition-all duration-300 sm:h-3 ${
+                    i < roundIdx
+                      ? 'w-2.5 bg-[#3CC456] sm:w-3'
+                      : i === roundIdx
+                      ? 'w-7 bg-[#FF9800] ring-2 ring-[#FFC629]/60 sm:w-8'
+                      : 'w-2.5 bg-[#CBD5E1] sm:w-3'
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="ml-1 font-display text-xs font-extrabold text-[#092B67] sm:text-sm">
+              {roundIdx + 1} / {totalRounds}
+            </span>
+          </div>
+
+          <AudioControlsBar onReplay={playCurrentPrompt} showReplay={false} />
+        </div>
+
+        {/* Centered Vocabulary Card with Side Prev / Next Circular Buttons */}
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-4 sm:py-6">
+          <div className="flex w-full items-center justify-center gap-2 sm:gap-6">
+            <button
+              type="button"
+              onClick={goPrevRound}
+              disabled={roundIdx === 0}
+              aria-label="Previous word"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-14 sm:w-14"
+            >
+              <ArrowLeft className="h-5 w-5 sm:h-7 sm:w-7" />
+            </button>
+
+            <button
+              type="button"
+              onClick={playWordOnly}
+              aria-label={`Hear ${currentItem.name}`}
+              className="group flex w-full max-w-[300px] cursor-pointer flex-col items-center justify-between rounded-[34px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-5 shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] sm:max-w-[400px] sm:rounded-[40px] sm:p-7"
+            >
+              <div className="flex aspect-square w-full max-w-[230px] items-center justify-center sm:max-w-[290px]">
+                <img
+                  src={currentItem.image}
+                  alt={currentItem.name}
+                  className="animate-gentle-float h-full w-full object-contain drop-shadow-sm"
+                />
+              </div>
+              <span className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#092B67] sm:mt-4 sm:text-5xl">
+                {currentItem.name}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={advanceRound}
+              aria-label={roundIdx + 1 >= totalRounds ? 'Finish words' : 'Next word'}
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
+            >
+              <ArrowRight className="h-5 w-5 sm:h-7 sm:w-7" />
+            </button>
+          </div>
+
+          {/* Audio Controls: Listen • Play (Prominent Orange/Yellow) • Repeat */}
+          <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 sm:gap-5">
+            <button
+              type="button"
+              onClick={playWordOnly}
+              aria-label="Listen to pronunciation"
+              className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
+            >
+              <Volume2 className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
+              <span className="font-display text-xs font-bold sm:text-base">Listen</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={playCurrentPrompt}
+              aria-label="Play learning audio"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[3px] border-white bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-[0_12px_28px_-6px_rgba(245,124,0,0.65)] transition-transform hover:scale-105 active:scale-95 sm:px-10 sm:py-4 sm:text-2xl"
+            >
+              <Play className="h-6 w-6 fill-current sm:h-7 sm:w-7" />
+              <span>Play</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={repeatWord}
+              aria-label="Repeat pronunciation"
+              className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
+            >
+              <RotateCcw className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
+              <span className="font-display text-xs font-bold sm:text-base">Repeat</span>
             </button>
           </div>
         </div>

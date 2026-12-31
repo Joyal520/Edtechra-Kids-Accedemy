@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ImageOff, Sparkles, Star, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ImageOff, Play, RotateCcw, Sparkles, Star, Volume2 } from 'lucide-react';
 import type { Level2Unit, Level2VocabItem } from '../../../data/level2Vocabulary';
 import { LEVEL2_ALL_ITEMS } from '../../../data/level2Vocabulary';
 import { audioManager } from '../../level1/audioManager';
@@ -360,6 +360,152 @@ export function Level2ActivityRunner({
   const currentMeta = LEVEL2_ACTIVITIES.find((a) => a.id === activityId);
   const currentExplore = exploreItems[idx];
   const currentQ = questions[idx];
+
+  const handlePrevStep = useCallback(() => {
+    setSelectedId(null);
+    setWrongId(null);
+    setSelectedWordId(null);
+    setMatchedIds([]);
+    setIdx((prev) => Math.max(0, prev - 1));
+  }, []);
+
+  if (activityId === 'explore-discover' && currentExplore) {
+    const playWord = () => speakWordOrItem(currentExplore);
+    const repeatWord = () => {
+      audioManager.stop();
+      speakWordOrItem(currentExplore);
+    };
+    const playFull = () =>
+      audioManager.playClue(`${currentExplore.name}. ${currentExplore.meaning} ${currentExplore.example}`);
+
+    return (
+      <div
+        className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 sm:px-6 sm:py-6"
+        style={{ backgroundImage: "url('/assets/vocabulary/bg-meadow.webp')" }}
+      >
+        <ConfettiBurst active={celebrate} />
+
+        {/* Top bar + centered circular progress dots & counter */}
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-2 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              audioManager.stop();
+              onExit();
+            }}
+            aria-label="Back to unit"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white/95 text-[#092B67] shadow-md transition-transform hover:scale-105"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+
+          <div
+            className="flex flex-wrap items-center justify-center gap-2 rounded-full border-2 border-white/80 bg-white/85 px-3.5 py-1.5 shadow-md backdrop-blur-sm sm:gap-2.5 sm:px-5"
+            aria-label={`Progress ${idx + 1} of ${totalSteps}`}
+          >
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {Array.from({ length: totalSteps }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-2.5 rounded-full transition-all duration-300 sm:h-3 ${
+                    i < idx
+                      ? 'w-2.5 bg-[#3CC456] sm:w-3'
+                      : i === idx
+                      ? 'w-7 bg-[#FF9800] ring-2 ring-[#FFC629]/60 sm:w-8'
+                      : 'w-2.5 bg-[#CBD5E1] sm:w-3'
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="ml-1 font-display text-xs font-extrabold text-[#092B67] sm:text-sm">
+              {idx + 1} / {totalSteps}
+            </span>
+          </div>
+
+          <AudioControlsBar onReplay={playFull} showReplay={false} />
+        </div>
+
+        {/* Centered Card with Side Prev / Next Circular Buttons */}
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-4 sm:py-6">
+          <div className="flex w-full items-center justify-center gap-2 sm:gap-6">
+            <button
+              type="button"
+              onClick={handlePrevStep}
+              disabled={idx === 0}
+              aria-label="Previous word"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-14 sm:w-14"
+            >
+              <ArrowLeft className="h-5 w-5 sm:h-7 sm:w-7" />
+            </button>
+
+            <div className="flex w-full max-w-[320px] flex-col items-center rounded-[34px] border-[5px] border-[#FFC629] bg-[#FFFDF5] p-5 text-center shadow-[0_20px_45px_-12px_rgba(9,43,103,0.32)] ring-4 ring-[#F59E0B]/25 sm:max-w-[460px] sm:rounded-[40px] sm:p-7">
+              <button
+                type="button"
+                onClick={playWord}
+                aria-label={`Hear ${currentExplore.name}`}
+                className="flex aspect-square w-full max-w-[200px] cursor-pointer items-center justify-center rounded-3xl transition-transform hover:scale-[1.03] sm:max-w-[240px]"
+              >
+                <ItemVisual image={currentExplore.image} alt={currentExplore.name} />
+              </button>
+
+              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#092B67] sm:text-4xl">
+                {currentExplore.name}
+              </h2>
+
+              <p className="mt-1.5 rounded-2xl bg-[#EEF8F4] px-3.5 py-1.5 text-xs font-bold text-[#265147] sm:text-sm">
+                {currentExplore.meaning}
+              </p>
+              <p className="mt-1 text-xs font-semibold italic text-[#4A6082] sm:text-sm">
+                “{currentExplore.example}”
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleNextStep()}
+              aria-label={idx + 1 >= totalSteps ? 'Finish words' : 'Next word'}
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
+            >
+              <ArrowRight className="h-5 w-5 sm:h-7 sm:w-7" />
+            </button>
+          </div>
+
+          {/* Audio Controls: Listen • Play (Prominent Orange/Yellow) • Repeat */}
+          <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 sm:gap-5">
+            <button
+              type="button"
+              onClick={playWord}
+              aria-label="Listen to pronunciation"
+              className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
+            >
+              <Volume2 className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
+              <span className="font-display text-xs font-bold sm:text-base">Listen</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={playFull}
+              aria-label="Play word meaning and example"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[3px] border-white bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-[0_12px_28px_-6px_rgba(245,124,0,0.65)] transition-transform hover:scale-105 active:scale-95 sm:px-10 sm:py-4 sm:text-2xl"
+            >
+              <Play className="h-6 w-6 fill-current sm:h-7 sm:w-7" />
+              <span>Play</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={repeatWord}
+              aria-label="Repeat pronunciation"
+              className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
+            >
+              <RotateCcw className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
+              <span className="font-display text-xs font-bold sm:text-base">Repeat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-5 pb-16 sm:px-6">
