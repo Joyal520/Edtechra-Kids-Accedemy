@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Play,
   RotateCcw,
   Sparkles,
   Star,
@@ -559,14 +558,10 @@ export function ActivityRunner({
 
       {/* Main Stage Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-4 sm:py-6">
-        {/* STAGE 1: LISTEN AND LEARN (5 Words, Meadow Card + Listen / Play / Repeat) */}
+        {/* STAGE 1: LISTEN AND LEARN (5 Words, Clean Illustration Card) */}
         {activityId === 'listen-learn' && groupItems[roundIdx] && (() => {
           const item = groupItems[roundIdx];
           const playWordOnly = () => audioManager.playWord(item.audio, item.name);
-          const repeatWord = () => {
-            audioManager.stop();
-            audioManager.playWord(item.audio, item.name);
-          };
           return (
             <>
               <div className="flex w-full items-center justify-center gap-2 sm:gap-6">
@@ -600,35 +595,6 @@ export function ActivityRunner({
                   className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white text-[#092B67] shadow-lg transition-all hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
                 >
                   <ArrowRight className="h-5 w-5 sm:h-7 sm:w-7" />
-                </button>
-              </div>
-
-              <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 sm:gap-5">
-                <button
-                  type="button"
-                  onClick={playWordOnly}
-                  className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
-                >
-                  <Volume2 className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
-                  <span className="font-display text-xs font-bold sm:text-base">Listen</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={playCurrentPrompt}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[3px] border-white bg-gradient-to-b from-[#FFE066] via-[#FFB703] to-[#F57C00] px-7 py-3.5 font-display text-lg font-extrabold text-[#092B67] shadow-[0_12px_28px_-6px_rgba(245,124,0,0.65)] transition-transform hover:scale-105 active:scale-95 sm:px-10 sm:py-4 sm:text-2xl"
-                >
-                  <Play className="h-6 w-6 fill-current sm:h-7 sm:w-7" />
-                  <span>Play</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={repeatWord}
-                  className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-white bg-white/95 px-4 py-2.5 text-[#092B67] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-95 sm:flex-row sm:gap-2 sm:rounded-full sm:px-6 sm:py-3"
-                >
-                  <RotateCcw className="h-5 w-5 text-[#1261C9] sm:h-6 sm:w-6" />
-                  <span className="font-display text-xs font-bold sm:text-base">Repeat</span>
                 </button>
               </div>
             </>

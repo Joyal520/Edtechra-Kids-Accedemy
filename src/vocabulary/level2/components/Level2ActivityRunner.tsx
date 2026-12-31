@@ -502,22 +502,13 @@ export function Level2ActivityRunner({
         {/* ACTIVITY 1: LISTEN AND LEARN (Picture + Audio ONLY — NO written word/meaning/sentence!) */}
         {activeId === 'listen-learn' && groupItems[stepIdx] && (
           <div className="flex w-full max-w-md flex-col items-center gap-6">
-            <button
-              type="button"
-              onClick={playCurrentPrompt}
-              aria-label="Listen to picture"
-              className="storybook-shadow flex aspect-square w-full max-w-[340px] cursor-pointer items-center justify-center rounded-[36px] border-4 border-[#FFD978] bg-white p-7 transition-transform hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <ItemVisual image={groupItems[stepIdx].image} alt="Vocabulary illustration" />
-            </button>
-
-            <div className="flex items-center gap-3">
+            <div className="flex w-full items-center justify-center gap-4 sm:gap-8">
               <button
                 type="button"
                 disabled={stepIdx === 0}
                 onClick={() => setStepIdx((p) => Math.max(0, p - 1))}
                 aria-label="Previous"
-                className="inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-2 border-[#CFE0F7] bg-white text-[#092B67] shadow-sm disabled:opacity-40"
+                className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#CFE0F7] bg-white text-[#092B67] shadow-md transition-transform hover:scale-105 disabled:opacity-40 sm:h-14 sm:w-14"
               >
                 <ArrowLeft className="h-6 w-6" />
               </button>
@@ -525,21 +516,19 @@ export function Level2ActivityRunner({
               <button
                 type="button"
                 onClick={playCurrentPrompt}
-                aria-label="Replay audio"
-                className="inline-flex h-14 items-center gap-2 rounded-full border-2 border-[#FFD978] bg-[#FFF4DB] px-6 font-display text-base font-bold text-[#092B67] shadow-sm hover:bg-[#FFEBB8]"
+                aria-label="Listen to picture"
+                className="storybook-shadow flex aspect-square w-full max-w-[340px] cursor-pointer items-center justify-center rounded-[36px] border-4 border-[#FFD978] bg-white p-7 transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
-                <Volume2 className="h-5 w-5 text-[#F28B55]" />
-                <span>Replay</span>
+                <ItemVisual image={groupItems[stepIdx].image} alt="Vocabulary illustration" />
               </button>
 
               <button
                 type="button"
                 onClick={advance}
                 aria-label={stepIdx + 1 >= totalSteps ? 'Finish Activity 1' : 'Next'}
-                className="inline-flex h-14 cursor-pointer items-center gap-2 rounded-full bg-[#F28B55] px-7 font-display text-base font-bold text-white shadow-md hover:bg-[#E0743D]"
+                className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[#CFE0F7] bg-white text-[#092B67] shadow-md transition-transform hover:scale-105 sm:h-14 sm:w-14"
               >
-                <span>{stepIdx + 1 >= totalSteps ? 'Done' : 'Next'}</span>
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-6 w-6" />
               </button>
             </div>
           </div>
