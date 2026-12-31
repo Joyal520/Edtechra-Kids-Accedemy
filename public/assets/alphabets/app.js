@@ -1343,7 +1343,7 @@ function celebrationScreen({title,subtitle='',stars=null,badge='',extraHtml='',n
  const confettiPieces=Array.from({length:14},(_,i)=>`<i class="cel-conf cf-${i+1}" aria-hidden="true"></i>`).join('');
  app.className='cel-mode';
  app.innerHTML=`<div class="cel-screen">
-  <div class="cel-rays" aria-hidden="true"></div>
+  <div class="cel-bg" aria-hidden="true"><div class="cel-rays"></div></div>
   <div class="cel-confetti-layer" aria-hidden="true">${confettiPieces}</div>
   ${sparkles}
   <img src="celebration/butterfly-left.png" class="cel-deco cel-bf-l" alt="" aria-hidden="true">
