@@ -61,7 +61,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "elephant",
             "name": "Elephant",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/elephant.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/elephant.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/elephant.mp3",
             "meaning": "A huge grey animal with a long trunk and big ears.",
             "example": "The elephant sprays cool water with its trunk.",
@@ -74,7 +74,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lion",
             "name": "Lion",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/lion.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/lion.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/lion.mp3",
             "meaning": "A big wild cat known as the king of the grasslands.",
             "example": "The lion rests in the warm shade after roaring.",
@@ -87,7 +87,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tiger",
             "name": "Tiger",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/tiger.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/tiger.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/tiger.mp3",
             "meaning": "A large wild cat with orange fur and black stripes.",
             "example": "The tiger walks quietly through the tall grass.",
@@ -100,7 +100,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "giraffe",
             "name": "Giraffe",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/giraffe.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/giraffe.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/giraffe.mp3",
             "meaning": "A very tall animal with a long neck and spotted coat.",
             "example": "The giraffe eats leaves from tall trees.",
@@ -126,7 +126,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "monkey",
             "name": "Monkey",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/monkey.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/monkey.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/monkey.mp3",
             "meaning": "A playful animal with a long tail that loves climbing trees.",
             "example": "The monkey swings happily from branch to branch.",
@@ -139,7 +139,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bear",
             "name": "Bear",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/bear.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/bear.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/bear.mp3",
             "meaning": "A large, strong animal with thick fur and rounded ears.",
             "example": "The bear looks for sweet berries in the forest.",
@@ -152,7 +152,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "kangaroo",
             "name": "Kangaroo",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/kangaroo.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/kangaroo.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/kangaroo.mp3",
             "meaning": "An Australian animal that hops on strong back legs and carries its baby in a pouch.",
             "example": "The kangaroo hops high across the dry grassland.",
@@ -165,7 +165,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "crocodile",
             "name": "Crocodile",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/crocodile.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/crocodile.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/crocodile.mp3",
             "meaning": "A large reptile with scaly skin, strong jaws, and sharp teeth that lives near rivers.",
             "example": "The crocodile floats quietly in the muddy river.",
@@ -178,7 +178,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "fox",
             "name": "Fox",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/fox.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/fox.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/fox.mp3",
             "meaning": "A clever wild animal with a bushy tail and pointed ears.",
             "example": "The fox hides quietly behind the woodland bushes.",
@@ -191,7 +191,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "wolf",
             "name": "Wolf",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/wolf.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/wolf.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/wolf.mp3",
             "meaning": "A wolf that we learn about in wild animals.",
             "example": "Today we explored wolf in our wild animals lesson.",
@@ -204,7 +204,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "deer",
             "name": "Deer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/deer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/deer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/deer.mp3",
             "meaning": "A deer that we learn about in wild animals.",
             "example": "Today we explored deer in our wild animals lesson.",
@@ -217,7 +217,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cheetah",
             "name": "Cheetah",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/cheetah.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/cheetah.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/cheetah.mp3",
             "meaning": "A cheetah that we learn about in wild animals.",
             "example": "Today we explored cheetah in our wild animals lesson.",
@@ -230,7 +230,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "leopard",
             "name": "Leopard",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/leopard.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/leopard.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/leopard.mp3",
             "meaning": "A leopard that we learn about in wild animals.",
             "example": "Today we explored leopard in our wild animals lesson.",
@@ -243,7 +243,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "gorilla",
             "name": "Gorilla",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/gorilla.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/gorilla.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/gorilla.mp3",
             "meaning": "A gorilla that we learn about in wild animals.",
             "example": "Today we explored gorilla in our wild animals lesson.",
@@ -256,7 +256,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "chimpanzee",
             "name": "Chimpanzee",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/chimpanzee.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/chimpanzee.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/chimpanzee.mp3",
             "meaning": "A chimpanzee that we learn about in wild animals.",
             "example": "Today we explored chimpanzee in our wild animals lesson.",
@@ -269,7 +269,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hippopotamus",
             "name": "Hippopotamus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/hippopotamus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/hippopotamus.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/hippopotamus.mp3",
             "meaning": "A hippopotamus that we learn about in wild animals.",
             "example": "Today we explored hippopotamus in our wild animals lesson.",
@@ -282,7 +282,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "koala",
             "name": "Koala",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/koala.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/koala.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/koala.mp3",
             "meaning": "A koala that we learn about in wild animals.",
             "example": "Today we explored koala in our wild animals lesson.",
@@ -295,7 +295,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bison",
             "name": "Bison",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/bison.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/bison.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/bison.mp3",
             "meaning": "A bison that we learn about in wild animals.",
             "example": "Today we explored bison in our wild animals lesson.",
@@ -308,7 +308,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hyena",
             "name": "Hyena",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/hyena.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/hyena.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/hyena.mp3",
             "meaning": "A hyena that we learn about in wild animals.",
             "example": "Today we explored hyena in our wild animals lesson.",
@@ -320,7 +320,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "objects-living-things",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/elephant.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/elephant.webp",
         "availableCount": 20
       },
       {
@@ -384,7 +384,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "turtle",
             "name": "Turtle",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/turtle.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/turtle.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/turtle.mp3",
             "meaning": "A turtle that we learn about in sea animals.",
             "example": "Today we explored turtle in our sea animals lesson.",
@@ -461,7 +461,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "objects-living-things",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/animals/turtle.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/animals/turtle.webp",
         "availableCount": 1
       },
       {
@@ -473,7 +473,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "forest",
             "name": "Forest",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/forest.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/forest.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/forest.mp3",
             "meaning": "A forest that we learn about in animal habitats.",
             "example": "Today we explored forest in our animal habitats lesson.",
@@ -486,7 +486,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "desert",
             "name": "Desert",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/desert.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/desert.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/desert.mp3",
             "meaning": "A dry place covered with large amounts of sand and very little rain.",
             "example": "Camels can walk across a hot desert for days.",
@@ -499,7 +499,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "ocean",
             "name": "Ocean",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/ocean.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/ocean.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/ocean.mp3",
             "meaning": "A ocean that we learn about in animal habitats.",
             "example": "Today we explored ocean in our animal habitats lesson.",
@@ -512,7 +512,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "grassland",
             "name": "Grassland",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/grassland.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/grassland.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/grassland.mp3",
             "meaning": "A grassland that we learn about in animal habitats.",
             "example": "Today we explored grassland in our animal habitats lesson.",
@@ -538,7 +538,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "wetland",
             "name": "Wetland",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/wetland.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/wetland.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/wetland.mp3",
             "meaning": "A wetland that we learn about in animal habitats.",
             "example": "Today we explored wetland in our animal habitats lesson.",
@@ -550,7 +550,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "objects-living-things",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/forest.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/forest.webp",
         "availableCount": 5
       },
       {
@@ -562,7 +562,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "climbing",
             "name": "Climbing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/climbing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/climbing.webp",
             "audio": null,
             "meaning": "A climbing that we learn about in animal movements.",
             "example": "Today we explored climbing in our animal movements lesson.",
@@ -575,7 +575,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "jumping",
             "name": "Jumping",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/jumping.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/jumping.webp",
             "audio": null,
             "meaning": "A jumping that we learn about in animal movements.",
             "example": "Today we explored jumping in our animal movements lesson.",
@@ -588,7 +588,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "running",
             "name": "Running",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/daily-activities/running.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/daily-activities/running.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/running.mp3",
             "meaning": "A running that we learn about in animal movements.",
             "example": "Today we explored running in our animal movements lesson.",
@@ -601,7 +601,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "swimming",
             "name": "Swimming",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/daily-activities/swimming.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/daily-activities/swimming.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/swimming.mp3",
             "meaning": "A swimming that we learn about in animal movements.",
             "example": "Today we explored swimming in our animal movements lesson.",
@@ -614,7 +614,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "walking",
             "name": "Walking",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/daily-activities/walking.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/daily-activities/walking.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/walking.mp3",
             "meaning": "A walking that we learn about in animal movements.",
             "example": "Today we explored walking in our animal movements lesson.",
@@ -678,7 +678,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "objects-living-things",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/climbing.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/climbing.webp",
         "availableCount": 5
       },
       {
@@ -690,7 +690,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "aloe_vera",
             "name": "Aloe Vera",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/aloe_vera.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/aloe_vera.webp",
             "audio": null,
             "meaning": "A aloe vera that we learn about in plants.",
             "example": "Today we explored aloe vera in our plants lesson.",
@@ -703,7 +703,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bamboo",
             "name": "Bamboo",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/bamboo.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/bamboo.webp",
             "audio": null,
             "meaning": "A bamboo that we learn about in plants.",
             "example": "Today we explored bamboo in our plants lesson.",
@@ -716,7 +716,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "banana_plant",
             "name": "Banana Plant",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/banana_plant.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/banana_plant.webp",
             "audio": null,
             "meaning": "A banana plant that we learn about in plants.",
             "example": "Today we explored banana plant in our plants lesson.",
@@ -729,7 +729,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bonsai_tree",
             "name": "Bonsai Tree",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/bonsai_tree.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/bonsai_tree.webp",
             "audio": null,
             "meaning": "A bonsai tree that we learn about in plants.",
             "example": "Today we explored bonsai tree in our plants lesson.",
@@ -742,7 +742,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cactus",
             "name": "Cactus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/cactus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/cactus.webp",
             "audio": null,
             "meaning": "A cactus that we learn about in plants.",
             "example": "Today we explored cactus in our plants lesson.",
@@ -768,7 +768,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "coconut_tree",
             "name": "Coconut Tree",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/coconut_tree.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/coconut_tree.webp",
             "audio": null,
             "meaning": "A coconut tree that we learn about in plants.",
             "example": "Today we explored coconut tree in our plants lesson.",
@@ -781,7 +781,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "daffodil",
             "name": "Daffodil",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/daffodil.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/daffodil.webp",
             "audio": null,
             "meaning": "A daffodil that we learn about in plants.",
             "example": "Today we explored daffodil in our plants lesson.",
@@ -807,7 +807,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "fern",
             "name": "Fern",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/fern.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/fern.webp",
             "audio": null,
             "meaning": "A fern that we learn about in plants.",
             "example": "Today we explored fern in our plants lesson.",
@@ -820,7 +820,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "grass",
             "name": "Grass",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/grass.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/grass.webp",
             "audio": null,
             "meaning": "A grass that we learn about in plants.",
             "example": "Today we explored grass in our plants lesson.",
@@ -833,7 +833,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hibiscus",
             "name": "Hibiscus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/hibiscus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/hibiscus.webp",
             "audio": null,
             "meaning": "A hibiscus that we learn about in plants.",
             "example": "Today we explored hibiscus in our plants lesson.",
@@ -846,7 +846,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "jasmine",
             "name": "Jasmine",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/jasmine.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/jasmine.webp",
             "audio": null,
             "meaning": "A jasmine that we learn about in plants.",
             "example": "Today we explored jasmine in our plants lesson.",
@@ -859,7 +859,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lavender",
             "name": "Lavender",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/lavender.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/lavender.webp",
             "audio": null,
             "meaning": "A lavender that we learn about in plants.",
             "example": "Today we explored lavender in our plants lesson.",
@@ -872,7 +872,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lily",
             "name": "Lily",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/lily.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/lily.webp",
             "audio": null,
             "meaning": "A lily that we learn about in plants.",
             "example": "Today we explored lily in our plants lesson.",
@@ -885,7 +885,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lotus",
             "name": "Lotus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/lotus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/lotus.webp",
             "audio": null,
             "meaning": "A lotus that we learn about in plants.",
             "example": "Today we explored lotus in our plants lesson.",
@@ -898,7 +898,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mango_tree",
             "name": "Mango Tree",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/mango_tree.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/mango_tree.webp",
             "audio": null,
             "meaning": "A mango tree that we learn about in plants.",
             "example": "Today we explored mango tree in our plants lesson.",
@@ -911,7 +911,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "marigold",
             "name": "Marigold",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/marigold.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/marigold.webp",
             "audio": null,
             "meaning": "A marigold that we learn about in plants.",
             "example": "Today we explored marigold in our plants lesson.",
@@ -924,7 +924,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "moss",
             "name": "Moss",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/moss.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/moss.webp",
             "audio": null,
             "meaning": "A moss that we learn about in plants.",
             "example": "Today we explored moss in our plants lesson.",
@@ -937,7 +937,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mushroom_plant",
             "name": "Mushroom Plant",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/mushroom_plant.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/mushroom_plant.webp",
             "audio": null,
             "meaning": "A mushroom plant that we learn about in plants.",
             "example": "Today we explored mushroom plant in our plants lesson.",
@@ -950,7 +950,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "neem_tree",
             "name": "Neem Tree",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/neem_tree.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/neem_tree.webp",
             "audio": null,
             "meaning": "A neem tree that we learn about in plants.",
             "example": "Today we explored neem tree in our plants lesson.",
@@ -963,7 +963,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "oak_tree",
             "name": "Oak Tree",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/oak_tree.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/oak_tree.webp",
             "audio": null,
             "meaning": "A oak tree that we learn about in plants.",
             "example": "Today we explored oak tree in our plants lesson.",
@@ -976,7 +976,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "orchid",
             "name": "Orchid",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/orchid.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/orchid.webp",
             "audio": null,
             "meaning": "A orchid that we learn about in plants.",
             "example": "Today we explored orchid in our plants lesson.",
@@ -989,7 +989,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "palm_tree",
             "name": "Palm Tree",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/palm_tree.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/palm_tree.webp",
             "audio": null,
             "meaning": "A palm tree that we learn about in plants.",
             "example": "Today we explored palm tree in our plants lesson.",
@@ -1002,7 +1002,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "pine_tree",
             "name": "Pine Tree",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/pine_tree.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/pine_tree.webp",
             "audio": null,
             "meaning": "A pine tree that we learn about in plants.",
             "example": "Today we explored pine tree in our plants lesson.",
@@ -1015,7 +1015,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "pitcher_plant",
             "name": "Pitcher Plant",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/pitcher_plant.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/pitcher_plant.webp",
             "audio": null,
             "meaning": "A pitcher plant that we learn about in plants.",
             "example": "Today we explored pitcher plant in our plants lesson.",
@@ -1028,7 +1028,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rose",
             "name": "Rose",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/rose.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/rose.webp",
             "audio": null,
             "meaning": "A rose that we learn about in plants.",
             "example": "Today we explored rose in our plants lesson.",
@@ -1041,7 +1041,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sunflower",
             "name": "Sunflower",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/sunflower.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/sunflower.webp",
             "audio": null,
             "meaning": "A sunflower that we learn about in plants.",
             "example": "Today we explored sunflower in our plants lesson.",
@@ -1054,7 +1054,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tulip",
             "name": "Tulip",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/tulip.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/tulip.webp",
             "audio": null,
             "meaning": "A tulip that we learn about in plants.",
             "example": "Today we explored tulip in our plants lesson.",
@@ -1067,7 +1067,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "water_lily",
             "name": "Water Lily",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/water_lily.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/water_lily.webp",
             "audio": null,
             "meaning": "A water lily that we learn about in plants.",
             "example": "Today we explored water lily in our plants lesson.",
@@ -1079,7 +1079,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "objects-living-things",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/plants/aloe_vera.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/plants/aloe_vera.webp",
         "availableCount": 30
       },
       {
@@ -1219,7 +1219,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "ambulance",
             "name": "Ambulance",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/ambulance.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/ambulance.webp",
             "audio": null,
             "meaning": "A ambulance that we learn about in transport.",
             "example": "Today we explored ambulance in our transport lesson.",
@@ -1232,7 +1232,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bicycle",
             "name": "Bicycle",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/bicycle.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/bicycle.webp",
             "audio": null,
             "meaning": "A bicycle that we learn about in transport.",
             "example": "Today we explored bicycle in our transport lesson.",
@@ -1245,7 +1245,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "boat",
             "name": "Boat",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/boat.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/boat.webp",
             "audio": null,
             "meaning": "A boat that we learn about in transport.",
             "example": "Today we explored boat in our transport lesson.",
@@ -1258,7 +1258,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bus",
             "name": "Bus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/bus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/bus.webp",
             "audio": null,
             "meaning": "A bus that we learn about in transport.",
             "example": "Today we explored bus in our transport lesson.",
@@ -1271,7 +1271,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cable_car",
             "name": "Cable Car",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/cable_car.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/cable_car.webp",
             "audio": null,
             "meaning": "A cable car that we learn about in transport.",
             "example": "Today we explored cable car in our transport lesson.",
@@ -1284,7 +1284,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "canoe",
             "name": "Canoe",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/canoe.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/canoe.webp",
             "audio": null,
             "meaning": "A canoe that we learn about in transport.",
             "example": "Today we explored canoe in our transport lesson.",
@@ -1297,7 +1297,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "car",
             "name": "Car",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/car.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/car.webp",
             "audio": null,
             "meaning": "A car that we learn about in transport.",
             "example": "Today we explored car in our transport lesson.",
@@ -1310,7 +1310,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "electric_car",
             "name": "Electric Car",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/electric_car.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/electric_car.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/electric_car.mp3",
             "meaning": "A electric car that we learn about in transport.",
             "example": "Today we explored electric car in our transport lesson.",
@@ -1323,7 +1323,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "ferry",
             "name": "Ferry",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/ferry.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/ferry.webp",
             "audio": null,
             "meaning": "A ferry that we learn about in transport.",
             "example": "Today we explored ferry in our transport lesson.",
@@ -1336,7 +1336,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "fire_engine",
             "name": "Fire Engine",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/fire_engine.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/fire_engine.webp",
             "audio": null,
             "meaning": "A fire engine that we learn about in transport.",
             "example": "Today we explored fire engine in our transport lesson.",
@@ -1349,7 +1349,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "garbage_truck",
             "name": "Garbage Truck",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/garbage_truck.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/garbage_truck.webp",
             "audio": null,
             "meaning": "A garbage truck that we learn about in transport.",
             "example": "Today we explored garbage truck in our transport lesson.",
@@ -1362,7 +1362,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "helicopter",
             "name": "Helicopter",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/helicopter.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/helicopter.webp",
             "audio": null,
             "meaning": "A helicopter that we learn about in transport.",
             "example": "Today we explored helicopter in our transport lesson.",
@@ -1375,7 +1375,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hot_air_balloon",
             "name": "Hot Air Balloon",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/hot_air_balloon.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/hot_air_balloon.webp",
             "audio": null,
             "meaning": "A hot air balloon that we learn about in transport.",
             "example": "Today we explored hot air balloon in our transport lesson.",
@@ -1388,7 +1388,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lorry",
             "name": "Lorry",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/lorry.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/lorry.webp",
             "audio": null,
             "meaning": "A lorry that we learn about in transport.",
             "example": "Today we explored lorry in our transport lesson.",
@@ -1401,7 +1401,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "motorbike",
             "name": "Motorbike",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/motorbike.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/motorbike.webp",
             "audio": null,
             "meaning": "A motorbike that we learn about in transport.",
             "example": "Today we explored motorbike in our transport lesson.",
@@ -1414,7 +1414,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "police_car",
             "name": "Police Car",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/police_car.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/police_car.webp",
             "audio": null,
             "meaning": "A police car that we learn about in transport.",
             "example": "Today we explored police car in our transport lesson.",
@@ -1427,7 +1427,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rocket",
             "name": "Rocket",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/rocket.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/rocket.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/rocket.mp3",
             "meaning": "A rocket that we learn about in transport.",
             "example": "Today we explored rocket in our transport lesson.",
@@ -1440,7 +1440,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sailboat",
             "name": "Sailboat",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/sailboat.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/sailboat.webp",
             "audio": null,
             "meaning": "A sailboat that we learn about in transport.",
             "example": "Today we explored sailboat in our transport lesson.",
@@ -1453,7 +1453,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "school_bus",
             "name": "School Bus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/school_bus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/school_bus.webp",
             "audio": null,
             "meaning": "A school bus that we learn about in transport.",
             "example": "Today we explored school bus in our transport lesson.",
@@ -1479,7 +1479,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "ship",
             "name": "Ship",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/ship.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/ship.webp",
             "audio": null,
             "meaning": "A ship that we learn about in transport.",
             "example": "Today we explored ship in our transport lesson.",
@@ -1492,7 +1492,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "skateboard",
             "name": "Skateboard",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/skateboard.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/skateboard.webp",
             "audio": null,
             "meaning": "A skateboard that we learn about in transport.",
             "example": "Today we explored skateboard in our transport lesson.",
@@ -1505,7 +1505,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "submarine",
             "name": "Submarine",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/submarine.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/submarine.webp",
             "audio": null,
             "meaning": "A submarine that we learn about in transport.",
             "example": "Today we explored submarine in our transport lesson.",
@@ -1518,7 +1518,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "taxi",
             "name": "Taxi",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/taxi.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/taxi.webp",
             "audio": null,
             "meaning": "A taxi that we learn about in transport.",
             "example": "Today we explored taxi in our transport lesson.",
@@ -1531,7 +1531,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tractor",
             "name": "Tractor",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/tractor.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/tractor.webp",
             "audio": null,
             "meaning": "A tractor that we learn about in transport.",
             "example": "Today we explored tractor in our transport lesson.",
@@ -1544,7 +1544,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "train",
             "name": "Train",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/train.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/train.webp",
             "audio": null,
             "meaning": "A train that we learn about in transport.",
             "example": "Today we explored train in our transport lesson.",
@@ -1557,7 +1557,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tram",
             "name": "Tram",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/tram.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/tram.webp",
             "audio": null,
             "meaning": "A tram that we learn about in transport.",
             "example": "Today we explored tram in our transport lesson.",
@@ -1570,7 +1570,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "underground_train",
             "name": "Underground Train",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/underground_train.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/underground_train.webp",
             "audio": null,
             "meaning": "A underground train that we learn about in transport.",
             "example": "Today we explored underground train in our transport lesson.",
@@ -1583,7 +1583,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "van",
             "name": "Van",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/transport/van.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/transport/van.webp",
             "audio": null,
             "meaning": "A van that we learn about in transport.",
             "example": "Today we explored van in our transport lesson.",
@@ -1607,7 +1607,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "air_conditioner",
             "name": "Air Conditioner",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/air_conditioner.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/air_conditioner.webp",
             "audio": null,
             "meaning": "A air conditioner that we learn about in household objects.",
             "example": "Today we explored air conditioner in our household objects lesson.",
@@ -1620,7 +1620,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bed",
             "name": "Bed",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/bed.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/bed.webp",
             "audio": null,
             "meaning": "A bed that we learn about in household objects.",
             "example": "Today we explored bed in our household objects lesson.",
@@ -1633,7 +1633,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "blanket",
             "name": "Blanket",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/blanket.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/blanket.webp",
             "audio": null,
             "meaning": "A blanket that we learn about in household objects.",
             "example": "Today we explored blanket in our household objects lesson.",
@@ -1646,7 +1646,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bowl",
             "name": "Bowl",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/bowl.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/bowl.webp",
             "audio": null,
             "meaning": "A bowl that we learn about in household objects.",
             "example": "Today we explored bowl in our household objects lesson.",
@@ -1672,7 +1672,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bucket",
             "name": "Bucket",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/bucket.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/bucket.webp",
             "audio": null,
             "meaning": "A bucket that we learn about in household objects.",
             "example": "Today we explored bucket in our household objects lesson.",
@@ -1685,7 +1685,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "calendar",
             "name": "Calendar",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/calendar.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/calendar.webp",
             "audio": null,
             "meaning": "A calendar that we learn about in household objects.",
             "example": "Today we explored calendar in our household objects lesson.",
@@ -1698,7 +1698,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "chair",
             "name": "Chair",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/chair.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/chair.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/chair.mp3",
             "meaning": "A chair that we learn about in household objects.",
             "example": "Today we explored chair in our household objects lesson.",
@@ -1711,7 +1711,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "clock",
             "name": "Clock",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/clock.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/clock.webp",
             "audio": null,
             "meaning": "A clock that we learn about in household objects.",
             "example": "Today we explored clock in our household objects lesson.",
@@ -1724,7 +1724,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cooking_pot",
             "name": "Cooking Pot",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/cooking_pot.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/cooking_pot.webp",
             "audio": null,
             "meaning": "A cooking pot that we learn about in household objects.",
             "example": "Today we explored cooking pot in our household objects lesson.",
@@ -1737,7 +1737,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cup",
             "name": "Cup",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/cup.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/cup.webp",
             "audio": null,
             "meaning": "A cup that we learn about in household objects.",
             "example": "Today we explored cup in our household objects lesson.",
@@ -1750,7 +1750,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cupboard",
             "name": "Cupboard",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/cupboard.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/cupboard.webp",
             "audio": null,
             "meaning": "A cupboard that we learn about in household objects.",
             "example": "Today we explored cupboard in our household objects lesson.",
@@ -1763,7 +1763,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "door",
             "name": "Door",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/door.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/door.webp",
             "audio": null,
             "meaning": "A door that we learn about in household objects.",
             "example": "Today we explored door in our household objects lesson.",
@@ -1776,7 +1776,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "dustbin",
             "name": "Dustbin",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/dustbin.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/dustbin.webp",
             "audio": null,
             "meaning": "A dustbin that we learn about in household objects.",
             "example": "Today we explored dustbin in our household objects lesson.",
@@ -1789,7 +1789,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "fan",
             "name": "Fan",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/fan.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/fan.webp",
             "audio": null,
             "meaning": "A fan that we learn about in household objects.",
             "example": "Today we explored fan in our household objects lesson.",
@@ -1815,7 +1815,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "frying_pan",
             "name": "Frying Pan",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/frying_pan.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/frying_pan.webp",
             "audio": null,
             "meaning": "A frying pan that we learn about in household objects.",
             "example": "Today we explored frying pan in our household objects lesson.",
@@ -1828,7 +1828,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "glass",
             "name": "Glass",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/glass.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/glass.webp",
             "audio": null,
             "meaning": "A glass that we learn about in household objects.",
             "example": "Today we explored glass in our household objects lesson.",
@@ -1841,7 +1841,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hanger",
             "name": "Hanger",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/hanger.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/hanger.webp",
             "audio": null,
             "meaning": "A hanger that we learn about in household objects.",
             "example": "Today we explored hanger in our household objects lesson.",
@@ -1854,7 +1854,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "iron",
             "name": "Iron",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/iron.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/iron.webp",
             "audio": null,
             "meaning": "A iron that we learn about in household objects.",
             "example": "Today we explored iron in our household objects lesson.",
@@ -1867,7 +1867,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "kettle",
             "name": "Kettle",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/kettle.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/kettle.webp",
             "audio": null,
             "meaning": "A kettle that we learn about in household objects.",
             "example": "Today we explored kettle in our household objects lesson.",
@@ -1906,7 +1906,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lamp",
             "name": "Lamp",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/lamp.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/lamp.webp",
             "audio": null,
             "meaning": "A lamp that we learn about in household objects.",
             "example": "Today we explored lamp in our household objects lesson.",
@@ -1919,7 +1919,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "microwave",
             "name": "Microwave",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/microwave.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/microwave.webp",
             "audio": null,
             "meaning": "A microwave that we learn about in household objects.",
             "example": "Today we explored microwave in our household objects lesson.",
@@ -1932,7 +1932,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mirror",
             "name": "Mirror",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/mirror.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/mirror.webp",
             "audio": null,
             "meaning": "A mirror that we learn about in household objects.",
             "example": "Today we explored mirror in our household objects lesson.",
@@ -1958,7 +1958,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "oven",
             "name": "Oven",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/oven.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/oven.webp",
             "audio": null,
             "meaning": "A oven that we learn about in household objects.",
             "example": "Today we explored oven in our household objects lesson.",
@@ -1971,7 +1971,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "pillow",
             "name": "Pillow",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/pillow.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/pillow.webp",
             "audio": null,
             "meaning": "A pillow that we learn about in household objects.",
             "example": "Today we explored pillow in our household objects lesson.",
@@ -1984,7 +1984,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "plate",
             "name": "Plate",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/plate.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/plate.webp",
             "audio": null,
             "meaning": "A plate that we learn about in household objects.",
             "example": "Today we explored plate in our household objects lesson.",
@@ -1997,7 +1997,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "refrigerator",
             "name": "Refrigerator",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/refrigerator.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/refrigerator.webp",
             "audio": null,
             "meaning": "A refrigerator that we learn about in household objects.",
             "example": "Today we explored refrigerator in our household objects lesson.",
@@ -2010,7 +2010,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sofa",
             "name": "Sofa",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/sofa.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/sofa.webp",
             "audio": null,
             "meaning": "A sofa that we learn about in household objects.",
             "example": "Today we explored sofa in our household objects lesson.",
@@ -2036,7 +2036,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "table",
             "name": "Table",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/table.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/table.webp",
             "audio": null,
             "meaning": "A table that we learn about in household objects.",
             "example": "Today we explored table in our household objects lesson.",
@@ -2049,7 +2049,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "telephone",
             "name": "Telephone",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/telephone.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/telephone.webp",
             "audio": null,
             "meaning": "A telephone that we learn about in household objects.",
             "example": "Today we explored telephone in our household objects lesson.",
@@ -2062,7 +2062,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "television",
             "name": "Television",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/television.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/television.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/television.mp3",
             "meaning": "A television that we learn about in household objects.",
             "example": "Today we explored television in our household objects lesson.",
@@ -2075,7 +2075,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "toaster",
             "name": "Toaster",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/toaster.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/toaster.webp",
             "audio": null,
             "meaning": "A toaster that we learn about in household objects.",
             "example": "Today we explored toaster in our household objects lesson.",
@@ -2088,7 +2088,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "wardrobe",
             "name": "Wardrobe",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/wardrobe.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/wardrobe.webp",
             "audio": null,
             "meaning": "A wardrobe that we learn about in household objects.",
             "example": "Today we explored wardrobe in our household objects lesson.",
@@ -2101,7 +2101,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "washing_machine",
             "name": "Washing Machine",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/washing_machine.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/washing_machine.webp",
             "audio": null,
             "meaning": "A washing machine that we learn about in household objects.",
             "example": "Today we explored washing machine in our household objects lesson.",
@@ -2114,7 +2114,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "window",
             "name": "Window",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/window.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/window.webp",
             "audio": null,
             "meaning": "A window that we learn about in household objects.",
             "example": "Today we explored window in our household objects lesson.",
@@ -2126,7 +2126,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "objects-living-things",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/household-objects/air_conditioner.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/household-objects/air_conditioner.webp",
         "availableCount": 40
       },
       {
@@ -2164,7 +2164,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "drum",
             "name": "Drum",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/toys/drum.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/toys/drum.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/drum.mp3",
             "meaning": "A drum that we learn about in musical instruments.",
             "example": "Today we explored drum in our musical instruments lesson.",
@@ -2216,7 +2216,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "keyboard",
             "name": "Keyboard",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/keyboard.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/keyboard.webp",
             "audio": null,
             "meaning": "A keyboard that we learn about in musical instruments.",
             "example": "Today we explored keyboard in our musical instruments lesson.",
@@ -2241,7 +2241,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "objects-living-things",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/toys/drum.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/toys/drum.webp",
         "availableCount": 2
       }
     ]
@@ -2264,7 +2264,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "artist",
             "name": "Artist",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/artist.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/artist.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/artist.mp3",
             "meaning": "A creative person who paints, draws, or builds works of art.",
             "example": "The artist paints bright flowers on a canvas.",
@@ -2277,7 +2277,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "astronaut",
             "name": "Astronaut",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/astronaut.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/astronaut.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/astronaut.mp3",
             "meaning": "A brave explorer trained to travel and work in outer space.",
             "example": "The astronaut floats safely inside the space station.",
@@ -2290,7 +2290,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "baker",
             "name": "Baker",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/baker.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/baker.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/baker.mp3",
             "meaning": "A person who makes fresh bread, rolls, and cakes in an oven.",
             "example": "The baker pulls warm golden bread from the oven.",
@@ -2303,7 +2303,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "barber",
             "name": "Barber",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/barber.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/barber.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/barber.mp3",
             "meaning": "A barber that we learn about in occupations.",
             "example": "Today we explored barber in our occupations lesson.",
@@ -2316,7 +2316,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "builder",
             "name": "Builder",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/builder.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/builder.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/builder.mp3",
             "meaning": "A worker who constructs houses, schools, and strong buildings.",
             "example": "The builder wears a yellow helmet to stay safe.",
@@ -2329,7 +2329,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "carpenter",
             "name": "Carpenter",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/carpenter.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/carpenter.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/carpenter.mp3",
             "meaning": "A carpenter that we learn about in occupations.",
             "example": "Today we explored carpenter in our occupations lesson.",
@@ -2342,7 +2342,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "chef",
             "name": "Chef",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/chef.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/chef.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/chef.mp3",
             "meaning": "A skilled cook who prepares delicious meals in a restaurant or kitchen.",
             "example": "The chef stirs warm soup in a large pot.",
@@ -2355,7 +2355,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "computer_programmer",
             "name": "Computer Programmer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/computer_programmer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/computer_programmer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/computer_programmer.mp3",
             "meaning": "A computer programmer that we learn about in occupations.",
             "example": "Today we explored computer programmer in our occupations lesson.",
@@ -2368,7 +2368,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "dentist",
             "name": "Dentist",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/dentist.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/dentist.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/dentist.mp3",
             "meaning": "A person who cares for our teeth and helps keep our smiles healthy.",
             "example": "The dentist reminds us to brush our teeth twice a day.",
@@ -2381,7 +2381,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "doctor",
             "name": "Doctor",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/doctor.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/doctor.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/doctor.mp3",
             "meaning": "A trained person who helps sick or injured people feel better.",
             "example": "A doctor checks my heartbeat with a stethoscope.",
@@ -2394,7 +2394,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "driver",
             "name": "Driver",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/driver.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/driver.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/driver.mp3",
             "meaning": "A driver that we learn about in occupations.",
             "example": "Today we explored driver in our occupations lesson.",
@@ -2407,7 +2407,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "engineer",
             "name": "Engineer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/engineer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/engineer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/engineer.mp3",
             "meaning": "A engineer that we learn about in occupations.",
             "example": "Today we explored engineer in our occupations lesson.",
@@ -2420,7 +2420,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "farmer",
             "name": "Farmer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/farmer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/farmer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/farmer.mp3",
             "meaning": "A farmer that we learn about in occupations.",
             "example": "Today we explored farmer in our occupations lesson.",
@@ -2433,7 +2433,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "firefighter",
             "name": "Firefighter",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/firefighter.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/firefighter.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/firefighter.mp3",
             "meaning": "A firefighter that we learn about in occupations.",
             "example": "Today we explored firefighter in our occupations lesson.",
@@ -2446,7 +2446,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "fisherman",
             "name": "Fisherman",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/fisherman.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/fisherman.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/fisherman.mp3",
             "meaning": "A fisherman that we learn about in occupations.",
             "example": "Today we explored fisherman in our occupations lesson.",
@@ -2459,7 +2459,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "gardener",
             "name": "Gardener",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/gardener.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/gardener.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/gardener.mp3",
             "meaning": "A gardener that we learn about in occupations.",
             "example": "Today we explored gardener in our occupations lesson.",
@@ -2472,7 +2472,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "librarian",
             "name": "Librarian",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/librarian.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/librarian.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/librarian.mp3",
             "meaning": "A librarian that we learn about in occupations.",
             "example": "Today we explored librarian in our occupations lesson.",
@@ -2485,7 +2485,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mechanic",
             "name": "Mechanic",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/mechanic.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/mechanic.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mechanic.mp3",
             "meaning": "A mechanic that we learn about in occupations.",
             "example": "Today we explored mechanic in our occupations lesson.",
@@ -2498,7 +2498,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "musician",
             "name": "Musician",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/musician.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/musician.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/musician.mp3",
             "meaning": "A musician that we learn about in occupations.",
             "example": "Today we explored musician in our occupations lesson.",
@@ -2511,7 +2511,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "nurse",
             "name": "Nurse",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/nurse.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/nurse.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/nurse.mp3",
             "meaning": "A nurse that we learn about in occupations.",
             "example": "Today we explored nurse in our occupations lesson.",
@@ -2523,7 +2523,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "people-places-experiences",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/occupations/artist.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/occupations/artist.webp",
         "availableCount": 20
       },
       {
@@ -2587,7 +2587,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "shy",
             "name": "Shy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/emotions/shy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/emotions/shy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/shy.mp3",
             "meaning": "A shy that we learn about in personality.",
             "example": "Today we explored shy in our personality lesson.",
@@ -2664,7 +2664,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "people-places-experiences",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/people-places-experiences/emotions/shy.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/people-places-experiences/emotions/shy.webp",
         "availableCount": 1
       },
       {
@@ -2676,7 +2676,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "archery",
             "name": "Archery",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/archery.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/archery.webp",
             "audio": null,
             "meaning": "A archery that we learn about in sports and games.",
             "example": "Today we explored archery in our sports and games lesson.",
@@ -2689,7 +2689,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "athletics",
             "name": "Athletics",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/athletics.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/athletics.webp",
             "audio": null,
             "meaning": "A athletics that we learn about in sports and games.",
             "example": "Today we explored athletics in our sports and games lesson.",
@@ -2702,7 +2702,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "badminton",
             "name": "Badminton",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/badminton.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/badminton.webp",
             "audio": null,
             "meaning": "A badminton that we learn about in sports and games.",
             "example": "Today we explored badminton in our sports and games lesson.",
@@ -2715,7 +2715,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "baseball",
             "name": "Baseball",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/baseball.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/baseball.webp",
             "audio": null,
             "meaning": "A baseball that we learn about in sports and games.",
             "example": "Today we explored baseball in our sports and games lesson.",
@@ -2728,7 +2728,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "basketball",
             "name": "Basketball",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/basketball.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/basketball.webp",
             "audio": null,
             "meaning": "A basketball that we learn about in sports and games.",
             "example": "Today we explored basketball in our sports and games lesson.",
@@ -2741,7 +2741,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "boxing",
             "name": "Boxing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/boxing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/boxing.webp",
             "audio": null,
             "meaning": "A boxing that we learn about in sports and games.",
             "example": "Today we explored boxing in our sports and games lesson.",
@@ -2754,7 +2754,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "chess",
             "name": "Chess",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/chess.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/chess.webp",
             "audio": null,
             "meaning": "A chess that we learn about in sports and games.",
             "example": "Today we explored chess in our sports and games lesson.",
@@ -2767,7 +2767,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cricket",
             "name": "Cricket",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/cricket.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/cricket.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/cricket.mp3",
             "meaning": "A cricket that we learn about in sports and games.",
             "example": "Today we explored cricket in our sports and games lesson.",
@@ -2780,7 +2780,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cycling",
             "name": "Cycling",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/cycling.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/cycling.webp",
             "audio": null,
             "meaning": "A cycling that we learn about in sports and games.",
             "example": "Today we explored cycling in our sports and games lesson.",
@@ -2793,7 +2793,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "football",
             "name": "Football",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/football.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/football.webp",
             "audio": null,
             "meaning": "A football that we learn about in sports and games.",
             "example": "Today we explored football in our sports and games lesson.",
@@ -2806,7 +2806,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "golf",
             "name": "Golf",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/golf.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/golf.webp",
             "audio": null,
             "meaning": "A golf that we learn about in sports and games.",
             "example": "Today we explored golf in our sports and games lesson.",
@@ -2819,7 +2819,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "gymnastics",
             "name": "Gymnastics",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/gymnastics.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/gymnastics.webp",
             "audio": null,
             "meaning": "A gymnastics that we learn about in sports and games.",
             "example": "Today we explored gymnastics in our sports and games lesson.",
@@ -2832,7 +2832,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hockey",
             "name": "Hockey",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/hockey.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/hockey.webp",
             "audio": null,
             "meaning": "A hockey that we learn about in sports and games.",
             "example": "Today we explored hockey in our sports and games lesson.",
@@ -2845,7 +2845,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "horse_riding",
             "name": "Horse Riding",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/horse_riding.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/horse_riding.webp",
             "audio": null,
             "meaning": "A horse riding that we learn about in sports and games.",
             "example": "Today we explored horse riding in our sports and games lesson.",
@@ -2858,7 +2858,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "karate",
             "name": "Karate",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/karate.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/karate.webp",
             "audio": null,
             "meaning": "A karate that we learn about in sports and games.",
             "example": "Today we explored karate in our sports and games lesson.",
@@ -2871,7 +2871,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rugby",
             "name": "Rugby",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/rugby.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/rugby.webp",
             "audio": null,
             "meaning": "A rugby that we learn about in sports and games.",
             "example": "Today we explored rugby in our sports and games lesson.",
@@ -2884,7 +2884,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "running",
             "name": "Running",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/running.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/running.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/running.mp3",
             "meaning": "A running that we learn about in sports and games.",
             "example": "Today we explored running in our sports and games lesson.",
@@ -2897,7 +2897,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "skateboarding",
             "name": "Skateboarding",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/skateboarding.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/skateboarding.webp",
             "audio": null,
             "meaning": "A skateboarding that we learn about in sports and games.",
             "example": "Today we explored skateboarding in our sports and games lesson.",
@@ -2910,7 +2910,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "skipping",
             "name": "Skipping",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/skipping.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/skipping.webp",
             "audio": null,
             "meaning": "A skipping that we learn about in sports and games.",
             "example": "Today we explored skipping in our sports and games lesson.",
@@ -2923,7 +2923,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "surfing",
             "name": "Surfing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/surfing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/surfing.webp",
             "audio": null,
             "meaning": "A surfing that we learn about in sports and games.",
             "example": "Today we explored surfing in our sports and games lesson.",
@@ -2936,7 +2936,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "swimming",
             "name": "Swimming",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/swimming.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/swimming.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/swimming.mp3",
             "meaning": "A swimming that we learn about in sports and games.",
             "example": "Today we explored swimming in our sports and games lesson.",
@@ -2949,7 +2949,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "table_tennis",
             "name": "Table Tennis",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/table_tennis.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/table_tennis.webp",
             "audio": null,
             "meaning": "A table tennis that we learn about in sports and games.",
             "example": "Today we explored table tennis in our sports and games lesson.",
@@ -2962,7 +2962,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tennis",
             "name": "Tennis",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/tennis.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/tennis.webp",
             "audio": null,
             "meaning": "A tennis that we learn about in sports and games.",
             "example": "Today we explored tennis in our sports and games lesson.",
@@ -2975,7 +2975,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tug_of_war",
             "name": "Tug Of War",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/tug_of_war.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/tug_of_war.webp",
             "audio": null,
             "meaning": "A tug of war that we learn about in sports and games.",
             "example": "Today we explored tug of war in our sports and games lesson.",
@@ -2988,7 +2988,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "volleyball",
             "name": "Volleyball",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/volleyball.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/volleyball.webp",
             "audio": null,
             "meaning": "A volleyball that we learn about in sports and games.",
             "example": "Today we explored volleyball in our sports and games lesson.",
@@ -3000,7 +3000,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "people-places-experiences",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/sports-and-games/archery.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/sports-and-games/archery.webp",
         "availableCount": 25
       },
       {
@@ -3012,7 +3012,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "attending_a_wedding",
             "name": "Attending A Wedding",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/attending_a_wedding.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/attending_a_wedding.webp",
             "audio": null,
             "meaning": "A attending a wedding that we learn about in social experiences.",
             "example": "Today we explored attending a wedding in our social experiences lesson.",
@@ -3025,7 +3025,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "celebrating_a_birthday",
             "name": "Celebrating A Birthday",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/celebrating_a_birthday.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/celebrating_a_birthday.webp",
             "audio": null,
             "meaning": "A celebrating a birthday that we learn about in social experiences.",
             "example": "Today we explored celebrating a birthday in our social experiences lesson.",
@@ -3038,7 +3038,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "eating_together",
             "name": "Eating Together",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/eating_together.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/eating_together.webp",
             "audio": null,
             "meaning": "A eating together that we learn about in social experiences.",
             "example": "Today we explored eating together in our social experiences lesson.",
@@ -3051,7 +3051,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "giving_a_gift",
             "name": "Giving A Gift",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/giving_a_gift.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/giving_a_gift.webp",
             "audio": null,
             "meaning": "A giving a gift that we learn about in social experiences.",
             "example": "Today we explored giving a gift in our social experiences lesson.",
@@ -3064,7 +3064,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "greeting",
             "name": "Greeting",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/greeting.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/greeting.webp",
             "audio": null,
             "meaning": "A greeting that we learn about in social experiences.",
             "example": "Today we explored greeting in our social experiences lesson.",
@@ -3077,7 +3077,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "having_a_picnic",
             "name": "Having A Picnic",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/having_a_picnic.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/having_a_picnic.webp",
             "audio": null,
             "meaning": "A having a picnic that we learn about in social experiences.",
             "example": "Today we explored having a picnic in our social experiences lesson.",
@@ -3090,7 +3090,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "helping",
             "name": "Helping",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/helping.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/helping.webp",
             "audio": null,
             "meaning": "A helping that we learn about in social experiences.",
             "example": "Today we explored helping in our social experiences lesson.",
@@ -3103,7 +3103,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "helping_an_elderly_person",
             "name": "Helping An Elderly Person",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/helping_an_elderly_person.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/helping_an_elderly_person.webp",
             "audio": null,
             "meaning": "A helping an elderly person that we learn about in social experiences.",
             "example": "Today we explored helping an elderly person in our social experiences lesson.",
@@ -3116,7 +3116,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "introducing_yourself",
             "name": "Introducing Yourself",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/introducing_yourself.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/introducing_yourself.webp",
             "audio": null,
             "meaning": "A introducing yourself that we learn about in social experiences.",
             "example": "Today we explored introducing yourself in our social experiences lesson.",
@@ -3129,7 +3129,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "making_friends",
             "name": "Making Friends",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/making_friends.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/making_friends.webp",
             "audio": null,
             "meaning": "A making friends that we learn about in social experiences.",
             "example": "Today we explored making friends in our social experiences lesson.",
@@ -3142,7 +3142,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "meeting_friends",
             "name": "Meeting Friends",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/meeting_friends.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/meeting_friends.webp",
             "audio": null,
             "meaning": "A meeting friends that we learn about in social experiences.",
             "example": "Today we explored meeting friends in our social experiences lesson.",
@@ -3155,7 +3155,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "playing_together",
             "name": "Playing Together",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/playing_together.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/playing_together.webp",
             "audio": null,
             "meaning": "A playing together that we learn about in social experiences.",
             "example": "Today we explored playing together in our social experiences lesson.",
@@ -3168,7 +3168,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "receiving_a_gift",
             "name": "Receiving A Gift",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/receiving_a_gift.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/receiving_a_gift.webp",
             "audio": null,
             "meaning": "A receiving a gift that we learn about in social experiences.",
             "example": "Today we explored receiving a gift in our social experiences lesson.",
@@ -3181,7 +3181,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "saying_sorry",
             "name": "Saying Sorry",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/saying_sorry.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/saying_sorry.webp",
             "audio": null,
             "meaning": "A saying sorry that we learn about in social experiences.",
             "example": "Today we explored saying sorry in our social experiences lesson.",
@@ -3194,7 +3194,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "saying_thank_you",
             "name": "Saying Thank You",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/saying_thank_you.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/saying_thank_you.webp",
             "audio": null,
             "meaning": "A saying thank you that we learn about in social experiences.",
             "example": "Today we explored saying thank you in our social experiences lesson.",
@@ -3207,7 +3207,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sharing",
             "name": "Sharing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/sharing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/sharing.webp",
             "audio": null,
             "meaning": "A sharing that we learn about in social experiences.",
             "example": "Today we explored sharing in our social experiences lesson.",
@@ -3220,7 +3220,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "taking_turns",
             "name": "Taking Turns",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/taking_turns.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/taking_turns.webp",
             "audio": null,
             "meaning": "A taking turns that we learn about in social experiences.",
             "example": "Today we explored taking turns in our social experiences lesson.",
@@ -3233,7 +3233,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "teamwork",
             "name": "Teamwork",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/teamwork.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/teamwork.webp",
             "audio": null,
             "meaning": "A teamwork that we learn about in social experiences.",
             "example": "Today we explored teamwork in our social experiences lesson.",
@@ -3246,7 +3246,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "visiting_relatives",
             "name": "Visiting Relatives",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/visiting_relatives.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/visiting_relatives.webp",
             "audio": null,
             "meaning": "A visiting relatives that we learn about in social experiences.",
             "example": "Today we explored visiting relatives in our social experiences lesson.",
@@ -3259,7 +3259,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "working_together",
             "name": "Working Together",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/working_together.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/working_together.webp",
             "audio": null,
             "meaning": "A working together that we learn about in social experiences.",
             "example": "Today we explored working together in our social experiences lesson.",
@@ -3271,7 +3271,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "people-places-experiences",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/social-experiences/attending_a_wedding.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/social-experiences/attending_a_wedding.webp",
         "availableCount": 20
       },
       {
@@ -3283,7 +3283,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "adventure_trail",
             "name": "Adventure Trail",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/adventure_trail.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/adventure_trail.webp",
             "audio": null,
             "meaning": "A adventure trail that we learn about in travel and adventure.",
             "example": "Today we explored adventure trail in our travel and adventure lesson.",
@@ -3296,7 +3296,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "airplane_journey",
             "name": "Airplane Journey",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/airplane_journey.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/airplane_journey.webp",
             "audio": null,
             "meaning": "A airplane journey that we learn about in travel and adventure.",
             "example": "Today we explored airplane journey in our travel and adventure lesson.",
@@ -3309,7 +3309,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "airport_check_in",
             "name": "Airport Check In",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/airport_check_in.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/airport_check_in.webp",
             "audio": null,
             "meaning": "A airport check in that we learn about in travel and adventure.",
             "example": "Today we explored airport check in in our travel and adventure lesson.",
@@ -3322,7 +3322,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "backpack",
             "name": "Backpack",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/backpack.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/backpack.webp",
             "audio": null,
             "meaning": "A backpack that we learn about in travel and adventure.",
             "example": "Today we explored backpack in our travel and adventure lesson.",
@@ -3335,7 +3335,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "binoculars",
             "name": "Binoculars",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/binoculars.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/binoculars.webp",
             "audio": null,
             "meaning": "A binoculars that we learn about in travel and adventure.",
             "example": "Today we explored binoculars in our travel and adventure lesson.",
@@ -3348,7 +3348,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "boarding_pass",
             "name": "Boarding Pass",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/boarding_pass.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/boarding_pass.webp",
             "audio": null,
             "meaning": "A boarding pass that we learn about in travel and adventure.",
             "example": "Today we explored boarding pass in our travel and adventure lesson.",
@@ -3361,7 +3361,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "boat_trip",
             "name": "Boat Trip",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/boat_trip.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/boat_trip.webp",
             "audio": null,
             "meaning": "A boat trip that we learn about in travel and adventure.",
             "example": "Today we explored boat trip in our travel and adventure lesson.",
@@ -3374,7 +3374,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "camera",
             "name": "Camera",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/camera.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/camera.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/camera.mp3",
             "meaning": "A camera that we learn about in travel and adventure.",
             "example": "Today we explored camera in our travel and adventure lesson.",
@@ -3387,7 +3387,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "camping",
             "name": "Camping",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/camping.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/camping.webp",
             "audio": null,
             "meaning": "A camping that we learn about in travel and adventure.",
             "example": "Today we explored camping in our travel and adventure lesson.",
@@ -3400,7 +3400,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "compass",
             "name": "Compass",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/compass.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/compass.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/compass.mp3",
             "meaning": "A compass that we learn about in travel and adventure.",
             "example": "Today we explored compass in our travel and adventure lesson.",
@@ -3413,7 +3413,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hiking",
             "name": "Hiking",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/hiking.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/hiking.webp",
             "audio": null,
             "meaning": "A hiking that we learn about in travel and adventure.",
             "example": "Today we explored hiking in our travel and adventure lesson.",
@@ -3426,7 +3426,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hotel_room",
             "name": "Hotel Room",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/hotel_room.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/hotel_room.webp",
             "audio": null,
             "meaning": "A hotel room that we learn about in travel and adventure.",
             "example": "Today we explored hotel room in our travel and adventure lesson.",
@@ -3439,7 +3439,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "map",
             "name": "Map",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/map.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/map.webp",
             "audio": null,
             "meaning": "A map that we learn about in travel and adventure.",
             "example": "Today we explored map in our travel and adventure lesson.",
@@ -3452,7 +3452,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mountain_climbing",
             "name": "Mountain Climbing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/mountain_climbing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/mountain_climbing.webp",
             "audio": null,
             "meaning": "A mountain climbing that we learn about in travel and adventure.",
             "example": "Today we explored mountain climbing in our travel and adventure lesson.",
@@ -3465,7 +3465,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "passport",
             "name": "Passport",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/passport.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/passport.webp",
             "audio": null,
             "meaning": "A passport that we learn about in travel and adventure.",
             "example": "Today we explored passport in our travel and adventure lesson.",
@@ -3478,7 +3478,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "road_trip",
             "name": "Road Trip",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/road_trip.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/road_trip.webp",
             "audio": null,
             "meaning": "A road trip that we learn about in travel and adventure.",
             "example": "Today we explored road trip in our travel and adventure lesson.",
@@ -3491,7 +3491,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "safari",
             "name": "Safari",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/safari.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/safari.webp",
             "audio": null,
             "meaning": "A safari that we learn about in travel and adventure.",
             "example": "Today we explored safari in our travel and adventure lesson.",
@@ -3504,7 +3504,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sleeping_bag",
             "name": "Sleeping Bag",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/sleeping_bag.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/sleeping_bag.webp",
             "audio": null,
             "meaning": "A sleeping bag that we learn about in travel and adventure.",
             "example": "Today we explored sleeping bag in our travel and adventure lesson.",
@@ -3517,7 +3517,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "suitcase",
             "name": "Suitcase",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/suitcase.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/suitcase.webp",
             "audio": null,
             "meaning": "A suitcase that we learn about in travel and adventure.",
             "example": "Today we explored suitcase in our travel and adventure lesson.",
@@ -3530,7 +3530,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sunglasses",
             "name": "Sunglasses",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/sunglasses.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/sunglasses.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/sunglasses.mp3",
             "meaning": "A sunglasses that we learn about in travel and adventure.",
             "example": "Today we explored sunglasses in our travel and adventure lesson.",
@@ -3543,7 +3543,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tent",
             "name": "Tent",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/tent.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/tent.webp",
             "audio": null,
             "meaning": "A tent that we learn about in travel and adventure.",
             "example": "Today we explored tent in our travel and adventure lesson.",
@@ -3556,7 +3556,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tourist_guide",
             "name": "Tourist Guide",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/tourist_guide.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/tourist_guide.webp",
             "audio": null,
             "meaning": "A tourist guide that we learn about in travel and adventure.",
             "example": "Today we explored tourist guide in our travel and adventure lesson.",
@@ -3569,7 +3569,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "train_journey",
             "name": "Train Journey",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/train_journey.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/train_journey.webp",
             "audio": null,
             "meaning": "A train journey that we learn about in travel and adventure.",
             "example": "Today we explored train journey in our travel and adventure lesson.",
@@ -3582,7 +3582,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "travel_bag",
             "name": "Travel Bag",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/travel_bag.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/travel_bag.webp",
             "audio": null,
             "meaning": "A travel bag that we learn about in travel and adventure.",
             "example": "Today we explored travel bag in our travel and adventure lesson.",
@@ -3595,7 +3595,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "travel_ticket",
             "name": "Travel Ticket",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/travel_ticket.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/travel_ticket.webp",
             "audio": null,
             "meaning": "A travel ticket that we learn about in travel and adventure.",
             "example": "Today we explored travel ticket in our travel and adventure lesson.",
@@ -3607,7 +3607,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "people-places-experiences",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/travel-and-adventure/adventure_trail.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/travel-and-adventure/adventure_trail.webp",
         "availableCount": 25
       },
       {
@@ -3619,7 +3619,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "africa",
             "name": "Africa",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/africa.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/africa.webp",
             "audio": null,
             "meaning": "A africa that we learn about in countries and continents.",
             "example": "Today we explored africa in our countries and continents lesson.",
@@ -3632,7 +3632,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "asia",
             "name": "Asia",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/asia.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/asia.webp",
             "audio": null,
             "meaning": "A asia that we learn about in countries and continents.",
             "example": "Today we explored asia in our countries and continents lesson.",
@@ -3645,7 +3645,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "australia",
             "name": "Australia",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/australia.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/australia.webp",
             "audio": null,
             "meaning": "A australia that we learn about in countries and continents.",
             "example": "Today we explored australia in our countries and continents lesson.",
@@ -3658,7 +3658,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "brazil",
             "name": "Brazil",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/brazil.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/brazil.webp",
             "audio": null,
             "meaning": "A brazil that we learn about in countries and continents.",
             "example": "Today we explored brazil in our countries and continents lesson.",
@@ -3671,7 +3671,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "canada",
             "name": "Canada",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/canada.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/canada.webp",
             "audio": null,
             "meaning": "A canada that we learn about in countries and continents.",
             "example": "Today we explored canada in our countries and continents lesson.",
@@ -3684,7 +3684,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "china",
             "name": "China",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/china.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/china.webp",
             "audio": null,
             "meaning": "A china that we learn about in countries and continents.",
             "example": "Today we explored china in our countries and continents lesson.",
@@ -3697,7 +3697,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "egypt",
             "name": "Egypt",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/egypt.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/egypt.webp",
             "audio": null,
             "meaning": "A egypt that we learn about in countries and continents.",
             "example": "Today we explored egypt in our countries and continents lesson.",
@@ -3710,7 +3710,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "europe",
             "name": "Europe",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/europe.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/europe.webp",
             "audio": null,
             "meaning": "A europe that we learn about in countries and continents.",
             "example": "Today we explored europe in our countries and continents lesson.",
@@ -3723,7 +3723,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "france",
             "name": "France",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/france.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/france.webp",
             "audio": null,
             "meaning": "A france that we learn about in countries and continents.",
             "example": "Today we explored france in our countries and continents lesson.",
@@ -3736,7 +3736,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "germany",
             "name": "Germany",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/germany.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/germany.webp",
             "audio": null,
             "meaning": "A germany that we learn about in countries and continents.",
             "example": "Today we explored germany in our countries and continents lesson.",
@@ -3749,7 +3749,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "india",
             "name": "India",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/india.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/india.webp",
             "audio": null,
             "meaning": "A india that we learn about in countries and continents.",
             "example": "Today we explored india in our countries and continents lesson.",
@@ -3762,7 +3762,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "italy",
             "name": "Italy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/italy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/italy.webp",
             "audio": null,
             "meaning": "A italy that we learn about in countries and continents.",
             "example": "Today we explored italy in our countries and continents lesson.",
@@ -3775,7 +3775,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "japan",
             "name": "Japan",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/japan.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/japan.webp",
             "audio": null,
             "meaning": "A japan that we learn about in countries and continents.",
             "example": "Today we explored japan in our countries and continents lesson.",
@@ -3788,7 +3788,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "kenya",
             "name": "Kenya",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/kenya.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/kenya.webp",
             "audio": null,
             "meaning": "A kenya that we learn about in countries and continents.",
             "example": "Today we explored kenya in our countries and continents lesson.",
@@ -3801,7 +3801,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "malaysia",
             "name": "Malaysia",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/malaysia.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/malaysia.webp",
             "audio": null,
             "meaning": "A malaysia that we learn about in countries and continents.",
             "example": "Today we explored malaysia in our countries and continents lesson.",
@@ -3814,7 +3814,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "maldives",
             "name": "Maldives",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/maldives.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/maldives.webp",
             "audio": null,
             "meaning": "A maldives that we learn about in countries and continents.",
             "example": "Today we explored maldives in our countries and continents lesson.",
@@ -3827,7 +3827,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "new_zealand",
             "name": "New Zealand",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/new_zealand.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/new_zealand.webp",
             "audio": null,
             "meaning": "A new zealand that we learn about in countries and continents.",
             "example": "Today we explored new zealand in our countries and continents lesson.",
@@ -3840,7 +3840,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "north_america",
             "name": "North America",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/north_america.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/north_america.webp",
             "audio": null,
             "meaning": "A north america that we learn about in countries and continents.",
             "example": "Today we explored north america in our countries and continents lesson.",
@@ -3853,7 +3853,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "singapore",
             "name": "Singapore",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/singapore.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/singapore.webp",
             "audio": null,
             "meaning": "A singapore that we learn about in countries and continents.",
             "example": "Today we explored singapore in our countries and continents lesson.",
@@ -3866,7 +3866,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "south_africa",
             "name": "South Africa",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/south_africa.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/south_africa.webp",
             "audio": null,
             "meaning": "A south africa that we learn about in countries and continents.",
             "example": "Today we explored south africa in our countries and continents lesson.",
@@ -3879,7 +3879,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "south_america",
             "name": "South America",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/south_america.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/south_america.webp",
             "audio": null,
             "meaning": "A south america that we learn about in countries and continents.",
             "example": "Today we explored south america in our countries and continents lesson.",
@@ -3892,7 +3892,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sri_lanka",
             "name": "Sri Lanka",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/sri_lanka.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/sri_lanka.webp",
             "audio": null,
             "meaning": "A sri lanka that we learn about in countries and continents.",
             "example": "Today we explored sri lanka in our countries and continents lesson.",
@@ -3905,7 +3905,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "thailand",
             "name": "Thailand",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/thailand.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/thailand.webp",
             "audio": null,
             "meaning": "A thailand that we learn about in countries and continents.",
             "example": "Today we explored thailand in our countries and continents lesson.",
@@ -3918,7 +3918,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "united_kingdom",
             "name": "United Kingdom",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/united_kingdom.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/united_kingdom.webp",
             "audio": null,
             "meaning": "A united kingdom that we learn about in countries and continents.",
             "example": "Today we explored united kingdom in our countries and continents lesson.",
@@ -3931,7 +3931,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "united_states",
             "name": "United States",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/united_states.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/united_states.webp",
             "audio": null,
             "meaning": "A united states that we learn about in countries and continents.",
             "example": "Today we explored united states in our countries and continents lesson.",
@@ -3943,7 +3943,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "people-places-experiences",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/countries-and-continents/africa.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/countries-and-continents/africa.webp",
         "availableCount": 25
       },
       {
@@ -3955,7 +3955,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tall",
             "name": "Tall",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/descriptive-concepts/tall.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/descriptive-concepts/tall.webp",
             "audio": null,
             "meaning": "A tall that we learn about in describing people.",
             "example": "Today we explored tall in our describing people lesson.",
@@ -3994,7 +3994,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "small",
             "name": "Small",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/descriptive-concepts/small.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/descriptive-concepts/small.webp",
             "audio": null,
             "meaning": "A small that we learn about in describing people.",
             "example": "Today we explored small in our describing people lesson.",
@@ -4007,7 +4007,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "big",
             "name": "Big",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/descriptive-concepts/big.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/descriptive-concepts/big.webp",
             "audio": null,
             "meaning": "A big that we learn about in describing people.",
             "example": "Today we explored big in our describing people lesson.",
@@ -4058,7 +4058,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "people-places-experiences",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/descriptive-concepts/tall.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/descriptive-concepts/tall.webp",
         "availableCount": 5
       }
     ]
@@ -4081,7 +4081,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sun",
             "name": "Sun",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/sun.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/sun.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/sun.mp3",
             "meaning": "The bright star at the centre of our solar system that gives us light and heat.",
             "example": "The sun warms the Earth during the daytime.",
@@ -4094,7 +4094,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mercury",
             "name": "Mercury",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/mercury.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/mercury.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mercury.mp3",
             "meaning": "The smallest planet and the closest one to the Sun.",
             "example": "Mercury races around the sun faster than any other planet.",
@@ -4107,7 +4107,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "venus",
             "name": "Venus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/venus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/venus.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/venus.mp3",
             "meaning": "A very hot, bright planet covered with thick clouds.",
             "example": "Venus shines brightly in the evening sky.",
@@ -4120,7 +4120,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "earth",
             "name": "Earth",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/earth.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/earth.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/earth.mp3",
             "meaning": "Our home planet with oceans, green land, and air to breathe.",
             "example": "We must look after Earth to keep nature clean.",
@@ -4133,7 +4133,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mars",
             "name": "Mars",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/mars.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/mars.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mars.mp3",
             "meaning": "The rocky red planet known for its dusty surface.",
             "example": "Scientists send little rovers to explore Mars.",
@@ -4146,7 +4146,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "jupiter",
             "name": "Jupiter",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/jupiter.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/jupiter.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/jupiter.mp3",
             "meaning": "The largest planet in our solar system with swirling cloudy bands.",
             "example": "Jupiter is much bigger than Earth.",
@@ -4159,7 +4159,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "saturn",
             "name": "Saturn",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/saturn.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/saturn.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/saturn.mp3",
             "meaning": "A giant golden planet famous for its bright rings.",
             "example": "Saturn looks wonderful with wide icy rings around it.",
@@ -4172,7 +4172,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "uranus",
             "name": "Uranus",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/uranus.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/uranus.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/uranus.mp3",
             "meaning": "A pale blue-green ice giant planet that spins tilted on its side.",
             "example": "Uranus is very far from the sun and very cold.",
@@ -4185,7 +4185,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "neptune",
             "name": "Neptune",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/neptune.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/neptune.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/neptune.mp3",
             "meaning": "A deep blue windy planet farthest from the Sun.",
             "example": "Neptune has strong winds blowing across its blue clouds.",
@@ -4198,7 +4198,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "moon",
             "name": "Moon",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/moon.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/moon.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/moon.mp3",
             "meaning": "The natural satellite that moves around Earth and glows at night.",
             "example": "The full moon lights up the quiet night sky.",
@@ -4210,7 +4210,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/sun.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/sun.webp",
         "availableCount": 10
       },
       {
@@ -4222,7 +4222,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "asteroid",
             "name": "Asteroid",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/asteroid.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/asteroid.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/asteroid.mp3",
             "meaning": "A asteroid that we learn about in solar system.",
             "example": "Today we explored asteroid in our solar system lesson.",
@@ -4235,7 +4235,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "astronaut",
             "name": "Astronaut",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/astronaut.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/astronaut.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/astronaut.mp3",
             "meaning": "A brave explorer trained to travel and work in outer space.",
             "example": "The astronaut floats safely inside the space station.",
@@ -4248,7 +4248,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "black_hole",
             "name": "Black Hole",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/black_hole.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/black_hole.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/black_hole.mp3",
             "meaning": "A black hole that we learn about in solar system.",
             "example": "Today we explored black hole in our solar system lesson.",
@@ -4261,7 +4261,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "comet",
             "name": "Comet",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/comet.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/comet.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/comet.mp3",
             "meaning": "A comet that we learn about in solar system.",
             "example": "Today we explored comet in our solar system lesson.",
@@ -4274,7 +4274,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "constellation",
             "name": "Constellation",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/constellation.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/constellation.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/constellation.mp3",
             "meaning": "A constellation that we learn about in solar system.",
             "example": "Today we explored constellation in our solar system lesson.",
@@ -4287,7 +4287,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "earth",
             "name": "Earth",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/earth.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/earth.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/earth.mp3",
             "meaning": "Our home planet with oceans, green land, and air to breathe.",
             "example": "We must look after Earth to keep nature clean.",
@@ -4300,7 +4300,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "galaxy",
             "name": "Galaxy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/galaxy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/galaxy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/galaxy.mp3",
             "meaning": "A galaxy that we learn about in solar system.",
             "example": "Today we explored galaxy in our solar system lesson.",
@@ -4313,7 +4313,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "jupiter",
             "name": "Jupiter",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/jupiter.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/jupiter.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/jupiter.mp3",
             "meaning": "The largest planet in our solar system with swirling cloudy bands.",
             "example": "Jupiter is much bigger than Earth.",
@@ -4326,7 +4326,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lunar_rover",
             "name": "Lunar Rover",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/lunar_rover.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/lunar_rover.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/lunar_rover.mp3",
             "meaning": "A lunar rover that we learn about in solar system.",
             "example": "Today we explored lunar rover in our solar system lesson.",
@@ -4339,7 +4339,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mars",
             "name": "Mars",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/mars.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/mars.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mars.mp3",
             "meaning": "The rocky red planet known for its dusty surface.",
             "example": "Scientists send little rovers to explore Mars.",
@@ -4352,7 +4352,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mercury",
             "name": "Mercury",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/mercury.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/mercury.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mercury.mp3",
             "meaning": "The smallest planet and the closest one to the Sun.",
             "example": "Mercury races around the sun faster than any other planet.",
@@ -4365,7 +4365,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "meteor",
             "name": "Meteor",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/meteor.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/meteor.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/meteor.mp3",
             "meaning": "A meteor that we learn about in solar system.",
             "example": "Today we explored meteor in our solar system lesson.",
@@ -4378,7 +4378,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "milky_way",
             "name": "Milky Way",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/milky_way.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/milky_way.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/milky_way.mp3",
             "meaning": "A milky way that we learn about in solar system.",
             "example": "Today we explored milky way in our solar system lesson.",
@@ -4391,7 +4391,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "moon",
             "name": "Moon",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/moon.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/moon.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/moon.mp3",
             "meaning": "The natural satellite that moves around Earth and glows at night.",
             "example": "The full moon lights up the quiet night sky.",
@@ -4404,7 +4404,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "neptune",
             "name": "Neptune",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/neptune.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/neptune.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/neptune.mp3",
             "meaning": "A deep blue windy planet farthest from the Sun.",
             "example": "Neptune has strong winds blowing across its blue clouds.",
@@ -4417,7 +4417,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rocket",
             "name": "Rocket",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/rocket.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/rocket.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/rocket.mp3",
             "meaning": "A rocket that we learn about in solar system.",
             "example": "Today we explored rocket in our solar system lesson.",
@@ -4430,7 +4430,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "saturn",
             "name": "Saturn",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/saturn.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/saturn.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/saturn.mp3",
             "meaning": "A giant golden planet famous for its bright rings.",
             "example": "Saturn looks wonderful with wide icy rings around it.",
@@ -4443,7 +4443,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "space_station",
             "name": "Space Station",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/space_station.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/space_station.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/space_station.mp3",
             "meaning": "A space station that we learn about in solar system.",
             "example": "Today we explored space station in our solar system lesson.",
@@ -4456,7 +4456,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "spacecraft",
             "name": "Spacecraft",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/spacecraft.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/spacecraft.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/spacecraft.mp3",
             "meaning": "A spacecraft that we learn about in solar system.",
             "example": "Today we explored spacecraft in our solar system lesson.",
@@ -4469,7 +4469,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "stars",
             "name": "Stars",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/stars.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/stars.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/stars.mp3",
             "meaning": "A stars that we learn about in solar system.",
             "example": "Today we explored stars in our solar system lesson.",
@@ -4481,7 +4481,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/asteroid.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/asteroid.webp",
         "availableCount": 20
       },
       {
@@ -4493,7 +4493,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "air_pollution",
             "name": "Air Pollution",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/air_pollution.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/air_pollution.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/air_pollution.mp3",
             "meaning": "A air pollution that we learn about in environment.",
             "example": "Today we explored air pollution in our environment lesson.",
@@ -4506,7 +4506,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "clean_environment",
             "name": "Clean Environment",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/clean_environment.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/clean_environment.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/clean_environment.mp3",
             "meaning": "A clean environment that we learn about in environment.",
             "example": "Today we explored clean environment in our environment lesson.",
@@ -4519,7 +4519,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "composting",
             "name": "Composting",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/composting.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/composting.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/composting.mp3",
             "meaning": "A composting that we learn about in environment.",
             "example": "Today we explored composting in our environment lesson.",
@@ -4532,7 +4532,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "coral_reef",
             "name": "Coral Reef",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/coral_reef.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/coral_reef.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/coral_reef.mp3",
             "meaning": "A coral reef that we learn about in environment.",
             "example": "Today we explored coral reef in our environment lesson.",
@@ -4545,7 +4545,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "deforestation",
             "name": "Deforestation",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/deforestation.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/deforestation.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/deforestation.mp3",
             "meaning": "A deforestation that we learn about in environment.",
             "example": "Today we explored deforestation in our environment lesson.",
@@ -4558,7 +4558,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "desert",
             "name": "Desert",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/desert.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/desert.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/desert.mp3",
             "meaning": "A dry place covered with large amounts of sand and very little rain.",
             "example": "Camels can walk across a hot desert for days.",
@@ -4571,7 +4571,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "earth_protection",
             "name": "Earth Protection",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/earth_protection.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/earth_protection.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/earth_protection.mp3",
             "meaning": "A earth protection that we learn about in environment.",
             "example": "Today we explored earth protection in our environment lesson.",
@@ -4584,7 +4584,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "forest",
             "name": "Forest",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/forest.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/forest.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/forest.mp3",
             "meaning": "A forest that we learn about in environment.",
             "example": "Today we explored forest in our environment lesson.",
@@ -4597,7 +4597,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "grassland",
             "name": "Grassland",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/grassland.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/grassland.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/grassland.mp3",
             "meaning": "A grassland that we learn about in environment.",
             "example": "Today we explored grassland in our environment lesson.",
@@ -4610,7 +4610,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lake",
             "name": "Lake",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/lake.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/lake.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/lake.mp3",
             "meaning": "A lake that we learn about in environment.",
             "example": "Today we explored lake in our environment lesson.",
@@ -4623,7 +4623,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mangrove",
             "name": "Mangrove",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/mangrove.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/mangrove.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mangrove.mp3",
             "meaning": "A mangrove that we learn about in environment.",
             "example": "Today we explored mangrove in our environment lesson.",
@@ -4636,7 +4636,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mountain_forest",
             "name": "Mountain Forest",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/mountain_forest.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/mountain_forest.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mountain_forest.mp3",
             "meaning": "A mountain forest that we learn about in environment.",
             "example": "Today we explored mountain forest in our environment lesson.",
@@ -4649,7 +4649,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "ocean",
             "name": "Ocean",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/ocean.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/ocean.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/ocean.mp3",
             "meaning": "A ocean that we learn about in environment.",
             "example": "Today we explored ocean in our environment lesson.",
@@ -4662,7 +4662,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rainforest",
             "name": "Rainforest",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/rainforest.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/rainforest.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/rainforest.mp3",
             "meaning": "A rainforest that we learn about in environment.",
             "example": "Today we explored rainforest in our environment lesson.",
@@ -4675,7 +4675,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "recycling",
             "name": "Recycling",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/recycling.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/recycling.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/recycling.mp3",
             "meaning": "A recycling that we learn about in environment.",
             "example": "Today we explored recycling in our environment lesson.",
@@ -4688,7 +4688,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "reusable_bottle",
             "name": "Reusable Bottle",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/reusable_bottle.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/reusable_bottle.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/reusable_bottle.mp3",
             "meaning": "A reusable bottle that we learn about in environment.",
             "example": "Today we explored reusable bottle in our environment lesson.",
@@ -4701,7 +4701,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "river",
             "name": "River",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/river.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/river.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/river.mp3",
             "meaning": "A river that we learn about in environment.",
             "example": "Today we explored river in our environment lesson.",
@@ -4714,7 +4714,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "solar_energy",
             "name": "Solar Energy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/solar_energy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/solar_energy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/solar_energy.mp3",
             "meaning": "A solar energy that we learn about in environment.",
             "example": "Today we explored solar energy in our environment lesson.",
@@ -4727,7 +4727,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tree_planting",
             "name": "Tree Planting",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/tree_planting.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/tree_planting.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/tree_planting.mp3",
             "meaning": "A tree planting that we learn about in environment.",
             "example": "Today we explored tree planting in our environment lesson.",
@@ -4740,7 +4740,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "water_pollution",
             "name": "Water Pollution",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/water_pollution.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/water_pollution.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/water_pollution.mp3",
             "meaning": "A water pollution that we learn about in environment.",
             "example": "Today we explored water pollution in our environment lesson.",
@@ -4752,7 +4752,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/forest-ocean/air_pollution.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/forest-ocean/air_pollution.webp",
         "availableCount": 20
       },
       {
@@ -4764,7 +4764,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bay",
             "name": "Bay",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/bay.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/bay.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/bay.mp3",
             "meaning": "A bay that we learn about in landforms.",
             "example": "Today we explored bay in our landforms lesson.",
@@ -4777,7 +4777,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "beach",
             "name": "Beach",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/beach.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/beach.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/beach.mp3",
             "meaning": "A beach that we learn about in landforms.",
             "example": "Today we explored beach in our landforms lesson.",
@@ -4790,7 +4790,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "canyon",
             "name": "Canyon",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/canyon.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/canyon.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/canyon.mp3",
             "meaning": "A canyon that we learn about in landforms.",
             "example": "Today we explored canyon in our landforms lesson.",
@@ -4803,7 +4803,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cave",
             "name": "Cave",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/cave.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/cave.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/cave.mp3",
             "meaning": "A cave that we learn about in landforms.",
             "example": "Today we explored cave in our landforms lesson.",
@@ -4816,7 +4816,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cliff",
             "name": "Cliff",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/cliff.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/cliff.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/cliff.mp3",
             "meaning": "A cliff that we learn about in landforms.",
             "example": "Today we explored cliff in our landforms lesson.",
@@ -4829,7 +4829,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "coastline",
             "name": "Coastline",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/coastline.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/coastline.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/coastline.mp3",
             "meaning": "A coastline that we learn about in landforms.",
             "example": "Today we explored coastline in our landforms lesson.",
@@ -4842,7 +4842,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "delta",
             "name": "Delta",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/delta.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/delta.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/delta.mp3",
             "meaning": "A delta that we learn about in landforms.",
             "example": "Today we explored delta in our landforms lesson.",
@@ -4855,7 +4855,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "dune",
             "name": "Dune",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/dune.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/dune.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/dune.mp3",
             "meaning": "A dune that we learn about in landforms.",
             "example": "Today we explored dune in our landforms lesson.",
@@ -4868,7 +4868,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "glacier",
             "name": "Glacier",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/glacier.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/glacier.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/glacier.mp3",
             "meaning": "A glacier that we learn about in landforms.",
             "example": "Today we explored glacier in our landforms lesson.",
@@ -4881,7 +4881,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hill",
             "name": "Hill",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/hill.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/hill.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/hill.mp3",
             "meaning": "A hill that we learn about in landforms.",
             "example": "Today we explored hill in our landforms lesson.",
@@ -4894,7 +4894,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "island",
             "name": "Island",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/island.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/island.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/island.mp3",
             "meaning": "A island that we learn about in landforms.",
             "example": "Today we explored island in our landforms lesson.",
@@ -4907,7 +4907,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mountain",
             "name": "Mountain",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/mountain.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/mountain.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/mountain.mp3",
             "meaning": "A mountain that we learn about in landforms.",
             "example": "Today we explored mountain in our landforms lesson.",
@@ -4920,7 +4920,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "ocean_trench",
             "name": "Ocean Trench",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/ocean_trench.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/ocean_trench.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/ocean_trench.mp3",
             "meaning": "A ocean trench that we learn about in landforms.",
             "example": "Today we explored ocean trench in our landforms lesson.",
@@ -4933,7 +4933,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "peninsula",
             "name": "Peninsula",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/peninsula.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/peninsula.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/peninsula.mp3",
             "meaning": "A peninsula that we learn about in landforms.",
             "example": "Today we explored peninsula in our landforms lesson.",
@@ -4946,7 +4946,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "plain",
             "name": "Plain",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/plain.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/plain.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/plain.mp3",
             "meaning": "A plain that we learn about in landforms.",
             "example": "Today we explored plain in our landforms lesson.",
@@ -4959,7 +4959,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "plateau",
             "name": "Plateau",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/plateau.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/plateau.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/plateau.mp3",
             "meaning": "A plateau that we learn about in landforms.",
             "example": "Today we explored plateau in our landforms lesson.",
@@ -4972,7 +4972,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "riverbank",
             "name": "Riverbank",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/riverbank.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/riverbank.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/riverbank.mp3",
             "meaning": "A riverbank that we learn about in landforms.",
             "example": "Today we explored riverbank in our landforms lesson.",
@@ -4985,7 +4985,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "valley",
             "name": "Valley",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/valley.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/valley.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/valley.mp3",
             "meaning": "A valley that we learn about in landforms.",
             "example": "Today we explored valley in our landforms lesson.",
@@ -4998,7 +4998,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "volcano",
             "name": "Volcano",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/volcano.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/volcano.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/volcano.mp3",
             "meaning": "A volcano that we learn about in landforms.",
             "example": "Today we explored volcano in our landforms lesson.",
@@ -5011,7 +5011,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "waterfall",
             "name": "Waterfall",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/waterfall.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/waterfall.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/waterfall.mp3",
             "meaning": "A waterfall that we learn about in landforms.",
             "example": "Today we explored waterfall in our landforms lesson.",
@@ -5023,7 +5023,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/rivers-mountains/bay.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/rivers-mountains/bay.webp",
         "availableCount": 20
       },
       {
@@ -5035,7 +5035,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rainbow",
             "name": "Rainbow",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/rainbow.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/rainbow.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/rainbow.mp3",
             "meaning": "A colourful arc in the sky made when sunlight shines through rain.",
             "example": "After the shower, a bright rainbow crossed the sky.",
@@ -5048,7 +5048,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sun",
             "name": "Sun",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/sun-moon-earth/sun.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/sun-moon-earth/sun.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/sun.mp3",
             "meaning": "The bright star at the centre of our solar system that gives us light and heat.",
             "example": "The sun warms the Earth during the daytime.",
@@ -5100,7 +5100,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "orange",
             "name": "Orange",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/objects-living-things/fruits/orange.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/objects-living-things/fruits/orange.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/orange.mp3",
             "meaning": "A orange that we learn about in rainbows.",
             "example": "Today we explored orange in our rainbows lesson.",
@@ -5164,7 +5164,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/rainbow.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/rainbow.webp",
         "availableCount": 9
       },
       {
@@ -5189,7 +5189,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "dew",
             "name": "Dew",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/dew.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/dew.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/dew.mp3",
             "meaning": "A dew that we learn about in storms.",
             "example": "Today we explored dew in our storms lesson.",
@@ -5202,7 +5202,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "drizzle",
             "name": "Drizzle",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/drizzle.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/drizzle.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/drizzle.mp3",
             "meaning": "A drizzle that we learn about in storms.",
             "example": "Today we explored drizzle in our storms lesson.",
@@ -5215,7 +5215,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "foggy",
             "name": "Foggy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/foggy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/foggy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/foggy.mp3",
             "meaning": "A foggy that we learn about in storms.",
             "example": "Today we explored foggy in our storms lesson.",
@@ -5228,7 +5228,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "frost",
             "name": "Frost",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/frost.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/frost.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/frost.mp3",
             "meaning": "A frost that we learn about in storms.",
             "example": "Today we explored frost in our storms lesson.",
@@ -5241,7 +5241,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hail",
             "name": "Hail",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/hail.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/hail.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/hail.mp3",
             "meaning": "A hail that we learn about in storms.",
             "example": "Today we explored hail in our storms lesson.",
@@ -5254,7 +5254,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "heat",
             "name": "Heat",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/heat.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/heat.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/heat.mp3",
             "meaning": "A heat that we learn about in storms.",
             "example": "Today we explored heat in our storms lesson.",
@@ -5267,7 +5267,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "heavy_rain",
             "name": "Heavy Rain",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/heavy_rain.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/heavy_rain.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/heavy_rain.mp3",
             "meaning": "A heavy rain that we learn about in storms.",
             "example": "Today we explored heavy rain in our storms lesson.",
@@ -5280,7 +5280,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hurricane",
             "name": "Hurricane",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/hurricane.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/hurricane.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/hurricane.mp3",
             "meaning": "A hurricane that we learn about in storms.",
             "example": "Today we explored hurricane in our storms lesson.",
@@ -5293,7 +5293,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "lightning",
             "name": "Lightning",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/lightning.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/lightning.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/lightning.mp3",
             "meaning": "A lightning that we learn about in storms.",
             "example": "Today we explored lightning in our storms lesson.",
@@ -5306,7 +5306,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rainbow",
             "name": "Rainbow",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/rainbow.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/rainbow.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/rainbow.mp3",
             "meaning": "A colourful arc in the sky made when sunlight shines through rain.",
             "example": "After the shower, a bright rainbow crossed the sky.",
@@ -5319,7 +5319,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "rainy",
             "name": "Rainy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/rainy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/rainy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/rainy.mp3",
             "meaning": "A rainy that we learn about in storms.",
             "example": "Today we explored rainy in our storms lesson.",
@@ -5332,7 +5332,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "snowy",
             "name": "Snowy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/snowy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/snowy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/snowy.mp3",
             "meaning": "A snowy that we learn about in storms.",
             "example": "Today we explored snowy in our storms lesson.",
@@ -5345,7 +5345,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "stormy",
             "name": "Stormy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/stormy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/stormy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/stormy.mp3",
             "meaning": "A stormy that we learn about in storms.",
             "example": "Today we explored stormy in our storms lesson.",
@@ -5358,7 +5358,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sunny",
             "name": "Sunny",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/sunny.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/sunny.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/sunny.mp3",
             "meaning": "A sunny that we learn about in storms.",
             "example": "Today we explored sunny in our storms lesson.",
@@ -5371,7 +5371,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "thermometer",
             "name": "Thermometer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/thermometer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/thermometer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/thermometer.mp3",
             "meaning": "A thermometer that we learn about in storms.",
             "example": "Today we explored thermometer in our storms lesson.",
@@ -5384,7 +5384,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "thunderstorm",
             "name": "Thunderstorm",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/thunderstorm.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/thunderstorm.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/thunderstorm.mp3",
             "meaning": "A thunderstorm that we learn about in storms.",
             "example": "Today we explored thunderstorm in our storms lesson.",
@@ -5397,7 +5397,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tornado",
             "name": "Tornado",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/tornado.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/tornado.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/tornado.mp3",
             "meaning": "A tornado that we learn about in storms.",
             "example": "Today we explored tornado in our storms lesson.",
@@ -5410,7 +5410,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "weather_forecast",
             "name": "Weather Forecast",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/weather_forecast.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/weather_forecast.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/weather_forecast.mp3",
             "meaning": "A weather forecast that we learn about in storms.",
             "example": "Today we explored weather forecast in our storms lesson.",
@@ -5423,7 +5423,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "windy",
             "name": "Windy",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/weather/windy.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/weather/windy.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/windy.mp3",
             "meaning": "A windy that we learn about in storms.",
             "example": "Today we explored windy in our storms lesson.",
@@ -5447,7 +5447,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "camera",
             "name": "Camera",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/camera.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/camera.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/camera.mp3",
             "meaning": "A camera that we learn about in technology.",
             "example": "Today we explored camera in our technology lesson.",
@@ -5460,7 +5460,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "charging_station",
             "name": "Charging Station",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/charging_station.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/charging_station.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/charging_station.mp3",
             "meaning": "A charging station that we learn about in technology.",
             "example": "Today we explored charging station in our technology lesson.",
@@ -5473,7 +5473,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "digital_clock",
             "name": "Digital Clock",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/digital_clock.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/digital_clock.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/digital_clock.mp3",
             "meaning": "A digital clock that we learn about in technology.",
             "example": "Today we explored digital clock in our technology lesson.",
@@ -5486,7 +5486,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "drone",
             "name": "Drone",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/drone.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/drone.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/drone.mp3",
             "meaning": "A drone that we learn about in technology.",
             "example": "Today we explored drone in our technology lesson.",
@@ -5499,7 +5499,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "electric_car",
             "name": "Electric Car",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/electric_car.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/electric_car.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/electric_car.mp3",
             "meaning": "A electric car that we learn about in technology.",
             "example": "Today we explored electric car in our technology lesson.",
@@ -5512,7 +5512,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "headphones",
             "name": "Headphones",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/headphones.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/headphones.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/headphones.mp3",
             "meaning": "A headphones that we learn about in technology.",
             "example": "Today we explored headphones in our technology lesson.",
@@ -5525,7 +5525,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "microphone",
             "name": "Microphone",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/microphone.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/microphone.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/microphone.mp3",
             "meaning": "A microphone that we learn about in technology.",
             "example": "Today we explored microphone in our technology lesson.",
@@ -5538,7 +5538,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "printer",
             "name": "Printer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/printer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/printer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/printer.mp3",
             "meaning": "A printer that we learn about in technology.",
             "example": "Today we explored printer in our technology lesson.",
@@ -5551,7 +5551,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "projector",
             "name": "Projector",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/projector.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/projector.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/projector.mp3",
             "meaning": "A projector that we learn about in technology.",
             "example": "Today we explored projector in our technology lesson.",
@@ -5564,7 +5564,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "robot",
             "name": "Robot",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/robot.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/robot.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/robot.mp3",
             "meaning": "A robot that we learn about in technology.",
             "example": "Today we explored robot in our technology lesson.",
@@ -5577,7 +5577,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "satellite",
             "name": "Satellite",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/satellite.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/satellite.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/satellite.mp3",
             "meaning": "A satellite that we learn about in technology.",
             "example": "Today we explored satellite in our technology lesson.",
@@ -5590,7 +5590,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "scanner",
             "name": "Scanner",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/scanner.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/scanner.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/scanner.mp3",
             "meaning": "A scanner that we learn about in technology.",
             "example": "Today we explored scanner in our technology lesson.",
@@ -5603,7 +5603,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "smart_home",
             "name": "Smart Home",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/smart_home.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/smart_home.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/smart_home.mp3",
             "meaning": "A smart home that we learn about in technology.",
             "example": "Today we explored smart home in our technology lesson.",
@@ -5616,7 +5616,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "smartphone",
             "name": "Smartphone",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/smartphone.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/smartphone.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/smartphone.mp3",
             "meaning": "A smartphone that we learn about in technology.",
             "example": "Today we explored smartphone in our technology lesson.",
@@ -5629,7 +5629,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "smartwatch",
             "name": "Smartwatch",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/smartwatch.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/smartwatch.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/smartwatch.mp3",
             "meaning": "A smartwatch that we learn about in technology.",
             "example": "Today we explored smartwatch in our technology lesson.",
@@ -5642,7 +5642,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "solar_powered_device",
             "name": "Solar Powered Device",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/solar_powered_device.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/solar_powered_device.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/solar_powered_device.mp3",
             "meaning": "A solar powered device that we learn about in technology.",
             "example": "Today we explored solar powered device in our technology lesson.",
@@ -5655,7 +5655,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "speaker",
             "name": "Speaker",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/speaker.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/speaker.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/speaker.mp3",
             "meaning": "A speaker that we learn about in technology.",
             "example": "Today we explored speaker in our technology lesson.",
@@ -5668,7 +5668,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "tablet",
             "name": "Tablet",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/tablet.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/tablet.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/tablet.mp3",
             "meaning": "A tablet that we learn about in technology.",
             "example": "Today we explored tablet in our technology lesson.",
@@ -5681,7 +5681,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "television",
             "name": "Television",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/television.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/television.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/television.mp3",
             "meaning": "A television that we learn about in technology.",
             "example": "Today we explored television in our technology lesson.",
@@ -5694,7 +5694,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "virtual_reality_headset",
             "name": "Virtual Reality Headset",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/virtual_reality_headset.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/virtual_reality_headset.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/virtual_reality_headset.mp3",
             "meaning": "A virtual reality headset that we learn about in technology.",
             "example": "Today we explored virtual reality headset in our technology lesson.",
@@ -5706,7 +5706,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/basic-technology/camera.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/basic-technology/camera.webp",
         "availableCount": 20
       },
       {
@@ -5718,7 +5718,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "circuit_board",
             "name": "Circuit Board",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/circuit_board.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/circuit_board.webp",
             "audio": null,
             "meaning": "A circuit board that we learn about in computers.",
             "example": "Today we explored circuit board in our computers lesson.",
@@ -5731,7 +5731,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "computer_chip",
             "name": "Computer Chip",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/computer_chip.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/computer_chip.webp",
             "audio": null,
             "meaning": "A computer chip that we learn about in computers.",
             "example": "Today we explored computer chip in our computers lesson.",
@@ -5744,7 +5744,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "computer_desk",
             "name": "Computer Desk",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/computer_desk.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/computer_desk.webp",
             "audio": null,
             "meaning": "A computer desk that we learn about in computers.",
             "example": "Today we explored computer desk in our computers lesson.",
@@ -5757,7 +5757,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "computer_speaker",
             "name": "Computer Speaker",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/computer_speaker.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/computer_speaker.webp",
             "audio": null,
             "meaning": "A computer speaker that we learn about in computers.",
             "example": "Today we explored computer speaker in our computers lesson.",
@@ -5770,7 +5770,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "data_centre",
             "name": "Data Centre",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/data_centre.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/data_centre.webp",
             "audio": null,
             "meaning": "A data centre that we learn about in computers.",
             "example": "Today we explored data centre in our computers lesson.",
@@ -5783,7 +5783,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "desktop_computer",
             "name": "Desktop Computer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/desktop_computer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/desktop_computer.webp",
             "audio": null,
             "meaning": "A desktop computer that we learn about in computers.",
             "example": "Today we explored desktop computer in our computers lesson.",
@@ -5796,7 +5796,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "hard_drive",
             "name": "Hard Drive",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/hard_drive.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/hard_drive.webp",
             "audio": null,
             "meaning": "A hard drive that we learn about in computers.",
             "example": "Today we explored hard drive in our computers lesson.",
@@ -5809,7 +5809,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "keyboard",
             "name": "Keyboard",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/keyboard.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/keyboard.webp",
             "audio": null,
             "meaning": "A keyboard that we learn about in computers.",
             "example": "Today we explored keyboard in our computers lesson.",
@@ -5822,7 +5822,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "laptop",
             "name": "Laptop",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/laptop.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/laptop.webp",
             "audio": null,
             "meaning": "A laptop that we learn about in computers.",
             "example": "Today we explored laptop in our computers lesson.",
@@ -5835,7 +5835,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "memory_card",
             "name": "Memory Card",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/memory_card.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/memory_card.webp",
             "audio": null,
             "meaning": "A memory card that we learn about in computers.",
             "example": "Today we explored memory card in our computers lesson.",
@@ -5848,7 +5848,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "microphone",
             "name": "Microphone",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/microphone.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/microphone.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/microphone.mp3",
             "meaning": "A microphone that we learn about in computers.",
             "example": "Today we explored microphone in our computers lesson.",
@@ -5861,7 +5861,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "monitor",
             "name": "Monitor",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/monitor.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/monitor.webp",
             "audio": null,
             "meaning": "A monitor that we learn about in computers.",
             "example": "Today we explored monitor in our computers lesson.",
@@ -5874,7 +5874,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mouse",
             "name": "Mouse",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/mouse.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/mouse.webp",
             "audio": null,
             "meaning": "A mouse that we learn about in computers.",
             "example": "Today we explored mouse in our computers lesson.",
@@ -5887,7 +5887,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "printer",
             "name": "Printer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/printer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/printer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/printer.mp3",
             "meaning": "A printer that we learn about in computers.",
             "example": "Today we explored printer in our computers lesson.",
@@ -5900,7 +5900,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "router",
             "name": "Router",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/router.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/router.webp",
             "audio": null,
             "meaning": "A router that we learn about in computers.",
             "example": "Today we explored router in our computers lesson.",
@@ -5913,7 +5913,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "server",
             "name": "Server",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/server.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/server.webp",
             "audio": null,
             "meaning": "A server that we learn about in computers.",
             "example": "Today we explored server in our computers lesson.",
@@ -5926,7 +5926,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "touchscreen",
             "name": "Touchscreen",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/touchscreen.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/touchscreen.webp",
             "audio": null,
             "meaning": "A touchscreen that we learn about in computers.",
             "example": "Today we explored touchscreen in our computers lesson.",
@@ -5939,7 +5939,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "usb_drive",
             "name": "Usb Drive",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/usb_drive.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/usb_drive.webp",
             "audio": null,
             "meaning": "A usb drive that we learn about in computers.",
             "example": "Today we explored usb drive in our computers lesson.",
@@ -5952,7 +5952,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "webcam",
             "name": "Webcam",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/webcam.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/webcam.webp",
             "audio": null,
             "meaning": "A webcam that we learn about in computers.",
             "example": "Today we explored webcam in our computers lesson.",
@@ -5965,7 +5965,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "wifi_signal",
             "name": "Wifi Signal",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/wifi_signal.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/wifi_signal.webp",
             "audio": null,
             "meaning": "A wifi signal that we learn about in computers.",
             "example": "Today we explored wifi signal in our computers lesson.",
@@ -5977,7 +5977,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/computers/circuit_board.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/computers/circuit_board.webp",
         "availableCount": 20
       },
       {
@@ -5989,7 +5989,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "aeroplane",
             "name": "Aeroplane",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/aeroplane.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/aeroplane.webp",
             "audio": null,
             "meaning": "A aeroplane that we learn about in inventions.",
             "example": "Today we explored aeroplane in our inventions lesson.",
@@ -6002,7 +6002,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "bicycle",
             "name": "Bicycle",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/bicycle.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/bicycle.webp",
             "audio": null,
             "meaning": "A bicycle that we learn about in inventions.",
             "example": "Today we explored bicycle in our inventions lesson.",
@@ -6015,7 +6015,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "calculator",
             "name": "Calculator",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/calculator.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/calculator.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/calculator.mp3",
             "meaning": "A calculator that we learn about in inventions.",
             "example": "Today we explored calculator in our inventions lesson.",
@@ -6028,7 +6028,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "camera",
             "name": "Camera",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/camera.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/camera.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/camera.mp3",
             "meaning": "A camera that we learn about in inventions.",
             "example": "Today we explored camera in our inventions lesson.",
@@ -6041,7 +6041,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "compass",
             "name": "Compass",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/compass.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/compass.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/compass.mp3",
             "meaning": "A compass that we learn about in inventions.",
             "example": "Today we explored compass in our inventions lesson.",
@@ -6054,7 +6054,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "electric_motor",
             "name": "Electric Motor",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/electric_motor.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/electric_motor.webp",
             "audio": null,
             "meaning": "A electric motor that we learn about in inventions.",
             "example": "Today we explored electric motor in our inventions lesson.",
@@ -6067,7 +6067,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "light_bulb",
             "name": "Light Bulb",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/light_bulb.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/light_bulb.webp",
             "audio": null,
             "meaning": "A light bulb that we learn about in inventions.",
             "example": "Today we explored light bulb in our inventions lesson.",
@@ -6080,7 +6080,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "microscope",
             "name": "Microscope",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/microscope.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/microscope.webp",
             "audio": null,
             "meaning": "A microscope that we learn about in inventions.",
             "example": "Today we explored microscope in our inventions lesson.",
@@ -6093,7 +6093,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "microwave_oven",
             "name": "Microwave Oven",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/microwave_oven.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/microwave_oven.webp",
             "audio": null,
             "meaning": "A microwave oven that we learn about in inventions.",
             "example": "Today we explored microwave oven in our inventions lesson.",
@@ -6106,7 +6106,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "printing_press",
             "name": "Printing Press",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/printing_press.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/printing_press.webp",
             "audio": null,
             "meaning": "A printing press that we learn about in inventions.",
             "example": "Today we explored printing press in our inventions lesson.",
@@ -6119,7 +6119,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "radio",
             "name": "Radio",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/radio.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/radio.webp",
             "audio": null,
             "meaning": "A radio that we learn about in inventions.",
             "example": "Today we explored radio in our inventions lesson.",
@@ -6132,7 +6132,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "refrigerator",
             "name": "Refrigerator",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/refrigerator.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/refrigerator.webp",
             "audio": null,
             "meaning": "A refrigerator that we learn about in inventions.",
             "example": "Today we explored refrigerator in our inventions lesson.",
@@ -6145,7 +6145,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "robot_arm",
             "name": "Robot Arm",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/robot_arm.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/robot_arm.webp",
             "audio": null,
             "meaning": "A robot arm that we learn about in inventions.",
             "example": "Today we explored robot arm in our inventions lesson.",
@@ -6158,7 +6158,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sewing_machine",
             "name": "Sewing Machine",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/sewing_machine.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/sewing_machine.webp",
             "audio": null,
             "meaning": "A sewing machine that we learn about in inventions.",
             "example": "Today we explored sewing machine in our inventions lesson.",
@@ -6171,7 +6171,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "steam_train",
             "name": "Steam Train",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/steam_train.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/steam_train.webp",
             "audio": null,
             "meaning": "A steam train that we learn about in inventions.",
             "example": "Today we explored steam train in our inventions lesson.",
@@ -6184,7 +6184,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "telephone",
             "name": "Telephone",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/telephone.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/telephone.webp",
             "audio": null,
             "meaning": "A telephone that we learn about in inventions.",
             "example": "Today we explored telephone in our inventions lesson.",
@@ -6197,7 +6197,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "telescope",
             "name": "Telescope",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/telescope.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/telescope.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/telescope.mp3",
             "meaning": "A telescope that we learn about in inventions.",
             "example": "Today we explored telescope in our inventions lesson.",
@@ -6210,7 +6210,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "television",
             "name": "Television",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/television.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/television.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/television.mp3",
             "meaning": "A television that we learn about in inventions.",
             "example": "Today we explored television in our inventions lesson.",
@@ -6223,7 +6223,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "washing_machine",
             "name": "Washing Machine",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/washing_machine.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/washing_machine.webp",
             "audio": null,
             "meaning": "A washing machine that we learn about in inventions.",
             "example": "Today we explored washing machine in our inventions lesson.",
@@ -6236,7 +6236,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "wheel",
             "name": "Wheel",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/wheel.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/wheel.webp",
             "audio": null,
             "meaning": "A wheel that we learn about in inventions.",
             "example": "Today we explored wheel in our inventions lesson.",
@@ -6248,7 +6248,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/inventions/aeroplane.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/inventions/aeroplane.webp",
         "availableCount": 20
       },
       {
@@ -6260,7 +6260,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "atom",
             "name": "Atom",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/atom.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/atom.webp",
             "audio": null,
             "meaning": "A atom that we learn about in scientific equipment.",
             "example": "Today we explored atom in our scientific equipment lesson.",
@@ -6273,7 +6273,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "balance_scale",
             "name": "Balance Scale",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/balance_scale.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/balance_scale.webp",
             "audio": null,
             "meaning": "A balance scale that we learn about in scientific equipment.",
             "example": "Today we explored balance scale in our scientific equipment lesson.",
@@ -6286,7 +6286,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "battery",
             "name": "Battery",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/battery.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/battery.webp",
             "audio": null,
             "meaning": "A battery that we learn about in scientific equipment.",
             "example": "Today we explored battery in our scientific equipment lesson.",
@@ -6299,7 +6299,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "beaker",
             "name": "Beaker",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/beaker.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/beaker.webp",
             "audio": null,
             "meaning": "A beaker that we learn about in scientific equipment.",
             "example": "Today we explored beaker in our scientific equipment lesson.",
@@ -6312,7 +6312,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "circuit",
             "name": "Circuit",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/circuit.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/circuit.webp",
             "audio": null,
             "meaning": "A circuit that we learn about in scientific equipment.",
             "example": "Today we explored circuit in our scientific equipment lesson.",
@@ -6325,7 +6325,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "dinosaur_skeleton",
             "name": "Dinosaur Skeleton",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/dinosaur_skeleton.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/dinosaur_skeleton.webp",
             "audio": null,
             "meaning": "A dinosaur skeleton that we learn about in scientific equipment.",
             "example": "Today we explored dinosaur skeleton in our scientific equipment lesson.",
@@ -6338,7 +6338,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "electricity",
             "name": "Electricity",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/electricity.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/electricity.webp",
             "audio": null,
             "meaning": "A electricity that we learn about in scientific equipment.",
             "example": "Today we explored electricity in our scientific equipment lesson.",
@@ -6351,7 +6351,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "experiment",
             "name": "Experiment",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/experiment.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/experiment.webp",
             "audio": null,
             "meaning": "A experiment that we learn about in scientific equipment.",
             "example": "Today we explored experiment in our scientific equipment lesson.",
@@ -6364,7 +6364,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "flask",
             "name": "Flask",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/flask.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/flask.webp",
             "audio": null,
             "meaning": "A flask that we learn about in scientific equipment.",
             "example": "Today we explored flask in our scientific equipment lesson.",
@@ -6377,7 +6377,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "fossil",
             "name": "Fossil",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/fossil.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/fossil.webp",
             "audio": null,
             "meaning": "A fossil that we learn about in scientific equipment.",
             "example": "Today we explored fossil in our scientific equipment lesson.",
@@ -6390,7 +6390,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "laboratory",
             "name": "Laboratory",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/laboratory.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/laboratory.webp",
             "audio": null,
             "meaning": "A laboratory that we learn about in scientific equipment.",
             "example": "Today we explored laboratory in our scientific equipment lesson.",
@@ -6403,7 +6403,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "magnet",
             "name": "Magnet",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/magnet.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/magnet.webp",
             "audio": null,
             "meaning": "A magnet that we learn about in scientific equipment.",
             "example": "Today we explored magnet in our scientific equipment lesson.",
@@ -6416,7 +6416,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "magnifying_glass",
             "name": "Magnifying Glass",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/magnifying_glass.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/magnifying_glass.webp",
             "audio": null,
             "meaning": "A magnifying glass that we learn about in scientific equipment.",
             "example": "Today we explored magnifying glass in our scientific equipment lesson.",
@@ -6429,7 +6429,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "measuring_cylinder",
             "name": "Measuring Cylinder",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/measuring_cylinder.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/measuring_cylinder.webp",
             "audio": null,
             "meaning": "A measuring cylinder that we learn about in scientific equipment.",
             "example": "Today we explored measuring cylinder in our scientific equipment lesson.",
@@ -6442,7 +6442,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "microscope",
             "name": "Microscope",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/microscope.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/microscope.webp",
             "audio": null,
             "meaning": "A microscope that we learn about in scientific equipment.",
             "example": "Today we explored microscope in our scientific equipment lesson.",
@@ -6468,7 +6468,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "plant_growth",
             "name": "Plant Growth",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/plant_growth.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/plant_growth.webp",
             "audio": null,
             "meaning": "A plant growth that we learn about in scientific equipment.",
             "example": "Today we explored plant growth in our scientific equipment lesson.",
@@ -6481,7 +6481,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "safety_goggles",
             "name": "Safety Goggles",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/safety_goggles.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/safety_goggles.webp",
             "audio": null,
             "meaning": "A safety goggles that we learn about in scientific equipment.",
             "example": "Today we explored safety goggles in our scientific equipment lesson.",
@@ -6494,7 +6494,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "seed_germination",
             "name": "Seed Germination",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/seed_germination.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/seed_germination.webp",
             "audio": null,
             "meaning": "A seed germination that we learn about in scientific equipment.",
             "example": "Today we explored seed germination in our scientific equipment lesson.",
@@ -6520,7 +6520,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "states_of_matter",
             "name": "States Of Matter",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/states_of_matter.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/states_of_matter.webp",
             "audio": null,
             "meaning": "A states of matter that we learn about in scientific equipment.",
             "example": "Today we explored states of matter in our scientific equipment lesson.",
@@ -6533,7 +6533,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "test_tube",
             "name": "Test Tube",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/test_tube.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/test_tube.webp",
             "audio": null,
             "meaning": "A test tube that we learn about in scientific equipment.",
             "example": "Today we explored test tube in our scientific equipment lesson.",
@@ -6546,7 +6546,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "thermometer",
             "name": "Thermometer",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/thermometer.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/thermometer.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/thermometer.mp3",
             "meaning": "A thermometer that we learn about in scientific equipment.",
             "example": "Today we explored thermometer in our scientific equipment lesson.",
@@ -6559,7 +6559,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "water_cycle",
             "name": "Water Cycle",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/water_cycle.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/water_cycle.webp",
             "audio": null,
             "meaning": "A water cycle that we learn about in scientific equipment.",
             "example": "Today we explored water cycle in our scientific equipment lesson.",
@@ -6571,7 +6571,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/science/atom.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/science/atom.webp",
         "availableCount": 24
       },
       {
@@ -6583,7 +6583,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cube",
             "name": "Cube",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/colours-shapes/cube.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/colours-shapes/cube.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/cube.mp3",
             "meaning": "A cube that we learn about in 3d shapes.",
             "example": "Today we explored cube in our 3d shapes lesson.",
@@ -6596,7 +6596,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sphere",
             "name": "Sphere",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/colours-shapes/sphere.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/colours-shapes/sphere.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/sphere.mp3",
             "meaning": "A sphere that we learn about in 3d shapes.",
             "example": "Today we explored sphere in our 3d shapes lesson.",
@@ -6609,7 +6609,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cylinder",
             "name": "Cylinder",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/colours-shapes/cylinder.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/colours-shapes/cylinder.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/cylinder.mp3",
             "meaning": "A cylinder that we learn about in 3d shapes.",
             "example": "Today we explored cylinder in our 3d shapes lesson.",
@@ -6622,7 +6622,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "cone",
             "name": "Cone",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/colours-shapes/cone.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/colours-shapes/cone.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/cone.mp3",
             "meaning": "A cone that we learn about in 3d shapes.",
             "example": "Today we explored cone in our 3d shapes lesson.",
@@ -6635,7 +6635,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "pyramid",
             "name": "Pyramid",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/colours-shapes/pyramid.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/colours-shapes/pyramid.webp",
             "audio": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/audio/words/pyramid.mp3",
             "meaning": "A pyramid that we learn about in 3d shapes.",
             "example": "Today we explored pyramid in our 3d shapes lesson.",
@@ -6660,7 +6660,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-1/science-nature-concepts/colours-shapes/cube.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-1/science-nature-concepts/colours-shapes/cube.webp",
         "availableCount": 5
       },
       {
@@ -6672,7 +6672,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "melting",
             "name": "Melting",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/melting.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/melting.webp",
             "audio": null,
             "meaning": "When a solid turns into a liquid because it warms up.",
             "example": "Ice begins melting in the warm sunshine.",
@@ -6685,7 +6685,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "freezing",
             "name": "Freezing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/freezing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/freezing.webp",
             "audio": null,
             "meaning": "When a liquid turns into a solid because it gets very cold.",
             "example": "Water turns to ice by freezing in cold weather.",
@@ -6698,7 +6698,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "evaporating",
             "name": "Evaporating",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/evaporating.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/evaporating.webp",
             "audio": null,
             "meaning": "A evaporating that we learn about in basic scientific processes.",
             "example": "Today we explored evaporating in our basic scientific processes lesson.",
@@ -6711,7 +6711,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "boiling",
             "name": "Boiling",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/boiling.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/boiling.webp",
             "audio": null,
             "meaning": "A boiling that we learn about in basic scientific processes.",
             "example": "Today we explored boiling in our basic scientific processes lesson.",
@@ -6724,7 +6724,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "growing",
             "name": "Growing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/growing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/growing.webp",
             "audio": null,
             "meaning": "A growing that we learn about in basic scientific processes.",
             "example": "Today we explored growing in our basic scientific processes lesson.",
@@ -6737,7 +6737,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "floating",
             "name": "Floating",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/floating.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/floating.webp",
             "audio": null,
             "meaning": "A floating that we learn about in basic scientific processes.",
             "example": "Today we explored floating in our basic scientific processes lesson.",
@@ -6750,7 +6750,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "sinking",
             "name": "Sinking",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/sinking.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/sinking.webp",
             "audio": null,
             "meaning": "A sinking that we learn about in basic scientific processes.",
             "example": "Today we explored sinking in our basic scientific processes lesson.",
@@ -6763,7 +6763,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           {
             "id": "mixing",
             "name": "Mixing",
-            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/mixing.png",
+            "image": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/mixing.webp",
             "audio": null,
             "meaning": "A mixing that we learn about in basic scientific processes.",
             "example": "Today we explored mixing in our basic scientific processes lesson.",
@@ -6775,7 +6775,7 @@ export const LEVEL2_COLLECTIONS: Level2Collection[] = [
           }
         ],
         "collectionId": "science-nature-concepts",
-        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary/level-2/actions-processes/melting.png",
+        "coverImage": "https://pub-5b308f0d53ca4cf3bf3ad3630d2b86d5.r2.dev/edtechra-kids/images/vocabulary-clean/level-2/actions-processes/melting.webp",
         "availableCount": 8
       }
     ]
