@@ -1467,20 +1467,78 @@ function reward(l,stars,newCards){const col=lcol(l);sfx.win();confetti(l.challen
   backLabel:'Back to Map'
  });
  speak(l.letter!==undefined?`Well done! You finished letter ${N(LET[l.letter])}.`:'Well done! You finished the lesson.')}
-function certificate(){const c=S.cert||{scores:[3,3,3,3,3,3,3]};const names=['Capitals','Small letters','Matching','Order','Missing letters','Pictures','Handwriting'];const sum=c.scores.reduce((a,b)=>a+b,0);setCol(UC[6]);
- const certHtml=`<div class="cert cel-cert"><div class="ct1">Certificate</div><div class="ct2">This is to say that</div>
-  <input id="nm" class="nm" maxlength="24" placeholder="Type your name" value="${esc(S.name||'')}" aria-label="Your name"><div class="ct2">has completed the</div><div class="ct3">My First Alphabet Workbook</div><div class="ct2">From EdTechra Kids Academy</div>
-  <div class="cs">${c.scores.map((s,i)=>`<div><span>${names[i]}</span><b>${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></b></div>`).join('')}</div><div class="ct2">Challenge score: ${sum} out of 21</div></div>`;
+function certificate(){
+ const c=S.cert||{scores:[3,3,3,3,3,3,3],date:todayKey()};
+ const sum=c.scores.reduce((a,b)=>a+b,0);
+ const certDate=c.date||todayKey();
+ setCol(UC[6]);
+ const certHtml=`<div class="cert-wrap">
+  <div class="cert-preview-card">
+   <canvas id="cert-canvas" class="cert-canvas" width="2970" height="2100" aria-label="Certificate of Achievement Preview"></canvas>
+  </div>
+  <div class="cert-controls">
+   <label class="cert-name-label" for="nm">Student Name</label>
+   <input id="nm" class="cert-name-input" maxlength="48" placeholder="Enter student's full name" value="${esc(S.name||'')}" aria-label="Student name">
+   <div class="cert-dl-row">
+    <button type="button" class="cert-btn cert-btn-pdf" id="cert-dl-pdf">Download PDF (A4)</button>
+    <button type="button" class="cert-btn cert-btn-png" id="cert-dl-png">Download PNG</button>
+   </div>
+  </div>
+ </div>`;
  celebrationScreen({
   title:'Alphabet Champion!',
-  subtitle:'You completed the entire Alphabet Challenge!',
-  stars:Math.max(1,Math.round(sum/7)),
+  subtitle:'',
+  stars:null,
   badge:`Challenge Score: ${sum} / 21`,
   extraHtml:certHtml,
   backLabel:'Back to Map',
   onCert:true
  });
- $('#nm').oninput=e=>{S.name=e.target.value;save()};speak('Congratulations! You are an alphabet champion!')}
+ const scr=$('.cel-screen');
+ if(scr)scr.classList.add('cel-screen-cert');
+ const canvas=$('#cert-canvas');
+ const nameInput=$('#nm');
+ const pdfBtn=$('#cert-dl-pdf');
+ const pngBtn=$('#cert-dl-png');
+ const getOpts=()=>({
+  name:(S.name||'').trim()||'Young Champion',
+  programme:'My First Alphabet Workbook',
+  institution:'EdTechra Kids Academy',
+  date:certDate,
+  score:sum,
+  maxScore:21
+ });
+ let drawTimer=0;
+ const redraw=()=>{
+  if(!canvas||!window.CertificateGenerator)return;
+  window.CertificateGenerator.renderToCanvas(canvas,getOpts()).catch(err=>console.error('Certificate render error:',err));
+ };
+ redraw();
+ nameInput.oninput=e=>{
+  S.name=e.target.value;
+  save();
+  clearTimeout(drawTimer);
+  drawTimer=setTimeout(redraw,80);
+ };
+ pdfBtn.onclick=async()=>{
+  if(!window.CertificateGenerator)return;
+  pdfBtn.disabled=true;
+  const old=pdfBtn.textContent;
+  pdfBtn.textContent='Preparing PDF...';
+  try{await window.CertificateGenerator.downloadPdf(getOpts())}catch(err){console.error('PDF export failed:',err)}
+  pdfBtn.textContent=old;
+  pdfBtn.disabled=false;
+ };
+ pngBtn.onclick=async()=>{
+  if(!window.CertificateGenerator)return;
+  pngBtn.disabled=true;
+  const old=pngBtn.textContent;
+  pngBtn.textContent='Preparing PNG...';
+  try{await window.CertificateGenerator.downloadPng(getOpts())}catch(err){console.error('PNG export failed:',err)}
+  pngBtn.textContent=old;
+  pngBtn.disabled=false;
+ };
+ speak('Congratulations! You are an alphabet champion!')}
 
 function cards(){cur.fn=cards;
  shell('cards',`<div class="top-actions"><button class="btn ghost" data-a="home" style="padding:10px 18px;font-size:15px">Back to lessons</button></div>
